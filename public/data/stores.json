@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 233,
+ "count": 248,
  "stores": [
   {
    "id": "tn-0001",
@@ -2950,9 +2950,10 @@
    "source_url": "https://www.cuindependent.com/best-thrift-stores-in-nashville/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "status"
    ],
-   "notes": "Vintage shop with bar"
+   "notes": "POSSIBLY CLOSED: store site lists only the downtown location"
   },
   {
    "id": "tn-0072",
@@ -3016,7 +3017,7 @@
    "lat": 36.2292,
    "lng": -86.72506,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Daily 11am-5pm",
    "website": "https://highclasshillbilly.com",
    "phone": "",
    "tags": [
@@ -3024,15 +3025,15 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
-    "notes",
+    "hch",
     "opry"
    ],
-   "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
+   "source_url": "https://highclasshillbilly.com/pages/hours-and-location ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "phone"
    ],
-   "notes": ""
+   "notes": "Luxury tier; e.g. $175-$400 statement pieces"
   },
   {
    "id": "tn-0074",
@@ -3173,30 +3174,32 @@
     "home",
     "decor"
    ],
-   "address": "3109 Gallatin Pike",
+   "address": "4106 Gallatin Pike",
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": 36.20519,
-   "lng": -86.73758,
-   "needs_geocode": false,
-   "hours": "Weekdays by appointment; Sat-Sun open",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Tue-Fri 10am-5pm; Sat-Sun 9am-5pm (Mon unlisted)",
    "website": "https://palomavintagegoods.com",
    "phone": "",
    "tags": [
-    "curated",
-    "appointment"
+    "curated"
    ],
    "approx_drive_min_est": 15,
    "source": [
+    "paloma",
     "sbv"
    ],
-   "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
+   "source_url": "https://palomavintagegoods.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "lat",
+    "lng",
+    "phone"
    ],
-   "notes": "US/Mexico/Europe home goods"
+   "notes": "Moved: store site gives 4106 Gallatin Pike (older guide: 3109)"
   },
   {
    "id": "tn-0078",
@@ -3303,7 +3306,7 @@
    "lat": 36.17411,
    "lng": -86.75107,
    "needs_geocode": false,
-   "hours": "Closed Tue-Wed",
+   "hours": "Mon 11-5; Tue-Wed closed; Thu-Sat 11-5; Sun 12-5",
    "website": "https://www.musiccityvtg.com",
    "phone": "",
    "tags": [
@@ -3311,16 +3314,13 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
-    "lexy1",
-    "notes"
+    "mcv",
+    "lexy1"
    ],
-   "source_url": "https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
+   "source_url": "https://www.musiccityvtg.com/pages/visit-us-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "address",
-    "hours"
-   ],
-   "notes": "Another guide lists 2503 Gallatin Pike; confirm current location"
+   "uncertain_fields": [],
+   "notes": "Address/hours from store site"
   },
   {
    "id": "tn-0081",
@@ -3422,24 +3422,20 @@
    "lat": 36.19215,
    "lng": -86.74474,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 11am-7pm; Sun 12-5pm",
    "website": "https://blackshagvintage.com",
    "phone": "615-626-1606",
    "tags": [
-    "curated",
-    "appointment"
+    "curated"
    ],
    "approx_drive_min_est": 15,
    "source": [
-    "notes",
-    "loc8",
+    "bsv",
     "vandy"
    ],
-   "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
+   "source_url": "https://blackshagvintage.com/pages/flagship ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "uncertain_fields": [],
    "notes": "Highest price tier; jeans often $100+; in a 1930s firehouse"
   },
   {
@@ -3496,13 +3492,13 @@
     "tees",
     "kids"
    ],
-   "address": "604 Gallatin Ave Ste 109",
+   "address": "604 Gallatin Ave Ste 100",
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": 36.18227,
-   "lng": -86.74909,
-   "needs_geocode": false,
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
    "hours": "",
    "website": "https://www.starstruckvintage.com",
    "phone": "615-679-9675",
@@ -3511,17 +3507,18 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
+    "ssv",
     "paste",
-    "lexy1",
-    "notes",
-    "loc8"
+    "lexy1"
    ],
-   "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
+   "source_url": "https://www.starstruckvintage.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "lat",
+    "lng"
    ],
-   "notes": "1920s-80s; one guide lists 910 Woodland St (likely outdated)"
+   "notes": "1920s-80s; address confirmed on store site"
   },
   {
    "id": "tn-0086",
@@ -3546,7 +3543,7 @@
    "lat": 36.17732,
    "lng": -86.74918,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon & Wed-Sat 12-6pm; Sun 12-5pm; Tue by appointment",
    "website": "https://goodbuygirlsnashville.com",
    "phone": "",
    "tags": [
@@ -3554,14 +3551,14 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
+    "tnvac",
     "paste",
-    "lexy1",
-    "notes"
+    "lexy1"
    ],
-   "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
+   "source_url": "https://www.tnvacation.com/local/nashville-goodbuy-girls ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "phone"
    ],
    "notes": ""
   },
@@ -3629,7 +3626,7 @@
    "lat": 36.17855,
    "lng": -86.75078,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Daily 11am-7pm; Tue closed",
    "website": "https://hipzipper.com",
    "phone": "615-228-1942",
    "tags": [
@@ -3637,16 +3634,13 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
+    "hz",
     "paste",
-    "lexy1",
-    "notes",
-    "loc8"
+    "lexy1"
    ],
-   "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
+   "source_url": "https://hipzipper.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "uncertain_fields": [],
    "notes": "Oldest all-vintage shop in Nashville (since 1999)"
   },
   {
@@ -3988,9 +3982,10 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "status"
    ],
-   "notes": ""
+   "notes": "Former Gallatin Rd location permanently closed (Nashville Guru); confirm Old Hickory shop open"
   },
   {
    "id": "tn-0098",
@@ -4006,7 +4001,7 @@
     "clothing",
     "records"
    ],
-   "address": "Fifth + Broadway (listed as 5040 Broadway)",
+   "address": "5040 Broadway Ste 108-A",
    "city": "Nashville",
    "state": "TN",
    "zip": "37203",
@@ -4014,7 +4009,7 @@
    "lng": -86.78036,
    "needs_geocode": false,
    "hours": "",
-   "website": "https://garagesalevintage.com",
+   "website": "https://garagesalevintage.com/nashville-1",
    "phone": "615-891-7635",
    "tags": [
     "curated",
@@ -4022,16 +4017,15 @@
    ],
    "approx_drive_min_est": 15,
    "source": [
-    "atlas",
-    "notes"
+    "gsv",
+    "atlas"
    ],
-   "source_url": "https://thriftshopatlas.com/tennessee/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
+   "source_url": "https://www.garagesalevintage.com/nashville-1 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "address",
     "hours"
    ],
-   "notes": "Inside Fifth + Broadway complex"
+   "notes": "Fifth + Broadway complex; address confirmed on store site"
   },
   {
    "id": "tn-0099",
@@ -4049,14 +4043,15 @@
     "books",
     "games",
     "clothing",
-    "boots"
+    "boots",
+    "collectibles"
    ],
    "address": "2110 8th Ave S",
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": 36.13171,
-   "lng": -86.77888,
+   "lat": 36.13164,
+   "lng": -86.7789,
    "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/starlandemporium",
@@ -4068,58 +4063,19 @@
    "source": [
     "loc8",
     "notes",
-    "sbv"
+    "sbv",
+    "nguru_starland"
    ],
-   "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "address",
-    "hours"
-   ],
-   "notes": "Another guide lists 210 8th Ave S"
-  },
-  {
-   "id": "tn-0100",
-   "slug": "pre-to-post-modern",
-   "name": "Pre to Post Modern",
-   "types": [
-    "vintage",
-    "antique_shop"
-   ],
-   "is_vintage": true,
-   "is_thrift": false,
-   "price_level": "$$$",
-   "categories": [
-    "furniture",
-    "home"
-   ],
-   "address": "2110 8th Ave S",
-   "city": "Nashville",
-   "state": "TN",
-   "zip": "37204",
-   "lat": 36.13164,
-   "lng": -86.7789,
-   "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "615-292-1958",
-   "tags": [
-    "curated"
-   ],
-   "approx_drive_min_est": 15,
-   "source": [
-    "atlas"
-   ],
-   "source_url": "https://thriftshopatlas.com/tennessee/",
+   "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://nashvilleguru.com/businesses/starland-vintage-unusual",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "phone"
    ],
-   "notes": ""
+   "notes": "Address confirmed (Nashville Guru, Nivessa). Coords from same-address listing. Alt phone 615-292-1958. Clothing mostly $30+, novelties cheap"
   },
   {
-   "id": "tn-0101",
+   "id": "tn-0100",
    "slug": "savant-vintage",
    "name": "Savant Vintage",
    "types": [
@@ -4159,7 +4115,7 @@
    "notes": "Steep prices"
   },
   {
-   "id": "tn-0102",
+   "id": "tn-0101",
    "slug": "patina-co",
    "name": "Patina + Co.",
    "types": [
@@ -4198,7 +4154,7 @@
    "notes": "European wood furniture"
   },
   {
-   "id": "tn-0103",
+   "id": "tn-0102",
    "slug": "gaslamp-antiques",
    "name": "GasLamp Antiques",
    "types": [
@@ -4239,7 +4195,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0104",
+   "id": "tn-0103",
    "slug": "gaslamp-too",
    "name": "GasLamp Too",
    "types": [
@@ -4280,7 +4236,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0105",
+   "id": "tn-0104",
    "slug": "southeastern-salvage-home-emporium",
    "name": "Southeastern Salvage Home Emporium",
    "types": [
@@ -4319,7 +4275,7 @@
    "notes": "Mostly surplus/closeout; included as salvage"
   },
   {
-   "id": "tn-0106",
+   "id": "tn-0105",
    "slug": "dashwood-vintage-flora",
    "name": "Dashwood Vintage & Flora",
    "types": [
@@ -4341,25 +4297,26 @@
    "lat": 36.21853,
    "lng": -86.69564,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Wed-Sun 10am-4pm; Mon-Tue closed",
    "website": "https://dashwoodtn.com",
-   "phone": "",
+   "phone": "615-712-7091",
    "tags": [
     "curated"
    ],
    "approx_drive_min_est": 15,
    "source": [
+    "dash",
     "sbv"
    ],
-   "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
+   "source_url": "https://dashwoodtn.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "phone"
    ],
    "notes": "MCM furniture"
   },
   {
-   "id": "tn-0107",
+   "id": "tn-0106",
    "slug": "music-valley-antiques-marketplace",
    "name": "Music Valley Antiques & Marketplace",
    "types": [
@@ -4399,7 +4356,7 @@
    "notes": "~50 booths near Opry"
   },
   {
-   "id": "tn-0108",
+   "id": "tn-0107",
    "slug": "wicked-ollie-s",
    "name": "Wicked Ollie's",
    "types": [
@@ -4437,7 +4394,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0109",
+   "id": "tn-0108",
    "slug": "vinterest",
    "name": "Vinterest",
    "types": [
@@ -4476,7 +4433,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0110",
+   "id": "tn-0109",
    "slug": "bits-pieces-germantown",
    "name": "Bits & Pieces (Germantown)",
    "types": [
@@ -4515,7 +4472,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0111",
+   "id": "tn-0110",
    "slug": "cool-stuff-weird-things",
    "name": "Cool Stuff Weird Things",
    "types": [
@@ -4554,7 +4511,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0112",
+   "id": "tn-0111",
    "slug": "vintage-west",
    "name": "Vintage West",
    "types": [
@@ -4592,7 +4549,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0113",
+   "id": "tn-0112",
    "slug": "unique-thrift-store",
    "name": "Unique Thrift Store",
    "types": [
@@ -4630,7 +4587,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0114",
+   "id": "tn-0113",
    "slug": "this-n-that-thrift-shop",
    "name": "This-N-That Thrift Shop",
    "types": [
@@ -4670,7 +4627,7 @@
    "notes": "Volunteer-run; biggest restock Tuesdays (line before open)"
   },
   {
-   "id": "tn-0115",
+   "id": "tn-0114",
    "slug": "12th-avenue-thrift-osd",
    "name": "12th Avenue Thrift (OSD)",
    "types": [
@@ -4709,7 +4666,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0116",
+   "id": "tn-0115",
    "slug": "we-got-it",
    "name": "We GOT It.",
    "types": [
@@ -4747,7 +4704,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0117",
+   "id": "tn-0116",
    "slug": "the-little-thrift-stop",
    "name": "The Little Thrift Stop",
    "types": [
@@ -4784,7 +4741,7 @@
    "notes": "Bellevue"
   },
   {
-   "id": "tn-0118",
+   "id": "tn-0117",
    "slug": "all-things-possible-bargain-center",
    "name": "All Things Possible Bargain Center",
    "types": [
@@ -4821,7 +4778,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0119",
+   "id": "tn-0118",
    "slug": "little-luna-vintage",
    "name": "Little Luna Vintage",
    "types": [
@@ -4858,7 +4815,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0120",
+   "id": "tn-0119",
    "slug": "nashville-dry-goods",
    "name": "Nashville Dry Goods",
    "types": [
@@ -4895,7 +4852,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0121",
+   "id": "tn-0120",
    "slug": "decent-folk-vintage",
    "name": "Decent Folk Vintage",
    "types": [
@@ -4932,7 +4889,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0122",
+   "id": "tn-0121",
    "slug": "designer-renaissance",
    "name": "Designer Renaissance",
    "types": [
@@ -4969,7 +4926,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0123",
+   "id": "tn-0122",
    "slug": "designer-finds",
    "name": "Designer Finds",
    "types": [
@@ -4983,7 +4940,7 @@
     "clothing",
     "handbags"
    ],
-   "address": "2210 Crestmoor Rd Ste 5",
+   "address": "2210 Crestmoor Rd Ste 5 (Gallery at Green Hills)",
    "city": "Nashville",
    "state": "TN",
    "zip": "37215",
@@ -4991,25 +4948,23 @@
    "lng": -86.81493,
    "needs_geocode": false,
    "hours": "Mon-Sat 10am-5pm; Sun closed",
-   "website": "http://www.designerfindsnashville.com",
+   "website": "https://shopdesignerfinds.com",
    "phone": "615-279-1994",
    "tags": [
     "curated"
    ],
    "approx_drive_min_est": 15,
    "source": [
-    "atlas",
-    "loc8"
+    "dfind",
+    "atlas"
    ],
-   "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
+   "source_url": "https://shopdesignerfinds.com/ ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "address"
-   ],
-   "notes": "One source lists 4117 Hillsboro Pike #103"
+   "uncertain_fields": [],
+   "notes": "Address/hours confirmed on store site; text 'Designer' to 615-701-4999 for sales"
   },
   {
-   "id": "tn-0124",
+   "id": "tn-0123",
    "slug": "the-luxury-label",
    "name": "The Luxury Label",
    "types": [
@@ -5049,7 +5004,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0125",
+   "id": "tn-0124",
    "slug": "store-5a",
    "name": "STORE 5a",
    "types": [
@@ -5092,7 +5047,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0126",
+   "id": "tn-0125",
    "slug": "fashion-alteration-consignment",
    "name": "Fashion Alteration & Consignment",
    "types": [
@@ -5128,7 +5083,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0127",
+   "id": "tn-0126",
    "slug": "flip",
    "name": "Flip",
    "types": [
@@ -5169,7 +5124,7 @@
    "notes": "Source undated; confirm still open"
   },
   {
-   "id": "tn-0128",
+   "id": "tn-0127",
    "slug": "carter-vintage-guitars",
    "name": "Carter Vintage Guitars",
    "types": [
@@ -5207,7 +5162,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0129",
+   "id": "tn-0128",
    "slug": "ladies-of-charity-thrift-shop",
    "name": "Ladies of Charity Thrift Shop",
    "types": [
@@ -5247,7 +5202,7 @@
    "notes": "Funds emergency assistance"
   },
   {
-   "id": "tn-0130",
+   "id": "tn-0129",
    "slug": "edgehill-free-store",
    "name": "Edgehill Free Store",
    "types": [
@@ -5284,7 +5239,7 @@
    "notes": "Free items"
   },
   {
-   "id": "tn-0131",
+   "id": "tn-0130",
    "slug": "hillsboro-vintage-market",
    "name": "Hillsboro Vintage Market",
    "types": [
@@ -5325,7 +5280,7 @@
    "notes": "Prices negotiable"
   },
   {
-   "id": "tn-0132",
+   "id": "tn-0131",
    "slug": "nashville-flea-market-fairgrounds",
    "name": "Nashville Flea Market (Fairgrounds)",
    "types": [
@@ -5367,7 +5322,7 @@
    "notes": "One of the largest monthly flea markets in the US"
   },
   {
-   "id": "tn-0133",
+   "id": "tn-0132",
    "slug": "seventh-day-adventist-community-services",
    "name": "Seventh-day Adventist Community Services",
    "types": [
@@ -5406,7 +5361,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0134",
+   "id": "tn-0133",
    "slug": "treasure-hunters-thrift-store",
    "name": "Treasure Hunters Thrift Store",
    "types": [
@@ -5444,7 +5399,7 @@
    "notes": "Goodlettsville Help Center"
   },
   {
-   "id": "tn-0135",
+   "id": "tn-0134",
    "slug": "rare-bird-antique-mall",
    "name": "Rare Bird Antique Mall",
    "types": [
@@ -5482,7 +5437,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0136",
+   "id": "tn-0135",
    "slug": "goodlettsville-antique-mall",
    "name": "Goodlettsville Antique Mall",
    "types": [
@@ -5521,7 +5476,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0137",
+   "id": "tn-0136",
    "slug": "finders-keepers-consignment-furniture",
    "name": "Finders Keepers Consignment Furniture",
    "types": [
@@ -5558,7 +5513,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0138",
+   "id": "tn-0137",
    "slug": "hendersonville-samaritan-thrift-store",
    "name": "Hendersonville Samaritan Thrift Store",
    "types": [
@@ -5600,7 +5555,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0139",
+   "id": "tn-0138",
    "slug": "grateful-thrifts-and-friends",
    "name": "Grateful Thrifts and Friends",
    "types": [
@@ -5637,7 +5592,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0140",
+   "id": "tn-0139",
    "slug": "j-k-consign-around",
    "name": "J&K Consign Around",
    "types": [
@@ -5674,7 +5629,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0141",
+   "id": "tn-0140",
    "slug": "little-ones-n-reruns",
    "name": "Little Ones N' Reruns",
    "types": [
@@ -5712,7 +5667,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0142",
+   "id": "tn-0141",
    "slug": "wiggles-giggles-kids-consignment-sale",
    "name": "Wiggles Giggles Kids Consignment Sale",
    "types": [
@@ -5751,7 +5706,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0143",
+   "id": "tn-0142",
    "slug": "gallatin-cares",
    "name": "Gallatin Cares",
    "types": [
@@ -5790,7 +5745,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0144",
+   "id": "tn-0143",
    "slug": "secret-garden",
    "name": "Secret Garden",
    "types": [
@@ -5826,7 +5781,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0145",
+   "id": "tn-0144",
    "slug": "up-down-closet",
    "name": "Up & Down Closet",
    "types": [
@@ -5863,7 +5818,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0146",
+   "id": "tn-0145",
    "slug": "second-chances-consignment-boutique",
    "name": "Second Chances Consignment Boutique",
    "types": [
@@ -5899,7 +5854,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0147",
+   "id": "tn-0146",
    "slug": "grace-and-faith-ladies-consignment",
    "name": "Grace and Faith Ladies Consignment",
    "types": [
@@ -5935,7 +5890,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0148",
+   "id": "tn-0147",
    "slug": "hope-center-thrift-store",
    "name": "Hope Center Thrift Store",
    "types": [
@@ -5974,7 +5929,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0149",
+   "id": "tn-0148",
    "slug": "joann-s-thrift-store",
    "name": "Joann's Thrift Store",
    "types": [
@@ -6011,7 +5966,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0150",
+   "id": "tn-0149",
    "slug": "canis-corner-vintage-more",
    "name": "Canis Corner Vintage & More",
    "types": [
@@ -6048,7 +6003,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0151",
+   "id": "tn-0150",
    "slug": "non-stop-thrift-shop",
    "name": "Non Stop Thrift Shop",
    "types": [
@@ -6085,7 +6040,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0152",
+   "id": "tn-0151",
    "slug": "sanders-restoration-and-thrift",
    "name": "Sanders Restoration and Thrift",
    "types": [
@@ -6122,7 +6077,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0153",
+   "id": "tn-0152",
    "slug": "c-o-p-e-thrift",
    "name": "C.O.P.E. Thrift",
    "types": [
@@ -6162,7 +6117,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0154",
+   "id": "tn-0153",
    "slug": "hometown-thrift-co",
    "name": "Hometown Thrift Co",
    "types": [
@@ -6200,7 +6155,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0155",
+   "id": "tn-0154",
    "slug": "lloyd-s-finds",
    "name": "Lloyd's Finds",
    "types": [
@@ -6236,7 +6191,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0156",
+   "id": "tn-0155",
    "slug": "pappy-s-knives-and-antiques",
    "name": "Pappy's Knives and Antiques",
    "types": [
@@ -6272,7 +6227,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0157",
+   "id": "tn-0156",
    "slug": "ms-rhonda-s-antiques-more",
    "name": "Ms. Rhonda's Antiques & More",
    "types": [
@@ -6309,7 +6264,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0158",
+   "id": "tn-0157",
    "slug": "uptown-treasures-and-consignment",
    "name": "Uptown Treasures and Consignment",
    "types": [
@@ -6346,7 +6301,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0159",
+   "id": "tn-0158",
    "slug": "sugar-pea-fashion-exchange",
    "name": "Sugar Pea Fashion Exchange",
    "types": [
@@ -6382,7 +6337,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0160",
+   "id": "tn-0159",
    "slug": "mt-juliet-help-center",
    "name": "Mt. Juliet Help Center",
    "types": [
@@ -6422,7 +6377,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0161",
+   "id": "tn-0160",
    "slug": "the-dragonfly-consignment-shop",
    "name": "The Dragonfly Consignment Shop",
    "types": [
@@ -6458,7 +6413,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0162",
+   "id": "tn-0161",
    "slug": "memories-consignment-shop",
    "name": "Memories Consignment Shop",
    "types": [
@@ -6495,7 +6450,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0163",
+   "id": "tn-0162",
    "slug": "children-s-trove-consignment",
    "name": "Children's Trove Consignment",
    "types": [
@@ -6532,7 +6487,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0164",
+   "id": "tn-0163",
    "slug": "attic-trinkets-treasures",
    "name": "Attic Trinkets & Treasures",
    "types": [
@@ -6573,7 +6528,7 @@
    "notes": "Also sells local honey"
   },
   {
-   "id": "tn-0165",
+   "id": "tn-0164",
    "slug": "simply-vintage-antiques",
    "name": "Simply Vintage Antiques",
    "types": [
@@ -6616,7 +6571,7 @@
    "notes": "MCM furniture"
   },
   {
-   "id": "tn-0166",
+   "id": "tn-0165",
    "slug": "gargoyles-french-door",
    "name": "Gargoyles French Door",
    "types": [
@@ -6656,7 +6611,7 @@
    "notes": "French imports; warehouse by reservation; city on address unconfirmed"
   },
   {
-   "id": "tn-0167",
+   "id": "tn-0166",
    "slug": "the-basement-marketplace",
    "name": "The Basement Marketplace",
    "types": [
@@ -6696,7 +6651,7 @@
    "notes": "Mix of artisan + vendor finds"
   },
   {
-   "id": "tn-0168",
+   "id": "tn-0167",
    "slug": "haven-house-thrift-store",
    "name": "Haven House Thrift Store",
    "types": [
@@ -6736,7 +6691,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0169",
+   "id": "tn-0168",
    "slug": "twice-is-nice-lebanon",
    "name": "Twice Is Nice (Lebanon)",
    "types": [
@@ -6774,7 +6729,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0170",
+   "id": "tn-0169",
    "slug": "antiques-on-231",
    "name": "Antiques on 231",
    "types": [
@@ -6813,7 +6768,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0171",
+   "id": "tn-0170",
    "slug": "lebanon-flea-market",
    "name": "Lebanon Flea Market",
    "types": [
@@ -6855,7 +6810,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0172",
+   "id": "tn-0171",
    "slug": "graceworks-thrift-store",
    "name": "GraceWorks Thrift Store",
    "types": [
@@ -6900,7 +6855,7 @@
    "notes": "Half price 2nd Saturday monthly; 'influencer's closet' section"
   },
   {
-   "id": "tn-0173",
+   "id": "tn-0172",
    "slug": "our-thrift-store",
    "name": "Our Thrift Store",
    "types": [
@@ -6939,7 +6894,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0174",
+   "id": "tn-0173",
    "slug": "creekside-trading",
    "name": "Creekside Trading",
    "types": [
@@ -6976,7 +6931,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0175",
+   "id": "tn-0174",
    "slug": "franklin-antique-mall",
    "name": "Franklin Antique Mall",
    "types": [
@@ -7013,7 +6968,7 @@
    "notes": "60+ dealers in old ice house"
   },
   {
-   "id": "tn-0176",
+   "id": "tn-0175",
    "slug": "winchester-antique-mall",
    "name": "Winchester Antique Mall",
    "types": [
@@ -7055,7 +7010,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0177",
+   "id": "tn-0176",
    "slug": "the-find",
    "name": "The Find",
    "types": [
@@ -7098,7 +7053,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0178",
+   "id": "tn-0177",
    "slug": "the-village-antiques-gifts",
    "name": "The Village Antiques & Gifts",
    "types": [
@@ -7137,7 +7092,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0179",
+   "id": "tn-0178",
    "slug": "brass-monkey-vintage",
    "name": "Brass Monkey Vintage",
    "types": [
@@ -7174,7 +7129,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0180",
+   "id": "tn-0179",
    "slug": "like-new-used-furniture-and-more",
    "name": "Like New Used Furniture and More",
    "types": [
@@ -7210,7 +7165,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0181",
+   "id": "tn-0180",
    "slug": "third-stop-thrift-shop",
    "name": "Third Stop Thrift Shop",
    "types": [
@@ -7247,7 +7202,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0182",
+   "id": "tn-0181",
    "slug": "spring-hill-antique-mall",
    "name": "Spring Hill Antique Mall",
    "types": [
@@ -7267,7 +7222,7 @@
    "lat": 35.75152,
    "lng": -86.92811,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
    "website": "https://springhillantiquemall.com",
    "phone": "931-489-0022",
    "tags": [
@@ -7275,17 +7230,18 @@
    ],
    "approx_drive_min_est": 35,
    "source": [
+    "shm",
     "trail"
    ],
-   "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
+   "source_url": "https://springhillantiquemall.com ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "Sun hours inferred from site"
   },
   {
-   "id": "tn-0183",
+   "id": "tn-0182",
    "slug": "second-time-around",
    "name": "Second Time Around",
    "types": [
@@ -7322,7 +7278,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0184",
+   "id": "tn-0183",
    "slug": "thriftlove",
    "name": "Thriftlove",
    "types": [
@@ -7360,7 +7316,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0185",
+   "id": "tn-0184",
    "slug": "common-threads-family-center",
    "name": "Common Threads (Family Center)",
    "types": [
@@ -7397,7 +7353,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0186",
+   "id": "tn-0185",
    "slug": "glover-s-second-hand-and-handmade",
    "name": "Glover's Second Hand and Handmade",
    "types": [
@@ -7436,7 +7392,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0187",
+   "id": "tn-0186",
    "slug": "never-grow-up-consignment",
    "name": "Never Grow Up Consignment",
    "types": [
@@ -7475,7 +7431,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0188",
+   "id": "tn-0187",
    "slug": "columbia-antique-marketplace",
    "name": "Columbia Antique Marketplace",
    "types": [
@@ -7515,7 +7471,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0189",
+   "id": "tn-0188",
    "slug": "treasure-village",
    "name": "Treasure Village",
    "types": [
@@ -7551,7 +7507,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0190",
+   "id": "tn-0189",
    "slug": "carters-creek-station-antiques",
    "name": "Carters Creek Station Antiques",
    "types": [
@@ -7586,7 +7542,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0191",
+   "id": "tn-0190",
    "slug": "steered-straight-too-furniture-thrift",
    "name": "Steered Straight Too Furniture & Thrift",
    "types": [
@@ -7623,7 +7579,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0192",
+   "id": "tn-0191",
    "slug": "steered-straight-thrift-store",
    "name": "Steered Straight Thrift Store",
    "types": [
@@ -7662,7 +7618,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0193",
+   "id": "tn-0192",
    "slug": "garden-patch-thrift-shoppe",
    "name": "Garden Patch Thrift Shoppe",
    "types": [
@@ -7698,7 +7654,7 @@
    "notes": "Greenhouse Ministries"
   },
   {
-   "id": "tn-0194",
+   "id": "tn-0193",
    "slug": "outreach-thrift-store-se-broad",
    "name": "Outreach Thrift Store (SE Broad)",
    "types": [
@@ -7735,7 +7691,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0195",
+   "id": "tn-0194",
    "slug": "outreach-thrift-rutherford-blvd",
    "name": "Outreach Thrift (Rutherford Blvd)",
    "types": [
@@ -7772,7 +7728,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0196",
+   "id": "tn-0195",
    "slug": "all-things-possible-bargain-center-murfreesboro",
    "name": "All Things Possible Bargain Center (Murfreesboro)",
    "types": [
@@ -7808,7 +7764,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0197",
+   "id": "tn-0196",
    "slug": "funtiques",
    "name": "FunTiques",
    "types": [
@@ -7844,7 +7800,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0198",
+   "id": "tn-0197",
    "slug": "the-walk-in-closet",
    "name": "The Walk In Closet",
    "types": [
@@ -7881,7 +7837,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0199",
+   "id": "tn-0198",
    "slug": "four-sisters-antiques-vintage",
    "name": "Four Sisters Antiques & Vintage",
    "types": [
@@ -7920,7 +7876,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0200",
+   "id": "tn-0199",
    "slug": "honey-bee-antique-market",
    "name": "Honey Bee Antique Market",
    "types": [
@@ -7958,7 +7914,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0201",
+   "id": "tn-0200",
    "slug": "re-invintage-home",
    "name": "Re-Invintage Home",
    "types": [
@@ -7995,7 +7951,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0202",
+   "id": "tn-0201",
    "slug": "over-the-hill-antiques",
    "name": "Over The Hill Antiques",
    "types": [
@@ -8031,7 +7987,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0203",
+   "id": "tn-0202",
    "slug": "old-feed-store-antique-mall",
    "name": "Old Feed Store Antique Mall",
    "types": [
@@ -8070,7 +8026,7 @@
    "notes": "Edge of 1-hr range"
   },
   {
-   "id": "tn-0204",
+   "id": "tn-0203",
    "slug": "higgins-flea-market",
    "name": "Higgins Flea Market",
    "types": [
@@ -8109,7 +8065,7 @@
    "notes": "Edge of 1-hr range"
   },
   {
-   "id": "tn-0205",
+   "id": "tn-0204",
    "slug": "the-corner-basket",
    "name": "The Corner Basket",
    "types": [
@@ -8147,7 +8103,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0206",
+   "id": "tn-0205",
    "slug": "lay-it-up-thrift-store",
    "name": "Lay It Up Thrift Store",
    "types": [
@@ -8184,7 +8140,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0207",
+   "id": "tn-0206",
    "slug": "bits-pieces-shelbyville",
    "name": "Bits & Pieces (Shelbyville)",
    "types": [
@@ -8223,7 +8179,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0208",
+   "id": "tn-0207",
    "slug": "be-mine-kids-consign",
    "name": "Be Mine Kids Consign",
    "types": [
@@ -8260,7 +8216,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0209",
+   "id": "tn-0208",
    "slug": "ole-grapevine-antique-shoppe",
    "name": "Ole Grapevine Antique Shoppe",
    "types": [
@@ -8296,7 +8252,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0210",
+   "id": "tn-0209",
    "slug": "the-shop-thrift-store",
    "name": "The Shop Thrift Store",
    "types": [
@@ -8333,7 +8289,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0211",
+   "id": "tn-0210",
    "slug": "lorita-s-open-door",
    "name": "LoRita's Open Door",
    "types": [
@@ -8371,7 +8327,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0212",
+   "id": "tn-0211",
    "slug": "the-good-deal-store",
    "name": "The Good Deal Store",
    "types": [
@@ -8409,7 +8365,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0213",
+   "id": "tn-0212",
    "slug": "yesterday-s-treasures-today",
    "name": "Yesterday's Treasures TODAY",
    "types": [
@@ -8446,7 +8402,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0214",
+   "id": "tn-0213",
    "slug": "high-cotton",
    "name": "High Cotton",
    "types": [
@@ -8484,7 +8440,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0215",
+   "id": "tn-0214",
    "slug": "pdi-thrift-store",
    "name": "PDI Thrift Store",
    "types": [
@@ -8522,7 +8478,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0216",
+   "id": "tn-0215",
    "slug": "bam-thrift",
    "name": "BAM Thrift",
    "types": [
@@ -8560,7 +8516,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0217",
+   "id": "tn-0216",
    "slug": "new-spring-thrift-store",
    "name": "New Spring Thrift Store",
    "types": [
@@ -8597,7 +8553,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0218",
+   "id": "tn-0217",
    "slug": "maxx-trash-and-treasure",
    "name": "Maxx Trash and Treasure",
    "types": [
@@ -8634,7 +8590,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0219",
+   "id": "tn-0218",
    "slug": "the-novelty-shop",
    "name": "The Novelty Shop",
    "types": [
@@ -8673,7 +8629,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0220",
+   "id": "tn-0219",
    "slug": "patches-collectibles",
    "name": "Patches' Collectibles",
    "types": [
@@ -8709,7 +8665,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0221",
+   "id": "tn-0220",
    "slug": "piggy-s-nic-nac-shack",
    "name": "Piggy's Nic Nac Shack",
    "types": [
@@ -8747,7 +8703,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0222",
+   "id": "tn-0221",
    "slug": "s-and-r-new-and-used-treasures",
    "name": "S and R New and Used Treasures",
    "types": [
@@ -8784,7 +8740,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0223",
+   "id": "tn-0222",
    "slug": "miss-lucille-s-marketplace",
    "name": "Miss Lucille's Marketplace",
    "types": [
@@ -8825,7 +8781,7 @@
    "notes": "Has a cafe"
   },
   {
-   "id": "tn-0224",
+   "id": "tn-0223",
    "slug": "out-of-the-past-antiques-collectibles",
    "name": "Out of the Past Antiques & Collectibles",
    "types": [
@@ -8862,7 +8818,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0225",
+   "id": "tn-0224",
    "slug": "pedigo-s-madison-street-antiques",
    "name": "Pedigo's Madison Street Antiques",
    "types": [
@@ -8899,7 +8855,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0226",
+   "id": "tn-0225",
    "slug": "rocking-horse-antiques",
    "name": "Rocking Horse Antiques",
    "types": [
@@ -8937,7 +8893,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0227",
+   "id": "tn-0226",
    "slug": "second-chance-antiques-treasures-the-radical-relic",
    "name": "Second Chance Antiques & Treasures / The Radical Relic",
    "types": [
@@ -8979,7 +8935,7 @@
    "notes": "Two listings share this address"
   },
   {
-   "id": "tn-0228",
+   "id": "tn-0227",
    "slug": "the-shoppes-at-sango",
    "name": "The Shoppes at Sango",
    "types": [
@@ -9022,7 +8978,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0229",
+   "id": "tn-0228",
    "slug": "warehouse-41-this-old-place",
    "name": "Warehouse 41 / This Old Place",
    "types": [
@@ -9061,7 +9017,7 @@
    "notes": "Article also gives 1214 College St"
   },
   {
-   "id": "tn-0230",
+   "id": "tn-0229",
    "slug": "the-refinery-on-the-river",
    "name": "The Refinery on the River",
    "types": [
@@ -9100,7 +9056,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0231",
+   "id": "tn-0230",
    "slug": "creekside-farm-antiques-restoration",
    "name": "Creekside Farm Antiques & Restoration",
    "types": [
@@ -9136,7 +9092,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0232",
+   "id": "tn-0231",
    "slug": "shady-pines-vintage-market",
    "name": "Shady Pines Vintage Market",
    "types": [
@@ -9176,7 +9132,7 @@
    "notes": ""
   },
   {
-   "id": "tn-0233",
+   "id": "tn-0232",
    "slug": "southern-kentucky-flea-market",
    "name": "Southern Kentucky Flea Market",
    "types": [
@@ -9214,6 +9170,671 @@
     "zip"
    ],
    "notes": "Kentucky, just over state line"
+  },
+  {
+   "id": "tn-0233",
+   "slug": "antique-archaeology",
+   "name": "Antique Archaeology",
+   "types": [
+    "antique_shop",
+    "vintage"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$$",
+   "categories": [
+    "antiques",
+    "collectibles",
+    "merch"
+   ],
+   "address": "1300 Clinton St (Marathon Village)",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37203",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-810-9906",
+   "tags": [
+    "curated"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": "American Pickers TV store; part merch shop"
+  },
+  {
+   "id": "tn-0234",
+   "slug": "70-south-antiques-vintage-market-nashville",
+   "name": "70 South Antiques / Vintage Market Nashville",
+   "types": [
+    "antique_mall",
+    "vintage"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques",
+    "vintage",
+    "home"
+   ],
+   "address": "7103 Highway 70 S",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37221",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "629-333-5230",
+   "tags": [
+    "multi_vendor"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": "Bellevue; also houses The French Den, ReNew II booths"
+  },
+  {
+   "id": "tn-0235",
+   "slug": "preservation-station-architectural-salvage",
+   "name": "Preservation Station / Architectural Salvage",
+   "types": [
+    "salvage",
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "architectural_salvage",
+    "lighting",
+    "hardware"
+   ],
+   "address": "1809 8th Ave S",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37203",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-292-3595",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0236",
+   "slug": "classic-modern",
+   "name": "Classic Modern",
+   "types": [
+    "vintage",
+    "antique_shop"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$$",
+   "categories": [
+    "furniture",
+    "mcm"
+   ],
+   "address": "2116 8th Ave S",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37204",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-297-5514",
+   "tags": [
+    "curated"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0237",
+   "slug": "fine-offerings-antiques",
+   "name": "Fine Offerings Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$$",
+   "categories": [
+    "antiques",
+    "furniture"
+   ],
+   "address": "2108 8th Ave S",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37204",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-460-7992",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0238",
+   "slug": "garden-park-antiques",
+   "name": "Garden Park Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques",
+    "garden"
+   ],
+   "address": "7121 Cockrill Bend Blvd",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37209",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-350-6655",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0239",
+   "slug": "hollis-and-green-antiques",
+   "name": "Hollis and Green Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "3990 Dickerson Pike",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37207",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-507-0179",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0240",
+   "slug": "marymont-plantation-antiques",
+   "name": "Marymont Plantation Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$$",
+   "categories": [
+    "antiques",
+    "furniture"
+   ],
+   "address": "4009 Hillsboro Pike",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37215",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-297-4902",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0241",
+   "slug": "mill-creek-mercantile",
+   "name": "Mill Creek Mercantile",
+   "types": [
+    "vintage",
+    "antique_mall"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "vintage",
+    "home",
+    "collectibles"
+   ],
+   "address": "205 McGavock Pike",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37214",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-760-5617",
+   "tags": [
+    "multi_vendor"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0242",
+   "slug": "polk-place-antiques",
+   "name": "Polk Place Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$$",
+   "categories": [
+    "antiques",
+    "furniture"
+   ],
+   "address": "5701 Old Harding Pike",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37205",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-353-1324",
+   "tags": [],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0243",
+   "slug": "the-collective-woodland-st",
+   "name": "The Collective (Woodland St)",
+   "types": [
+    "vintage"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "vintage",
+    "home"
+   ],
+   "address": "1008 Woodland St",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37206",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-771-7840",
+   "tags": [
+    "multi_vendor"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": "Type unconfirmed"
+  },
+  {
+   "id": "tn-0244",
+   "slug": "hail-dark-aesthetics",
+   "name": "Hail, Dark Aesthetics",
+   "types": [
+    "vintage"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "oddities",
+    "decor"
+   ],
+   "address": "2410 Gallatin Ave",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37206",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-727-4199",
+   "tags": [
+    "curated"
+   ],
+   "approx_drive_min_est": 15,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": "Oddities shop; type unconfirmed"
+  },
+  {
+   "id": "tn-0245",
+   "slug": "phoenix-flea-market",
+   "name": "Phoenix Flea Market",
+   "types": [
+    "flea_market"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [
+    "misc",
+    "collectibles"
+   ],
+   "address": "1409 Robinson Rd",
+   "city": "Old Hickory",
+   "state": "TN",
+   "zip": "37138",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-847-1044",
+   "tags": [
+    "multi_vendor"
+   ],
+   "approx_drive_min_est": 20,
+   "source": [
+    "nivessa"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0246",
+   "slug": "antique-corner-mall",
+   "name": "Antique Corner Mall",
+   "types": [
+    "antique_mall"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques",
+    "collectibles"
+   ],
+   "address": "128 N Main St",
+   "city": "Goodlettsville",
+   "state": "TN",
+   "zip": "37072",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-859-7673",
+   "tags": [
+    "multi_vendor"
+   ],
+   "approx_drive_min_est": 20,
+   "source": [
+    "nivessa_g"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/goodlettsville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0247",
+   "slug": "cast-and-found-vintiques",
+   "name": "Cast and Found Vintiques",
+   "types": [
+    "vintage",
+    "antique_shop"
+   ],
+   "is_vintage": true,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "vintage",
+    "home"
+   ],
+   "address": "126 N Main St",
+   "city": "Goodlettsville",
+   "state": "TN",
+   "zip": "37072",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-448-6586",
+   "tags": [],
+   "approx_drive_min_est": 20,
+   "source": [
+    "nivessa_g"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/goodlettsville",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "tn-0248",
+   "slug": "clairren-s-treasures",
+   "name": "Clairren's Treasures",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques",
+    "collectibles"
+   ],
+   "address": "11907 Lebanon Rd",
+   "city": "Mt. Juliet",
+   "state": "TN",
+   "zip": "37122",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "615-758-7272",
+   "tags": [],
+   "approx_drive_min_est": 25,
+   "source": [
+    "nivessa_mj"
+   ],
+   "source_url": "https://nivessa.com/antique_store/united-states/tn/mt-juliet",
+   "last_verified": "2026-12-13",
+   "uncertain_fields": [
+    "hours",
+    "lat",
+    "lng",
+    "website",
+    "zip"
+   ],
+   "notes": ""
   }
  ]
 }

@@ -130,7 +130,7 @@ const map = new maplibregl.Map({
   style: buildStyle(theme.map),
   center: [DOWNTOWN.lng, DOWNTOWN.lat],
   zoom: 9.2,
-  attributionControl: { compact: true, customAttribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+  attributionControl: { compact: true },
 });
 // ?view=lat,lng,zoom opens the map on a specific spot (shareable).
 const view = new URLSearchParams(location.search).get("view")?.split(",").map(Number);

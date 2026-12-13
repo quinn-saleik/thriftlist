@@ -37,6 +37,21 @@ SRC = {
  "unearth":"https://unearththevoyage.com/this-lebanon-tennessee-flea-market-opens-at-midnight-and-is-worth-the-weekend-drive-fbd7c603/",
  "vandy":"https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
  "sbc":"https://styleblueprint.com/nashville/everyday/best-consignment-shops-in-nashville/",
+ "nguru_starland":"https://nashvilleguru.com/businesses/starland-vintage-unusual",
+ "mcv":"https://www.musiccityvtg.com/pages/visit-us-east-nashville",
+ "ssv":"https://www.starstruckvintage.com/",
+ "gsv":"https://www.garagesalevintage.com/nashville-1",
+ "dfind":"https://shopdesignerfinds.com/",
+ "hz":"https://hipzipper.com/",
+ "bsv":"https://blackshagvintage.com/pages/flagship",
+ "hch":"https://highclasshillbilly.com/pages/hours-and-location",
+ "paloma":"https://palomavintagegoods.com",
+ "dash":"https://dashwoodtn.com",
+ "shm":"https://springhillantiquemall.com",
+ "tnvac":"https://www.tnvacation.com/local/nashville-goodbuy-girls",
+ "nivessa":"https://nivessa.com/antique_store/united-states/tn/nashville",
+ "nivessa_g":"https://nivessa.com/antique_store/united-states/tn/goodlettsville",
+ "nivessa_mj":"https://nivessa.com/antique_store/united-states/tn/mt-juliet",
  "opry":"https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
  "greenm":"https://www.greenmatters.com/style/thrift-stores-nashville",
  "citycast":"https://nashville.citycast.fm/best/thrift-stores-nashville",
@@ -157,24 +172,24 @@ for nm,t,p,cats,a,z,lat,lng,h,w,ph,tags,src,u,n in [
  ("Anaconda Vintage","vintage","$$","clothing|shoes|jewelry|home","1062 E Trinity Ln Ste 101","37216",None,None,"","https://www.anacondavintage.com","615-864-8635","curated","notes+lexy2+loc8","hours|lat|lng","Behind Grimey's; card/Apple Pay only (no cash); outdoor sale racks"),
  ("Lucky Stars Vintage Collective","vintage","$$","clothing|western|jewelry","1086 E Trinity Ln","37216",None,None,"","","","curated|multi_vendor","lexy2","hours|lat|lng|website",""),
  ("Cherry Picked","vintage","$$","clothing|accessories","341 Douglas Ave Ste 101","37207",36.19382,-86.76365,"Sun 10-6; Mon 11-5; Tue closed; Wed-Fri 11-5; Sat 10-6","http://cherrypickednashville.com/","615-578-2879","curated","atlas+lexy2","",""),
- ("Garage Sale Vintage (East Nashville)","vintage","$$","clothing|records","1100 Douglas Ave","37207",None,None,"","https://garagesalevintage.com","","curated|bar","cui+notes","hours|lat|lng","Vintage shop with bar"),
+ ("Garage Sale Vintage (East Nashville)","vintage","$$","clothing|records","1100 Douglas Ave","37207",None,None,"","https://garagesalevintage.com","","curated|bar","cui+notes","hours|lat|lng|status","POSSIBLY CLOSED: store site lists only the downtown location"),
  ("Backslide Vintage","vintage","$$","clothing|denim|records","4606 Gallatin Pike","37216",None,None,"","https://instagram.com/backslidevintage","615-649-8562","","notes+lexy2+loc8","hours|lat|lng","Cheaper than most EN boutiques"),
- ("High Class Hillbilly","vintage","$$$","clothing|western|boots|hats","4604 Gallatin Pike","37216",None,None,"","https://highclasshillbilly.com","","curated","notes+opry","hours|lat|lng",""),
+ ("High Class Hillbilly","vintage","$$$","clothing|western|boots|hats","4604 Gallatin Pike","37216",None,None,"Daily 11am-5pm","https://highclasshillbilly.com","","curated","hch+opry","lat|lng|phone","Luxury tier; e.g. $175-$400 statement pieces"),
  ("Old Made Good (OMG)","vintage","$$","clothing|jewelry|furniture|art|home","3701B Gallatin Pike","37216",36.21351,-86.73178,"","http://www.oldmadegoodnashville.com","615-432-2882","curated|upcycled","atlas+paste","hours","Clearance racks"),
  ("East Nashville Antiques & Vintage","antique_mall|vintage","$$","furniture|home|collectibles|clothing","3407 Gallatin Pike","37216",None,None,"","https://instagram.com/eastnashvilleantiques","615-649-8851","multi_vendor","sbv+notes+loc8","hours|lat|lng","10,000+ sq ft of booths"),
  ("Farmhouse Art & Antiques","antique_shop|vintage","$$","furniture|art|home","3621B Gallatin Pike","37216",None,None,"","","615-262-7879","","loc8","hours|lat|lng|website",""),
- ("Paloma Vintage Goods","vintage","$$$","home|decor","3109 Gallatin Pike","37216",None,None,"Weekdays by appointment; Sat-Sun open","https://palomavintagegoods.com","","curated|appointment","sbv","hours|lat|lng","US/Mexico/Europe home goods"),
+ ("Paloma Vintage Goods","vintage","$$$","home|decor","4106 Gallatin Pike","37216",None,None,"Tue-Fri 10am-5pm; Sat-Sun 9am-5pm (Mon unlisted)","https://palomavintagegoods.com","","curated","paloma+sbv","lat|lng|phone","Moved: store site gives 4106 Gallatin Pike (older guide: 3109)"),
  ("Torres Vintage","vintage","$$$","clothing|denim|workwear","3111 Gallatin Pike","37216",None,None,"","https://www.torresvintage.com","","curated","notes+lexy1","hours|lat|lng",""),
  ("The Bowery Vault","vintage","$$","clothing|denim|western|tees","2905-C Gallatin Pike (2nd floor)","37216",None,None,"","https://theboweryvault.com","","curated|live_music","notes+opry","hours|lat|lng",""),
- ("Music City Vintage","vintage","$$","clothing|tees|sneakers|collectibles","1006 Fatherland St Ste 305","37206",None,None,"Closed Tue-Wed","https://www.musiccityvtg.com","","curated","lexy1+notes","address|hours|lat|lng","Another guide lists 2503 Gallatin Pike; confirm current location"),
+ ("Music City Vintage","vintage","$$","clothing|tees|sneakers|collectibles","1006 Fatherland St Ste 305","37206",None,None,"Mon 11-5; Tue-Wed closed; Thu-Sat 11-5; Sun 12-5","https://www.musiccityvtg.com","","curated","mcv+lexy1","lat|lng","Address/hours from store site"),
  ("Ellie Monster","vintage","$$","clothing|accessories","1006 Fatherland St Unit 208","37206",None,None,"","http://elliemonster.com","615-295-6248","","loc8+opry","hours|lat|lng",""),
  ("Rusty Rats Antiques & Vintage","vintage|antique_shop","$$","collectibles|home|clothing","1006 Fatherland St Ste 105A","37206",None,None,"","","615-797-8834","","loc8","hours|lat|lng|website",""),
- ("Black Shag Vintage","vintage","$$$","clothing|tees|leather|denim|records","1220 Gallatin Ave","37206",None,None,"","https://blackshagvintage.com","615-626-1606","curated|appointment","notes+loc8+vandy","hours|lat|lng","Highest price tier; jeans often $100+; in a 1930s firehouse"),
+ ("Black Shag Vintage","vintage","$$$","clothing|tees|leather|denim|records","1220 Gallatin Ave","37206",None,None,"Mon-Sat 11am-7pm; Sun 12-5pm","https://blackshagvintage.com","615-626-1606","curated","bsv+vandy","lat|lng","Highest price tier; jeans often $100+; in a 1930s firehouse"),
  ("Nthng Prsnl","vintage","$$","clothing","1003 Gallatin Ave","37206",36.18848,-86.74592,"","http://nthngprsnl.shop/","619-277-5982","","atlas","types|price_level|hours","Listed in thrift directory; shop type unconfirmed"),
- ("Star Struck Vintage","vintage","$$$","clothing|western|boots|tees|kids","604 Gallatin Ave Ste 109","37206",None,None,"","https://www.starstruckvintage.com","615-679-9675","curated","paste+lexy1+notes+loc8","hours|lat|lng","1920s-80s; one guide lists 910 Woodland St (likely outdated)"),
- ("Goodbuy Girls","vintage","$$$","western|boots|jewelry|tees","1108 Woodland St Unit E","37206",None,None,"","https://goodbuygirlsnashville.com","","curated","paste+lexy1+notes","hours|lat|lng",""),
+ ("Star Struck Vintage","vintage","$$$","clothing|western|boots|tees|kids","604 Gallatin Ave Ste 100","37206",None,None,"","https://www.starstruckvintage.com","615-679-9675","curated","ssv+paste+lexy1","hours|lat|lng","1920s-80s; address confirmed on store site"),
+ ("Goodbuy Girls","vintage","$$$","western|boots|jewelry|tees","1108 Woodland St Unit E","37206",None,None,"Mon & Wed-Sat 12-6pm; Sun 12-5pm; Tue by appointment","https://goodbuygirlsnashville.com","","curated","tnvac+paste+lexy1","lat|lng|phone",""),
  ("Rerun Buy/Sell/Trade","resale|vintage","$","clothing|denim|shoes","1108 Woodland St","37206",None,None,"","","","buys_clothes","lexy2","hours|lat|lng|website",""),
- ("The Hip Zipper","vintage","$$","clothing|boots|hats|eyewear","1008 Forrest Ave Ste A","37206",None,None,"","https://hipzipper.com","615-228-1942","curated","paste+lexy1+notes+loc8","hours|lat|lng","Oldest all-vintage shop in Nashville (since 1999)"),
+ ("The Hip Zipper","vintage","$$","clothing|boots|hats|eyewear","1008 Forrest Ave Ste A","37206",None,None,"Daily 11am-7pm; Tue closed","https://hipzipper.com","615-228-1942","curated","hz+paste+lexy1","lat|lng","Oldest all-vintage shop in Nashville (since 1999)"),
  ("Talk Nice Shop","vintage","$$$","clothing|denim|home","730 McFerrin Ave","37206",None,None,"","","","curated","lexy1","hours|lat|lng|website",""),
  ("Local Honey (East)","vintage","$$","clothing","519 Gallatin Ave","37206",None,None,"","http://www.lhnashville.com","","","paste","hours|lat|lng|types","Vintage + salon; confirm still selling vintage"),
  ("Relik Vintage","vintage","$$","clothing|tees|sports","1306 McGavock Pike","37216",None,None,"","https://www.relikvintage.com","","curated","cui+opry","address|hours|lat|lng","Address from a low-confidence source"),
@@ -186,19 +201,18 @@ for nm,t,p,cats,a,z,lat,lng,h,w,ph,tags,src,u,n in [
 ]:
     S(nm,t,p,cats,a,"Nashville",z,lat,lng,h,w,ph,tags,src,u,n)
 
-S("Live True Vintage","vintage","$$","clothing|kids","103 22nd St","Old Hickory","37138",None,None,"","https://instagram.com/livetruevintage","615-578-0527","","notes+loc8","hours|lat|lng")
+S("Live True Vintage","vintage","$$","clothing|kids","103 22nd St","Old Hickory","37138",None,None,"","https://instagram.com/livetruevintage","615-578-0527","","notes+loc8","hours|lat|lng|status","Former Gallatin Rd location permanently closed (Nashville Guru); confirm Old Hickory shop open")
 
 # ---------- Rest of Nashville ----------
 for nm,t,p,cats,a,z,lat,lng,h,w,ph,tags,src,u,n in [
- ("Garage Sale Vintage (Fifth + Broadway)","vintage","$$","clothing|records","Fifth + Broadway (listed as 5040 Broadway)","37203",36.16079,-86.78036,"","https://garagesalevintage.com","615-891-7635","curated|bar","atlas+notes","address|hours","Inside Fifth + Broadway complex"),
- ("Starland Vintage & Unusual","vintage","$$","furniture|home|books|games|clothing|boots","2110 8th Ave S","37204",None,None,"","https://instagram.com/starlandemporium","629-777-7827","curated","loc8+notes+sbv","address|hours|lat|lng","Another guide lists 210 8th Ave S"),
- ("Pre to Post Modern","vintage|antique_shop","$$$","furniture|home","2110 8th Ave S","37204",36.13164,-86.7789,"","","615-292-1958","curated","atlas","hours|website",""),
- ("Savant Vintage","vintage","$$$","clothing|curiosities","2302 12th Ave S","37204",None,None,"","https://instagram.com/savantvintage","615-385-0856","curated","notes+loc8+vandy","hours|lat|lng","Steep prices"),
+ ("Garage Sale Vintage (Fifth + Broadway)","vintage","$$","clothing|records","5040 Broadway Ste 108-A","37203",36.16079,-86.78036,"","https://garagesalevintage.com/nashville-1","615-891-7635","curated|bar","gsv+atlas","hours","Fifth + Broadway complex; address confirmed on store site"),
+ ("Starland Vintage & Unusual","vintage","$$","furniture|home|books|games|clothing|boots|collectibles","2110 8th Ave S","37204",36.13164,-86.7789,"","https://instagram.com/starlandemporium","629-777-7827","curated","loc8+notes+sbv+nguru_starland","hours|phone","Address confirmed (Nashville Guru, Nivessa). Coords from same-address listing. Alt phone 615-292-1958. Clothing mostly $30+, novelties cheap"),
+  ("Savant Vintage","vintage","$$$","clothing|curiosities","2302 12th Ave S","37204",None,None,"","https://instagram.com/savantvintage","615-385-0856","curated","notes+loc8+vandy","hours|lat|lng","Steep prices"),
  ("Patina + Co.","antique_shop","$$$","furniture|art|home","2535 8th Ave S","37204",None,None,"","https://patinaandco.com","","curated","sbv","hours|lat|lng","European wood furniture"),
  ("GasLamp Antiques","antique_mall","$$","furniture|home|books|art|jewelry","100 Powell Pl Ste 200","37204",None,None,"Mon-Sat 10am-6pm; Sun 12-6pm","https://gaslampantiques.com","615-297-2224","multi_vendor","amf+trail+sbv","lat|lng",""),
  ("GasLamp Too","antique_mall","$$","furniture|home|books|art|jewelry","128 Powell Pl","37204",None,None,"Mon-Sat 10am-6pm; Sun 12-6pm","https://gaslampantiques.com","615-292-2250","multi_vendor","amf+trail+sbv","lat|lng",""),
  ("Southeastern Salvage Home Emporium","salvage","$","home|building_materials|furniture","2728 Eugenia Ave Ste 109","37211",None,None,"","https://southeasternsalvage.com","","","sbv+atlas","hours|lat|lng|types","Mostly surplus/closeout; included as salvage"),
- ("Dashwood Vintage & Flora","vintage","$$$","furniture|home|plants|pottery","2416 Music Valley Dr Ste 115","37214",None,None,"","https://dashwoodtn.com","","curated","sbv","hours|lat|lng","MCM furniture"),
+ ("Dashwood Vintage & Flora","vintage","$$$","furniture|home|plants|pottery","2416 Music Valley Dr Ste 115","37214",None,None,"Wed-Sun 10am-4pm; Mon-Tue closed","https://dashwoodtn.com","615-712-7091","curated","dash+sbv","lat|lng|phone","MCM furniture"),
  ("Music Valley Antiques & Marketplace","antique_mall","$$","furniture|collectibles|music","2416 Music Valley Dr Ste 126","37214",None,None,"","https://musicvalleyantiques.com","615-557-6560","multi_vendor","sbv+trail","hours|lat|lng","~50 booths near Opry"),
  ("Wicked Ollie's","vintage","$$","clothing|western|kitsch","2416 Music Valley Dr","37214",None,None,"","https://facebook.com/wickedolliesvintage","","","notes","hours|lat|lng|address",""),
  ("Vinterest","antique_shop|vintage","$$","home|decor|upcycled","2416 Music Valley Dr","37214",None,None,"","https://vinterestantiques.com","","","notes","hours|lat|lng|address",""),
@@ -215,7 +229,7 @@ for nm,t,p,cats,a,z,lat,lng,h,w,ph,tags,src,u,n in [
  ("Nashville Dry Goods","vintage","$$","clothing","1117 3rd Ave S","37210",36.1458,-86.76633,"","","615-649-8410","","atlas","hours|website|types",""),
  ("Decent Folk Vintage","vintage","$$","clothing","2523B Nolensville Pike","37211",36.11748,-86.74877,"","http://www.decentfolkvintage.com","615-942-8490","curated","atlas","hours",""),
  ("Designer Renaissance","consignment","$$$","designer|clothing|accessories","2822 Bransford Ave","37204",36.11415,-86.76645,"Mon-Sat 10am-5:45pm; Sun closed","http://www.designerrenaissance.com","615-297-8822","curated","atlas","",""),
- ("Designer Finds","consignment","$$$","designer|clothing|handbags","2210 Crestmoor Rd Ste 5","37215",36.1092,-86.81493,"Mon-Sat 10am-5pm; Sun closed","http://www.designerfindsnashville.com","615-279-1994","curated","atlas+loc8","address","One source lists 4117 Hillsboro Pike #103"),
+ ("Designer Finds","consignment","$$$","designer|clothing|handbags","2210 Crestmoor Rd Ste 5 (Gallery at Green Hills)","37215",36.1092,-86.81493,"Mon-Sat 10am-5pm; Sun closed","https://shopdesignerfinds.com","615-279-1994","curated","dfind+atlas","","Address/hours confirmed on store site; text 'Designer' to 615-701-4999 for sales"),
  ("The Luxury Label","consignment","$$$","designer|handbags|shoes","4094 Hillsboro Pike Ste 201","37215",36.10251,-86.81643,"","https://theluxurylabelnashville.com","615-788-1435","curated","atlas+notes","hours",""),
  ("STORE 5a","consignment","$$$","designer|jewelry|watches|handbags","2805 Green Hills Village Dr","37215",None,None,"","https://www.store5a.com","","curated|buys_clothes","notes","hours|lat|lng",""),
  ("Fashion Alteration & Consignment","consignment","$$","clothing","2209 Crestmoor Rd Ste 200","37215",None,None,"","","615-383-9558","","loc8","hours|lat|lng|website",""),
@@ -290,7 +304,7 @@ for nm,t,p,cats,a,c,z,lat,lng,h,w,ph,tags,src,u,n in [
  ("Brass Monkey Vintage","vintage","$$","home|furniture","2001 Campbell Station Pkwy","Spring Hill","37174",35.77638,-86.91288,"","https://www.brassmonkeyvintage.com","615-614-1771","","atlas","hours|types",""),
  ("Like New Used Furniture and More","thrift","$","furniture","106 Walnut St","Spring Hill","37174",35.75177,-86.9265,"","","931-486-9943","","atlas","hours|website",""),
  ("Third Stop Thrift Shop","thrift","$","clothing|home","5075 Main St","Spring Hill","37174",35.76634,-86.91944,"","","615-852-6346","","atlas","hours|website",""),
- ("Spring Hill Antique Mall","antique_mall","$$","antiques|collectibles","1213 School St","Spring Hill","37174",None,None,"","https://springhillantiquemall.com","931-489-0022","multi_vendor","trail","hours|lat|lng",""),
+ ("Spring Hill Antique Mall","antique_mall","$$","antiques|collectibles","1213 School St","Spring Hill","37174",None,None,"Mon-Sat 10am-5pm; Sun 1-5pm","https://springhillantiquemall.com","931-489-0022","multi_vendor","shm+trail","hours|lat|lng","Sun hours inferred from site"),
  ("Second Time Around","thrift","$","clothing|home","812 Walker St","Columbia","38401",35.61409,-87.03895,"Mon-Sat 10am-9pm","http://www.secondtimearound.com/","931-381-7222","","atlas","hours|types",""),
  ("Thriftlove","thrift","$","clothing|home","1116 Nashville Hwy","Columbia","38401",35.63983,-87.01393,"Mon-Wed 10-5; Thu 10-6; Fri 10-5; Sat 10-4","http://www.thriftlove.org/","931-374-6754","charity","atlas","tags",""),
  ("Common Threads (Family Center)","thrift","$","clothing","107 Wayne St","Columbia","38401",35.59286,-87.03843,"","http://familycenter.org/","931-398-5658","charity","atlas","hours",""),
@@ -354,6 +368,28 @@ for nm,t,p,cats,a,c,z,lat,lng,h,w,ph,tags,src,u,n in [
  ("Southern Kentucky Flea Market","flea_market","$","misc|collectibles","52 Cypress Ln","Guthrie","42234",None,None,"","","","multi_vendor","clv","hours|lat|lng|phone|zip","Kentucky, just over state line"),
 ]:
     S(nm,t,p,cats,a,c,z,lat,lng,h,w,ph,tags,src,u,n)
+
+
+# ---------- Added 2026-12-13 pass 2 (Nivessa antique directory) ----------
+for nm,t,p,cats,a,c,z,ph,tags,src,n in [
+ ("Antique Archaeology","antique_shop|vintage","$$$","antiques|collectibles|merch","1300 Clinton St (Marathon Village)","Nashville","37203","615-810-9906","curated","nivessa","American Pickers TV store; part merch shop"),
+ ("70 South Antiques / Vintage Market Nashville","antique_mall|vintage","$$","antiques|vintage|home","7103 Highway 70 S","Nashville","37221","629-333-5230","multi_vendor","nivessa","Bellevue; also houses The French Den, ReNew II booths"),
+ ("Preservation Station / Architectural Salvage","salvage|antique_shop","$$","architectural_salvage|lighting|hardware","1809 8th Ave S","Nashville","37203","615-292-3595","","nivessa",""),
+ ("Classic Modern","vintage|antique_shop","$$$","furniture|mcm","2116 8th Ave S","Nashville","37204","615-297-5514","curated","nivessa",""),
+ ("Fine Offerings Antiques","antique_shop","$$$","antiques|furniture","2108 8th Ave S","Nashville","37204","615-460-7992","","nivessa",""),
+ ("Garden Park Antiques","antique_shop","$$","antiques|garden","7121 Cockrill Bend Blvd","Nashville","37209","615-350-6655","","nivessa",""),
+ ("Hollis and Green Antiques","antique_shop","$$","antiques","3990 Dickerson Pike","Nashville","37207","615-507-0179","","nivessa",""),
+ ("Marymont Plantation Antiques","antique_shop","$$$","antiques|furniture","4009 Hillsboro Pike","Nashville","37215","615-297-4902","","nivessa",""),
+ ("Mill Creek Mercantile","vintage|antique_mall","$$","vintage|home|collectibles","205 McGavock Pike","Nashville","37214","615-760-5617","multi_vendor","nivessa",""),
+ ("Polk Place Antiques","antique_shop","$$$","antiques|furniture","5701 Old Harding Pike","Nashville","37205","615-353-1324","","nivessa",""),
+ ("The Collective (Woodland St)","vintage","$$","vintage|home","1008 Woodland St","Nashville","37206","615-771-7840","multi_vendor","nivessa","Type unconfirmed"),
+ ("Hail, Dark Aesthetics","vintage","$$","oddities|decor","2410 Gallatin Ave","Nashville","37206","615-727-4199","curated","nivessa","Oddities shop; type unconfirmed"),
+ ("Phoenix Flea Market","flea_market","$","misc|collectibles","1409 Robinson Rd","Old Hickory","37138","615-847-1044","multi_vendor","nivessa",""),
+ ("Antique Corner Mall","antique_mall","$$","antiques|collectibles","128 N Main St","Goodlettsville","37072","615-859-7673","multi_vendor","nivessa_g",""),
+ ("Cast and Found Vintiques","vintage|antique_shop","$$","vintage|home","126 N Main St","Goodlettsville","37072","615-448-6586","","nivessa_g",""),
+ ("Clairren's Treasures","antique_shop","$$","antiques|collectibles","11907 Lebanon Rd","Mt. Juliet","37122","615-758-7272","","nivessa_mj",""),
+]:
+    S(nm,t,p,cats,a,c,z,None,None,"","",ph,tags,src,"hours|lat|lng|website|zip",n)
 
 # ---------- finalize ----------
 seen=set()
