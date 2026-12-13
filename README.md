@@ -26,7 +26,8 @@ npm test
 ## Set up (one time)
 1. **Supabase:** create a free project, open SQL Editor, paste `supabase/schema.sql`, run. Under Authentication > URL Configuration, add your Pages URL to Redirect URLs.
 2. **GitHub:** Settings > Secrets and variables > Actions > *Variables*: add `SUPABASE_URL` and `SUPABASE_ANON_KEY` (Supabase > Project Settings > API). Settings > Pages > Source: *GitHub Actions*.
-3. Sign in once on the site, then make yourself admin with the SQL at the bottom of `schema.sql`. Admins see store requests in Supabase > Table Editor > `store_requests`.
+3. **Google sign-in (free):** in Google Cloud Console, create a project, set up the OAuth consent screen (External), then Credentials > Create OAuth client ID > Web application. Authorized redirect URI: `https://<your-project>.supabase.co/auth/v1/callback`. Paste the client ID and secret into Supabase > Authentication > Providers > Google.
+4. Sign in once on the site, then make yourself admin with the SQL at the bottom of `schema.sql`. Admins see store requests in Supabase > Table Editor > `store_requests`.
 
 ## Free tier notes
 - Supabase free projects pause after a week with no traffic; opening the dashboard wakes it.

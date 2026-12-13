@@ -487,9 +487,12 @@ function openAccount() {
   if (!db.sb) {
     dlg.innerHTML = `<form method="dialog"><h2>Accounts are coming</h2><p class="muted">Reviews, photos and notes switch on once the database is connected.</p><button class="pill">OK</button></form>`;
   } else if (!state.user) {
-    dlg.innerHTML = `<form id="signin"><h2>Sign in</h2><p class="muted">We'll email you a magic link. No password.</p>
+    dlg.innerHTML = `<form id="signin"><h2>Sign in</h2>
+      <button class="pill google" type="button" id="google">Continue with Google</button>
+      <p class="muted or">or get a magic link by email, no password</p>
       <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
       <div class="btnrow"><button class="pill">Send link</button><button class="link" type="button" data-close>Cancel</button></div></form>`;
+    $("#google").addEventListener("click", () => db.signInWithGoogle().catch((err) => toast(err.message || "Google sign-in failed")));
     $("#signin").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = e.target.querySelector("button");
