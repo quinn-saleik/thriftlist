@@ -1,0 +1,580 @@
+import "maplibre-gl/dist/maplibre-gl.css";
+import "./style.css";
+import * as maplibregl from "maplibre-gl";
+// Bundlers move maplibre's worker, so point it at the copy Vite emits.
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import { buildStyle } from "./mapStyle.js";
+import {
+  DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
+  loadStores, topCategories, topTags,
+} from "./data.js";
+import { openStatus } from "./hours.js";
+import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
+import * as db from "./supabase.js";
+
+// ---------- state ----------
+const LS = { crawl: "tl.crawl", filters: "tl.filters" };
+const state = {
+  stores: [],
+  byId: {},
+  ratings: {},
+  user: null,
+  profile: null,
+  origin: null, // user's location, if shared
+  selected: null,
+  crawl: JSON.parse(localStorage.getItem(LS.crawl) || "[]"),
+  f: {
+    q: "", types: [], prices: [], cats: [], tags: [], minRating: 0, openNow: false, sort: "near",
+    ...JSON.parse(localStorage.getItem(LS.filters) || "{}"),
+  },
+};
+state.f.q = "";
+
+// ---------- helpers ----------
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const from = () => state.origin || DOWNTOWN;
+const dist = (s) => (hasPin(s) ? milesBetween(from(), s) : Infinity);
+const stars = (n) => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (t.hidden = true), 2600);
+}
+const saveFilters = () => localStorage.setItem(LS.filters, JSON.stringify({ ...state.f, q: "" }));
+const saveCrawl = () => localStorage.setItem(LS.crawl, JSON.stringify(state.crawl));
+
+// ---------- filtering ----------
+function matches(s) {
+  const f = state.f;
+  if (f.q) {
+    const hay = `${s.name} ${s.address} ${s.city} ${s.types.join(" ")} ${s.categories.join(" ")} ${s.notes}`.toLowerCase();
+    if (!f.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+  }
+  if (f.types.length && !f.types.some((k) => TYPE_FILTERS[k].test(s))) return false;
+  if (f.prices.length && !f.prices.includes(s.price_level)) return false;
+  if (f.cats.length && !f.cats.some((c) => s.categories.includes(c))) return false;
+  if (f.tags.length && !f.tags.every((t) => s.tags.includes(t))) return false;
+  if (f.minRating && !((state.ratings[s.id]?.overall || 0) >= f.minRating)) return false;
+  if (f.openNow && openStatus(s.hours).open !== true) return false;
+  return true;
+}
+
+function visible() {
+  const list = state.stores.filter(matches);
+  const by = state.f.sort;
+  if (by === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (by === "rating") list.sort((a, b) => (state.ratings[b.id]?.overall || 0) - (state.ratings[a.id]?.overall || 0) || dist(a) - dist(b));
+  else list.sort((a, b) => dist(a) - dist(b));
+  return list;
+}
+
+const activeFilterCount = () => {
+  const f = state.f;
+  return f.types.length + f.prices.length + f.cats.length + f.tags.length + (f.minRating ? 1 : 0) + (f.openNow ? 1 : 0);
+};
+
+// ---------- list ----------
+function card(s) {
+  const k = KINDS[s.kind];
+  const r = state.ratings[s.id];
+  const st = openStatus(s.hours);
+  const d = dist(s);
+  const inCrawl = state.crawl.includes(s.id);
+  return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}">
+    <span class="dot" style="--c:${k.color}"></span>
+    <div class="card-main">
+      <h3>${esc(s.name)}</h3>
+      <p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b></p>
+      <p class="meta">${esc(s.city)}${d < Infinity ? ` · ${d.toFixed(1)} mi` : ` · <i>pin pending</i>`}
+        ${st.open === true ? `<span class="open">${esc(st.label)}</span>` : st.open === false ? `<span class="closed">${esc(st.label)}</span>` : ""}</p>
+    </div>
+    <div class="card-side">
+      ${r ? `<span class="score" title="${r.review_count} reviews">★ ${Number(r.overall).toFixed(1)}</span>` : ""}
+      <button class="add${inCrawl ? " on" : ""}" data-crawl="${s.id}" aria-label="${inCrawl ? "Remove from" : "Add to"} crawl">${inCrawl ? "✓" : "+"}</button>
+    </div>
+  </li>`;
+}
+
+function renderList() {
+  const list = visible();
+  $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
+  $("#list").innerHTML = list.length
+    ? list.map(card).join("")
+    : `<li class="empty">Nothing matches. Loosen a filter?</li>`;
+  const n = activeFilterCount();
+  $("#filterCount").hidden = !n;
+  $("#filterCount").textContent = n;
+  updateMapData(list);
+}
+
+$("#list").addEventListener("click", (e) => {
+  const add = e.target.closest("[data-crawl]");
+  if (add) { toggleCrawl(add.dataset.crawl); return; }
+  const li = e.target.closest(".card");
+  if (li) select(li.dataset.id, { fly: true });
+});
+
+// ---------- map ----------
+maplibregl.setWorkerUrl(workerUrl);
+const map = new maplibregl.Map({
+  container: "map",
+  style: buildStyle(),
+  center: [DOWNTOWN.lng, DOWNTOWN.lat],
+  zoom: 9.2,
+  attributionControl: { compact: true, customAttribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+const mapReady = new Promise((r) => map.on("load", r));
+
+const kindColor = ["match", ["get", "kind"], ...Object.entries(KINDS).flatMap(([k, v]) => [k, v.color]), "#999"];
+
+mapReady.then(() => {
+  map.addSource("stores", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addSource("crawl", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  map.addLayer({ id: "crawl-line", type: "line", source: "crawl", filter: ["==", ["geometry-type"], "LineString"],
+    layout: { "line-cap": "round", "line-join": "round" },
+    paint: { "line-color": "#2b1d14", "line-width": 3, "line-dasharray": [1, 2] } });
+  map.addLayer({ id: "stores-shadow", type: "circle", source: "stores",
+    paint: { "circle-color": "#2b1d14", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10],
+      "circle-translate": [2, 2] } });
+  map.addLayer({ id: "stores", type: "circle", source: "stores",
+    paint: { "circle-color": kindColor, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10],
+      "circle-stroke-color": "#2b1d14", "circle-stroke-width": 2 } });
+  map.addLayer({ id: "stores-sel", type: "circle", source: "stores", filter: ["==", ["get", "id"], ""],
+    paint: { "circle-color": "transparent", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 17],
+      "circle-stroke-color": "#2b1d14", "circle-stroke-width": 3 } });
+  map.addLayer({ id: "stores-label", type: "symbol", source: "stores", minzoom: 12.5,
+    layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
+      "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 },
+    paint: { "text-color": "#2b1d14", "text-halo-color": "#fffaf0", "text-halo-width": 2 } });
+  map.addLayer({ id: "crawl-num", type: "symbol", source: "crawl", filter: ["==", ["geometry-type"], "Point"],
+    layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11,
+      "text-allow-overlap": true, "text-offset": [0, -1.5] },
+    paint: { "text-color": "#fffaf0", "text-halo-color": "#2b1d14", "text-halo-width": 3 } });
+
+  map.on("click", "stores", (e) => select(e.features[0].properties.id, { scroll: true }));
+  map.on("mouseenter", "stores", () => (map.getCanvas().style.cursor = "pointer"));
+  map.on("mouseleave", "stores", () => (map.getCanvas().style.cursor = ""));
+});
+
+async function updateMapData(list) {
+  await mapReady;
+  map.getSource("stores").setData({
+    type: "FeatureCollection",
+    features: list.filter(hasPin).map((s) => ({
+      type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] },
+      properties: { id: s.id, name: s.name, kind: s.kind },
+    })),
+  });
+  map.setFilter("stores-sel", ["==", ["get", "id"], state.selected || ""]);
+}
+
+async function updateCrawlLayer() {
+  await mapReady;
+  const stops = state.crawl.map((id) => state.byId[id]).filter((s) => s && hasPin(s));
+  const coords = [...(state.origin ? [[state.origin.lng, state.origin.lat]] : []), ...stops.map((s) => [s.lng, s.lat])];
+  map.getSource("crawl").setData({
+    type: "FeatureCollection",
+    features: [
+      ...(coords.length > 1 ? [{ type: "Feature", geometry: { type: "LineString", coordinates: coords }, properties: {} }] : []),
+      ...stops.map((s, i) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] }, properties: { n: String(i + 1) } })),
+    ],
+  });
+}
+
+function legend() {
+  $("#legend").innerHTML = Object.values(KINDS)
+    .map((k) => `<span><i style="--c:${k.color}"></i>${k.label}</span>`).join("");
+}
+
+// ---------- selection & detail ----------
+function select(id, { fly = false, scroll = false } = {}) {
+  state.selected = id;
+  const s = state.byId[id];
+  document.querySelectorAll(".card.sel").forEach((el) => el.classList.remove("sel"));
+  const el = document.querySelector(`.card[data-id="${id}"]`);
+  el?.classList.add("sel");
+  if (scroll) el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  if (fly && hasPin(s)) map.flyTo({ center: [s.lng, s.lat], zoom: Math.max(map.getZoom(), 13), speed: 1.4 });
+  mapReady.then(() => map.setFilter("stores-sel", ["==", ["get", "id"], id]));
+  openDetail(s);
+}
+
+function closeDetail() {
+  $("#detail").hidden = true;
+  state.selected = null;
+  document.querySelectorAll(".card.sel").forEach((el) => el.classList.remove("sel"));
+  mapReady.then(() => map.setFilter("stores-sel", ["==", ["get", "id"], ""]));
+}
+
+function scoreBars(r) {
+  return db.SCORES.filter(([k]) => r[k] != null).map(([k, label]) =>
+    `<div class="bar"><span>${label}</span><i style="--v:${(r[k] / 5) * 100}%"></i><b>${Number(r[k]).toFixed(1)}</b></div>`).join("");
+}
+
+async function openDetail(s) {
+  const k = KINDS[s.kind];
+  const st = openStatus(s.hours);
+  const r = state.ratings[s.id];
+  const inCrawl = state.crawl.includes(s.id);
+  const unsure = s.uncertain_fields.filter((f) => !["lat", "lng", "types"].includes(f));
+  const d = $("#detail");
+  d.hidden = false;
+  d.scrollTop = 0;
+  d.innerHTML = `
+    <button class="back" data-act="close">← Back to list</button>
+    <div class="hero" style="--c:${k.color}">
+      <span class="kind">${esc(k.label)}</span>
+      <h2>${esc(s.name)}</h2>
+      <p>${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b></p>
+    </div>
+    <div class="btnrow">
+      <button class="pill${inCrawl ? " on" : ""}" data-act="crawl">${inCrawl ? "✓ In crawl" : "+ Add to crawl"}</button>
+      <a class="pill" href="${esc(directionsUrl(s))}" target="_blank" rel="noopener">Directions</a>
+      ${s.website ? `<a class="pill ghost" href="${esc(s.website)}" target="_blank" rel="noopener">Website</a>` : ""}
+    </div>
+    <dl class="facts">
+      <dt>Address</dt><dd>${esc(s.address)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${hasPin(s) ? ` · ${dist(s).toFixed(1)} mi${state.origin ? "" : " from downtown"}` : " · <i>map pin pending</i>"}</dd>
+      <dt>Hours</dt><dd>${s.hours ? esc(s.hours) : "<i>Unknown, call ahead</i>"}${st.open != null ? ` <span class="${st.open ? "open" : "closed"}">${esc(st.label)}</span>` : ""}</dd>
+      ${s.phone ? `<dt>Phone</dt><dd><a href="tel:${esc(s.phone.replace(/[^\d+]/g, ""))}">${esc(s.phone)}</a></dd>` : ""}
+      ${s.categories.length ? `<dt>Good for</dt><dd class="chips">${s.categories.map((c) => `<span>${esc(pretty(c))}</span>`).join("")}</dd>` : ""}
+      ${s.tags.length ? `<dt>Tags</dt><dd class="chips">${s.tags.map((t) => `<span class="tag">${esc(TAG_LABELS[t] || pretty(t))}</span>`).join("")}</dd>` : ""}
+      ${s.notes ? `<dt>Note</dt><dd>${esc(s.notes)}</dd>` : ""}
+    </dl>
+    ${unsure.length ? `<p class="fine">Not yet verified: ${esc(unsure.join(", "))}. Last checked ${esc(s.last_verified)}.</p>` : `<p class="fine">Last checked ${esc(s.last_verified)}.</p>`}
+    <section class="ratings">
+      <h3>Ratings</h3>
+      ${r ? `<p class="big">${stars(r.overall)} <b>${Number(r.overall).toFixed(1)}</b> <span>${r.review_count} review${r.review_count === 1 ? "" : "s"}</span></p>${scoreBars(r)}`
+        : `<p class="muted">No reviews yet. Be the first.</p>`}
+    </section>
+    <section id="mine"></section>
+    <section id="reviews"></section>
+    <p><button class="link" data-act="report">Something wrong? Report it</button></p>`;
+  await renderSocial(s);
+}
+
+$("#detail").addEventListener("click", (e) => {
+  const act = e.target.closest("[data-act]")?.dataset.act;
+  const s = state.byId[state.selected];
+  if (!act || !s) return;
+  if (act === "close") closeDetail();
+  if (act === "crawl") { toggleCrawl(s.id); openDetail(s); }
+  if (act === "report") openRequest("fix", s);
+  if (act === "signin") openAccount();
+});
+
+async function renderSocial(s) {
+  const mine = $("#mine"), rev = $("#reviews");
+  if (!db.sb) {
+    rev.innerHTML = `<p class="muted">Reviews, photos and notes switch on once the database is connected.</p>`;
+    return;
+  }
+  if (!state.user) {
+    mine.innerHTML = `<p class="muted"><button class="link" data-act="signin">Sign in</button> to review, add photos, or keep private notes.</p>`;
+  }
+  let reviews = [];
+  try { reviews = await db.getReviews(s.id); } catch (e) { console.warn(e); }
+  if (state.selected !== s.id) return;
+  const myReview = state.user && reviews.find((r) => r.user_id === state.user.id);
+  if (state.user) {
+    const note = await db.getNote(s.id);
+    if (state.selected !== s.id) return;
+    mine.innerHTML = noteForm(note) + reviewForm(myReview);
+    wireForms(s, myReview);
+  }
+  rev.innerHTML = reviews.length ? `<h3>Reviews</h3>` + reviews.map(reviewHtml).join("") : "";
+}
+
+function reviewHtml(r) {
+  const scores = db.SCORES.filter(([k]) => k !== "overall" && r[k]).map(([k, l]) => `${l} ${r[k]}`).join(" · ");
+  return `<article class="review">
+    <header><b>${esc(r.profiles?.display_name || "Someone")}</b> <span class="stars">${stars(r.overall)}</span>
+      <time>${new Date(r.created_at).toLocaleDateString()}</time></header>
+    ${scores ? `<p class="scores">${esc(scores)}</p>` : ""}
+    ${r.body ? `<p>${esc(r.body)}</p>` : ""}
+    ${r.photo_paths.length ? `<div class="photos">${r.photo_paths.map((p) => `<a href="${esc(db.photoUrl(p))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(db.photoUrl(p))}" alt="Photo from review"></a>`).join("")}</div>` : ""}
+  </article>`;
+}
+
+function noteForm(note) {
+  return `<details class="box" ${note ? "open" : ""}><summary>My private note</summary>
+    <textarea id="note" rows="3" maxlength="4000" placeholder="Only you can see this. Best racks, parking tips, the guy with the records…">${esc(note)}</textarea>
+    <p class="fine" id="noteStatus"></p></details>`;
+}
+
+function scorePicker(key, label, val, required) {
+  return `<fieldset class="picker"><legend>${label}${required ? "" : " <i>(optional)</i>"}</legend>
+    ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${key}" value="${n}" ${val === n ? "checked" : ""} ${required ? "required" : ""}><span>${n}</span></label>`).join("")}
+  </fieldset>`;
+}
+
+function reviewForm(r) {
+  return `<details class="box"><summary>${r ? "Edit my review" : "Write a review"}</summary>
+    <form id="reviewForm">
+      ${db.SCORES.map(([k, l]) => scorePicker(k, l + (k === "prices" ? " (5 = steals)" : ""), r?.[k], k === "overall")).join("")}
+      <textarea name="body" rows="4" maxlength="2000" placeholder="What did you find? How were the racks?">${esc(r?.body || "")}</textarea>
+      <label class="file">Photos (up to 4) <input type="file" name="photos" accept="image/*" multiple></label>
+      ${r?.photo_paths?.length ? `<p class="fine">New photos replace your current ${r.photo_paths.length}.</p>` : ""}
+      <div class="btnrow"><button class="pill" type="submit">${r ? "Update" : "Post"} review</button>
+      ${r ? `<button class="link danger" type="button" id="delReview">Delete</button>` : ""}</div>
+    </form></details>`;
+}
+
+function wireForms(s, myReview) {
+  const note = $("#note");
+  let t;
+  note.addEventListener("input", () => {
+    clearTimeout(t);
+    $("#noteStatus").textContent = "…";
+    t = setTimeout(async () => {
+      try { await db.saveNote(state.user.id, s.id, note.value); $("#noteStatus").textContent = "Saved"; }
+      catch { $("#noteStatus").textContent = "Couldn't save"; }
+    }, 700);
+  });
+  $("#reviewForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const btn = e.target.querySelector("button[type=submit]");
+    btn.disabled = true;
+    btn.textContent = "Saving…";
+    try {
+      const files = fd.getAll("photos").filter((f) => f.size);
+      const photo_paths = files.length ? await db.uploadPhotos(state.user.id, files) : myReview?.photo_paths || [];
+      const review = { store_id: s.id, user_id: state.user.id, body: fd.get("body").trim() || null, photo_paths };
+      db.SCORES.forEach(([k]) => (review[k] = fd.get(k) ? +fd.get(k) : null));
+      await db.saveReview(review);
+      state.ratings = await db.getRatings();
+      toast("Review posted");
+      renderList();
+      openDetail(s);
+    } catch (err) {
+      console.error(err);
+      toast("Couldn't save review");
+      btn.disabled = false;
+      btn.textContent = "Try again";
+    }
+  });
+  $("#delReview")?.addEventListener("click", async () => {
+    if (!confirm("Delete your review?")) return;
+    await db.deleteReview(myReview.id);
+    state.ratings = await db.getRatings();
+    renderList();
+    openDetail(s);
+  });
+}
+
+// ---------- filters dialog ----------
+function chipGroup(name, options, selected) {
+  return options.map(([v, l]) => `<label class="chip"><input type="checkbox" name="${name}" value="${esc(v)}" ${selected.includes(v) ? "checked" : ""}><span>${esc(l)}</span></label>`).join("");
+}
+
+function openFilters() {
+  const f = state.f;
+  const dlg = $("#filtersDlg");
+  dlg.innerHTML = `<form method="dialog" id="ff">
+    <header><h2>Filters</h2><button class="link" type="button" id="clearF">Clear all</button></header>
+    <h4>Kind of shop</h4><div class="chips">${chipGroup("types", Object.entries(TYPE_FILTERS).map(([k, v]) => [k, v.label]), f.types)}</div>
+    <h4>Price</h4><div class="chips">${chipGroup("prices", [["$", "$ cheap"], ["$$", "$$ mid"], ["$$$", "$$$ boutique"]], f.prices)}</div>
+    <h4>Looking for</h4><div class="chips">${chipGroup("cats", topCategories(state.stores).map((c) => [c, pretty(c)]), f.cats)}</div>
+    <h4>Tags</h4><div class="chips">${chipGroup("tags", topTags(state.stores).map((t) => [t, TAG_LABELS[t] || pretty(t)]), f.tags)}</div>
+    <h4>Rating</h4><div class="chips">${[[0, "Any"], [3, "3★+"], [4, "4★+"], [4.5, "4.5★+"]].map(([v, l]) => `<label class="chip"><input type="radio" name="minRating" value="${v}" ${f.minRating == v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
+    <label class="switch"><input type="checkbox" name="openNow" ${f.openNow ? "checked" : ""}> Open now <i>(only shops with known hours)</i></label>
+    <footer><button class="pill" value="ok">Show results</button></footer>
+  </form>`;
+  const apply = () => {
+    const fd = new FormData($("#ff"));
+    Object.assign(state.f, {
+      types: fd.getAll("types"), prices: fd.getAll("prices"), cats: fd.getAll("cats"), tags: fd.getAll("tags"),
+      minRating: +fd.get("minRating") || 0, openNow: fd.has("openNow"),
+    });
+    saveFilters();
+    renderList();
+  };
+  $("#ff").addEventListener("change", apply);
+  $("#clearF").addEventListener("click", () => {
+    Object.assign(state.f, { types: [], prices: [], cats: [], tags: [], minRating: 0, openNow: false });
+    saveFilters();
+    renderList();
+    openFilters();
+  });
+  if (!dlg.open) dlg.showModal();
+}
+
+// ---------- crawl ----------
+function toggleCrawl(id) {
+  const i = state.crawl.indexOf(id);
+  if (i >= 0) state.crawl.splice(i, 1);
+  else {
+    if (!hasPin(state.byId[id])) { toast("This shop has no map pin yet"); return; }
+    if (state.crawl.length >= MAX_STOPS) { toast(`Crawls max out at ${MAX_STOPS} stops (Google Maps limit)`); return; }
+    state.crawl.push(id);
+    toast(`Added to crawl (${state.crawl.length})`);
+  }
+  saveCrawl();
+  renderCrawlCount();
+  renderList();
+  updateCrawlLayer();
+  if ($("#crawlDlg").open) openCrawl();
+}
+
+function renderCrawlCount() {
+  $("#crawlCount").hidden = !state.crawl.length;
+  $("#crawlCount").textContent = state.crawl.length;
+}
+
+function openCrawl() {
+  const dlg = $("#crawlDlg");
+  const stops = state.crawl.map((id) => state.byId[id]).filter(Boolean);
+  const miles = routeMiles(stops, state.origin);
+  dlg.innerHTML = `<form method="dialog">
+    <header><h2>Thrift crawl</h2><button class="link" value="x">Close</button></header>
+    ${stops.length ? `
+      <ol class="stops">${stops.map((s, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(s.name)}</b><small>${esc(s.city)} · ${esc(openStatus(s.hours).label)}</small></div>
+        <span class="ord"><button type="button" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button><button type="button" data-rm="${s.id}" aria-label="Remove">✕</button></span></li>`).join("")}</ol>
+      <p class="fine">About ${Math.round(miles * 1.3)} driving miles${state.origin ? " from you" : ""} (estimate).${state.origin ? "" : ` <button class="link" type="button" id="crawlLoc">Start from my location</button>`}</p>
+      <div class="btnrow">
+        <button class="pill" type="button" id="opt">Shortest order</button>
+        <a class="pill" href="${esc(googleMapsUrl(stops, state.origin))}" target="_blank" rel="noopener">Open in Google Maps</a>
+        <button class="pill ghost" type="button" id="share">Share</button>
+        <button class="link danger" type="button" id="clearCrawl">Clear</button>
+      </div>`
+    : `<p class="muted">Tap <b>+</b> on any shop to add it. Then hit <b>Shortest order</b> and open the route in Google Maps. Up to ${MAX_STOPS} stops.</p>`}
+  </form>`;
+  dlg.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => toggleCrawl(b.dataset.rm)));
+  dlg.querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.up;
+    [state.crawl[i - 1], state.crawl[i]] = [state.crawl[i], state.crawl[i - 1]];
+    saveCrawl(); updateCrawlLayer(); openCrawl();
+  }));
+  $("#opt")?.addEventListener("click", () => {
+    state.crawl = optimizeOrder(stops, state.origin).map((s) => s.id);
+    saveCrawl(); updateCrawlLayer(); openCrawl();
+    toast("Reordered for the shortest drive");
+  });
+  $("#crawlLoc")?.addEventListener("click", () => locate().then(openCrawl));
+  $("#share")?.addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}?crawl=${state.crawl.join(",")}`;
+    if (navigator.share) navigator.share({ title: "Thrift crawl", url }).catch(() => {});
+    else { await navigator.clipboard.writeText(url); toast("Link copied"); }
+  });
+  $("#clearCrawl")?.addEventListener("click", () => {
+    state.crawl = []; saveCrawl(); renderCrawlCount(); renderList(); updateCrawlLayer(); openCrawl();
+  });
+  if (!dlg.open) dlg.showModal();
+  if (stops.length) {
+    const b = new maplibregl.LngLatBounds();
+    stops.filter(hasPin).forEach((s) => b.extend([s.lng, s.lat]));
+    if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 13 });
+  }
+}
+
+// ---------- account & requests ----------
+function openAccount() {
+  const dlg = $("#acctDlg");
+  if (!db.sb) {
+    dlg.innerHTML = `<form method="dialog"><h2>Accounts are coming</h2><p class="muted">Reviews, photos and notes switch on once the database is connected.</p><button class="pill">OK</button></form>`;
+  } else if (!state.user) {
+    dlg.innerHTML = `<form id="signin"><h2>Sign in</h2><p class="muted">We'll email you a magic link. No password.</p>
+      <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
+      <div class="btnrow"><button class="pill">Send link</button><button class="link" type="button" data-close>Cancel</button></div></form>`;
+    $("#signin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector("button");
+      btn.disabled = true;
+      try { await db.signIn(new FormData(e.target).get("email")); dlg.innerHTML = `<form method="dialog"><h2>Check your email</h2><p class="muted">Tap the link on this device to finish signing in.</p><button class="pill">OK</button></form>`; }
+      catch (err) { toast(err.message || "Couldn't send link"); btn.disabled = false; }
+    });
+  } else {
+    dlg.innerHTML = `<form id="acct"><h2>Your account</h2>
+      <label>Display name <input name="name" maxlength="40" required value="${esc(state.profile?.display_name || "")}"></label>
+      <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">Suggest a shop</button></div>
+      <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
+    $("#acct").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await db.setDisplayName(state.user.id, new FormData(e.target).get("name").trim());
+      state.profile = await db.getProfile(state.user.id);
+      toast("Saved");
+      dlg.close();
+    });
+    $("#suggest").addEventListener("click", () => openRequest("add"));
+    $("#signout").addEventListener("click", async () => { await db.sb.auth.signOut(); dlg.close(); });
+  }
+  dlg.querySelector("[data-close]")?.addEventListener("click", () => dlg.close());
+  if (!dlg.open) dlg.showModal();
+}
+
+function openRequest(kind, s) {
+  if (!db.sb || !state.user) { openAccount(); return; }
+  const dlg = $("#acctDlg");
+  dlg.innerHTML = `<form id="req"><h2>${kind === "add" ? "Suggest a shop" : `Report: ${esc(s.name)}`}</h2>
+    ${kind === "add" ? "" : `<div class="chips"><label class="chip"><input type="radio" name="kind" value="fix" checked><span>Info is wrong</span></label><label class="chip"><input type="radio" name="kind" value="closed"><span>It closed</span></label></div>`}
+    <textarea name="message" rows="4" required minlength="3" maxlength="2000" placeholder="${kind === "add" ? "Name, address, what they sell" : "What's off? Hours, address, type…"}"></textarea>
+    <div class="btnrow"><button class="pill">Send</button><button class="link" type="button" data-close>Cancel</button></div></form>`;
+  $("#req").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try { await db.submitRequest(fd.get("kind") || kind, fd.get("message"), s?.id); toast("Thanks, sent!"); dlg.close(); }
+    catch { toast("Couldn't send"); }
+  });
+  dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+  if (!dlg.open) dlg.showModal();
+}
+
+async function onAuth(session) {
+  state.user = session?.user || null;
+  state.profile = state.user ? await db.getProfile(state.user.id) : null;
+  $("#acctBtn .lbl").textContent = state.user ? `@${state.profile?.display_name || "me"}` : "Sign in";
+  if (state.selected) openDetail(state.byId[state.selected]);
+}
+
+// ---------- location ----------
+function locate() {
+  return new Promise((resolve) => {
+    if (!navigator.geolocation) { toast("Location isn't available"); return resolve(); }
+    navigator.geolocation.getCurrentPosition((p) => {
+      state.origin = { lat: p.coords.latitude, lng: p.coords.longitude };
+      $("#locBtn").textContent = "📍 Near you";
+      renderList();
+      updateCrawlLayer();
+      resolve();
+    }, () => { toast("Couldn't get your location"); resolve(); }, { enableHighAccuracy: false, timeout: 10000 });
+  });
+}
+
+// ---------- wire up ----------
+$("#q").addEventListener("input", (e) => { state.f.q = e.target.value.trim(); renderList(); });
+$("#sort").value = state.f.sort;
+$("#sort").addEventListener("change", (e) => { state.f.sort = e.target.value; saveFilters(); renderList(); });
+$("#filtersBtn").addEventListener("click", openFilters);
+$("#crawlBtn").addEventListener("click", openCrawl);
+$("#acctBtn").addEventListener("click", openAccount);
+$("#locBtn").addEventListener("click", locate);
+document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
+
+async function init() {
+  legend();
+  state.stores = await loadStores();
+  state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
+  const shared = new URLSearchParams(location.search).get("crawl");
+  if (shared) {
+    state.crawl = shared.split(",").filter((id) => state.byId[id]).slice(0, MAX_STOPS);
+    saveCrawl();
+    history.replaceState(null, "", location.pathname);
+  }
+  state.crawl = state.crawl.filter((id) => state.byId[id]);
+  renderCrawlCount();
+  renderList();
+  updateCrawlLayer();
+  if (shared) openCrawl();
+  if (db.sb) {
+    db.sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => onAuth(session), 0); });
+    state.ratings = await db.getRatings();
+    renderList();
+  }
+}
+init();

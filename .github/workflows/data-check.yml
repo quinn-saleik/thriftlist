@@ -1,0 +1,27 @@
+name: Store data check
+# Fills missing map pins and flags dead store websites. Runs weekly, on demand, and when stores.json changes.
+on:
+  schedule: [{ cron: "0 14 * * 1" }] # Mondays, 8am Nashville
+  workflow_dispatch:
+  push:
+    paths: [public/data/stores.json, scripts/**]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Geocode missing pins
+        run: python3 scripts/geocode.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Check store websites
+        run: python3 scripts/check_links.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit new pins
+        run: |
+          if git diff --quiet public/data/stores.json; then echo "No new pins"; exit 0; fi
+          git config user.name "thriftlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "data: geocode missing store pins"
+          git push
