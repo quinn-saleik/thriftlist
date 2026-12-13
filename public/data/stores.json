@@ -66,9 +66,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.11959,
+   "lng": -86.77155,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
    "website": "https://giveit2goodwill.org",
    "phone": "615-383-7190",
@@ -83,9 +83,7 @@
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Outlet store at same address"
   },
@@ -411,9 +409,9 @@
    "city": "White House",
    "state": "TN",
    "zip": "37188",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.46093,
+   "lng": -86.66323,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
    "website": "https://giveit2goodwill.org",
    "phone": "615-749-6057",
@@ -428,9 +426,7 @@
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -928,9 +924,9 @@
    "city": "Lewisburg",
    "state": "TN",
    "zip": "37091",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.44735,
+   "lng": -86.77802,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
    "website": "https://giveit2goodwill.org",
    "phone": "931-359-7484",
@@ -946,8 +942,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "zip"
    ],
    "notes": ""
@@ -1016,9 +1010,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.58878,
+   "lng": -87.29335,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
    "website": "https://giveit2goodwill.org",
    "phone": "",
@@ -1033,9 +1027,7 @@
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -1060,9 +1052,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.62567,
+   "lng": -87.3588,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
    "website": "https://giveit2goodwill.org",
    "phone": "931-241-4599",
@@ -1078,8 +1070,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "zip"
    ],
    "notes": ""
@@ -1105,9 +1095,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.11959,
+   "lng": -86.77155,
+   "needs_geocode": false,
    "hours": "Mon-Sat 8am-7pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org/outlet/",
    "phone": "615-346-1600",
@@ -1122,10 +1112,7 @@
    ],
    "source_url": "https://giveit2goodwill.org/outlet/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": "Bins: $1.49/lb general, $0.59/lb books"
   },
   {
@@ -1515,9 +1502,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.53829,
+   "lng": -87.36721,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://americasthrift.com",
    "phone": "",
@@ -1531,9 +1518,7 @@
    "source_url": "https://menafn.com/1112030395/AMERICAs-THRIFT-STORES-BRINGS-MORE-FINDS-MORE-STYLE-AND-MORE-VALUE-TO-CLARKSVILLE",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Opened Dec 2, 2026 (6th TN store; other TN locations not yet captured)"
   },
@@ -1968,9 +1953,9 @@
    "city": "Dickson",
    "state": "TN",
    "zip": "37055",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.07383,
+   "lng": -87.37169,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.habitat.org/restore",
    "phone": "615-446-4385",
@@ -1985,9 +1970,7 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -2011,9 +1994,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.52564,
+   "lng": -87.35565,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.habitat.org/restore",
    "phone": "931-645-4242",
@@ -2028,9 +2011,7 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -2216,9 +2197,9 @@
    "city": "Madison",
    "state": "TN",
    "zip": "37115",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.30444,
+   "lng": -86.68928,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.platoscloset.com",
    "phone": "615-851-1101",
@@ -2233,9 +2214,7 @@
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -2793,9 +2772,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37207",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20508,
+   "lng": -86.75789,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/lykke_haus_vintage",
    "phone": "",
@@ -2811,9 +2790,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Showroom-style; MCM furniture, glassware, plants"
   },
@@ -2837,9 +2814,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20381,
+   "lng": -86.74092,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.anacondavintage.com",
    "phone": "615-864-8635",
@@ -2855,9 +2832,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Behind Grimey's; card/Apple Pay only (no cash); outdoor sale racks"
   },
@@ -2880,9 +2855,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.2036,
+   "lng": -86.73927,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -2898,8 +2873,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -2959,9 +2932,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37207",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.13075,
+   "lng": -86.78746,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://garagesalevintage.com",
    "phone": "",
@@ -2977,9 +2950,7 @@
    "source_url": "https://www.cuindependent.com/best-thrift-stores-in-nashville/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Vintage shop with bar"
   },
@@ -3002,9 +2973,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.22921,
+   "lng": -86.72506,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/backslidevintage",
    "phone": "615-649-8562",
@@ -3018,9 +2989,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Cheaper than most EN boutiques"
   },
@@ -3044,9 +3013,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.2292,
+   "lng": -86.72506,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://highclasshillbilly.com",
    "phone": "",
@@ -3061,9 +3030,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -3131,9 +3098,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21026,
+   "lng": -86.73368,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/eastnashvilleantiques",
    "phone": "615-649-8851",
@@ -3149,9 +3116,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "10,000+ sq ft of booths"
   },
@@ -3175,9 +3140,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21239,
+   "lng": -86.73212,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-262-7879",
@@ -3190,8 +3155,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -3214,9 +3177,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20519,
+   "lng": -86.73758,
+   "needs_geocode": false,
    "hours": "Weekdays by appointment; Sat-Sun open",
    "website": "https://palomavintagegoods.com",
    "phone": "",
@@ -3231,9 +3194,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "US/Mexico/Europe home goods"
   },
@@ -3256,9 +3217,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20521,
+   "lng": -86.73757,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.torresvintage.com",
    "phone": "",
@@ -3273,9 +3234,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -3299,9 +3258,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20254,
+   "lng": -86.73918,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://theboweryvault.com",
    "phone": "",
@@ -3317,9 +3276,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -3343,9 +3300,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17411,
+   "lng": -86.75107,
+   "needs_geocode": false,
    "hours": "Closed Tue-Wed",
    "website": "https://www.musiccityvtg.com",
    "phone": "",
@@ -3361,9 +3318,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Another guide lists 2503 Gallatin Pike; confirm current location"
   },
@@ -3385,9 +3340,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17411,
+   "lng": -86.75107,
+   "needs_geocode": false,
    "hours": "",
    "website": "http://elliemonster.com",
    "phone": "615-295-6248",
@@ -3400,9 +3355,7 @@
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -3426,9 +3379,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17411,
+   "lng": -86.75107,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-797-8834",
@@ -3441,8 +3394,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -3468,9 +3419,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.19215,
+   "lng": -86.74474,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://blackshagvintage.com",
    "phone": "615-626-1606",
@@ -3487,9 +3438,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Highest price tier; jeans often $100+; in a 1930s firehouse"
   },
@@ -3551,9 +3500,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.18227,
+   "lng": -86.74909,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.starstruckvintage.com",
    "phone": "615-679-9675",
@@ -3570,9 +3519,7 @@
    "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "1920s-80s; one guide lists 910 Woodland St (likely outdated)"
   },
@@ -3596,9 +3543,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17732,
+   "lng": -86.74918,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://goodbuygirlsnashville.com",
    "phone": "",
@@ -3614,9 +3561,7 @@
    "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -3640,9 +3585,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17732,
+   "lng": -86.74918,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -3657,8 +3602,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -3683,9 +3626,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17855,
+   "lng": -86.75078,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://hipzipper.com",
    "phone": "615-228-1942",
@@ -3702,9 +3645,7 @@
    "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Oldest all-vintage shop in Nashville (since 1999)"
   },
@@ -3727,9 +3668,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.18438,
+   "lng": -86.75458,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -3744,8 +3685,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -3767,9 +3706,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.18231,
+   "lng": -86.74892,
+   "needs_geocode": false,
    "hours": "",
    "website": "http://www.lhnashville.com",
    "phone": "",
@@ -3782,8 +3721,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "types"
    ],
    "notes": "Vintage + salon; confirm still selling vintage"
@@ -3807,9 +3744,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37216",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20397,
+   "lng": -86.7261,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.relikvintage.com",
    "phone": "",
@@ -3825,9 +3762,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Address from a low-confidence source"
   },
@@ -3848,9 +3783,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37214",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.1699,
+   "lng": -86.67349,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-200-8770",
@@ -3863,8 +3798,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -4000,9 +3933,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37206",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17625,
+   "lng": -86.75,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-750-5746",
@@ -4017,8 +3950,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "types",
     "website"
    ],
@@ -4042,9 +3973,9 @@
    "city": "Old Hickory",
    "state": "TN",
    "zip": "37138",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.24824,
+   "lng": -86.64211,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/livetruevintage",
    "phone": "615-578-0527",
@@ -4057,9 +3988,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4126,9 +4055,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.13171,
+   "lng": -86.77888,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/starlandemporium",
    "phone": "629-777-7827",
@@ -4145,9 +4074,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Another guide lists 210 8th Ave S"
   },
@@ -4209,9 +4136,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.12705,
+   "lng": -86.78912,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/savantvintage",
    "phone": "615-385-0856",
@@ -4227,9 +4154,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Steep prices"
   },
@@ -4252,9 +4177,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.12418,
+   "lng": -86.77648,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://patinaandco.com",
    "phone": "",
@@ -4268,9 +4193,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "European wood furniture"
   },
@@ -4295,9 +4218,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.10633,
+   "lng": -86.76515,
+   "needs_geocode": false,
    "hours": "Mon-Sat 10am-6pm; Sun 12-6pm",
    "website": "https://gaslampantiques.com",
    "phone": "615-297-2224",
@@ -4312,10 +4235,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": ""
   },
   {
@@ -4339,9 +4259,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37204",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.10613,
+   "lng": -86.76536,
+   "needs_geocode": false,
    "hours": "Mon-Sat 10am-6pm; Sun 12-6pm",
    "website": "https://gaslampantiques.com",
    "phone": "615-292-2250",
@@ -4356,10 +4276,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": ""
   },
   {
@@ -4381,9 +4298,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37211",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.11325,
+   "lng": -86.75424,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://southeasternsalvage.com",
    "phone": "",
@@ -4397,8 +4314,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "types"
    ],
    "notes": "Mostly surplus/closeout; included as salvage"
@@ -4423,9 +4338,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37214",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21853,
+   "lng": -86.69564,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://dashwoodtn.com",
    "phone": "",
@@ -4439,9 +4354,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "MCM furniture"
   },
@@ -4464,9 +4377,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37214",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21853,
+   "lng": -86.69564,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://musicvalleyantiques.com",
    "phone": "615-557-6560",
@@ -4481,9 +4394,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "~50 booths near Opry"
   },
@@ -4506,9 +4417,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37214",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21853,
+   "lng": -86.69564,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://facebook.com/wickedolliesvintage",
    "phone": "",
@@ -4521,9 +4432,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4547,9 +4456,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37214",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21853,
+   "lng": -86.69564,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://vinterestantiques.com",
    "phone": "",
@@ -4562,9 +4471,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4588,9 +4495,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37208",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.17549,
+   "lng": -86.78772,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.btsnpieces.com",
    "phone": "",
@@ -4603,9 +4510,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4628,9 +4533,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37209",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.15212,
+   "lng": -86.84606,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://coolstuffweirdthings.com",
    "phone": "",
@@ -4644,9 +4549,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4708,9 +4611,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37209",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.15216,
+   "lng": -86.84483,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://facebook.com/Uniquethriftnashville",
    "phone": "",
@@ -4722,9 +4625,7 @@
    "source_url": "https://www.greenmatters.com/style/thrift-stores-nashville",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -4749,9 +4650,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37209",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.15532,
+   "lng": -86.84785,
+   "needs_geocode": false,
    "hours": "Tue-Fri 10am-4pm; Sat 10am-1pm; Sun-Mon closed",
    "website": "https://thisnthatnashville.com",
    "phone": "",
@@ -4765,10 +4666,7 @@
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/ ; https://www.greenmatters.com/style/thrift-stores-nashville",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": "Volunteer-run; biggest restock Tuesdays (line before open)"
   },
   {
@@ -4790,9 +4688,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37203",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.14353,
+   "lng": -86.78687,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-5pm; Sun closed",
    "website": "https://osdtn.org/thrift-store/",
    "phone": "",
@@ -4806,9 +4704,7 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -5212,9 +5108,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37215",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.1094,
+   "lng": -86.81373,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-383-9558",
@@ -5227,8 +5123,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -5252,9 +5146,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37203",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.14347,
+   "lng": -86.77878,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-732-3547",
@@ -5270,8 +5164,6 @@
    "uncertain_fields": [
     "address",
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": "Source undated; confirm still open"
@@ -5293,9 +5185,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37203",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.15159,
+   "lng": -86.77918,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-915-1851",
@@ -5310,8 +5202,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -5412,9 +5302,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37212",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.13641,
+   "lng": -86.80083,
+   "needs_geocode": false,
    "hours": "Weekends 11am-5pm",
    "website": "https://instagram.com/hillsborovintagemarket",
    "phone": "",
@@ -5430,9 +5320,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Prices negotiable"
   },
@@ -5457,9 +5345,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37203",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.13546,
+   "lng": -86.76087,
+   "needs_geocode": false,
    "hours": "Monthly weekend; see fairgrounds calendar",
    "website": "https://www.thefairgroundsnashville.gov/fleamarket",
    "phone": "615-862-5016",
@@ -5474,9 +5362,7 @@
    "source_url": "https://www.thefairgroundsnashville.gov/fleamarket",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "One of the largest monthly flea markets in the US"
   },
@@ -5576,9 +5462,9 @@
    "city": "Goodlettsville",
    "state": "TN",
    "zip": "37072",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.32037,
+   "lng": -86.71312,
+   "needs_geocode": false,
    "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
    "website": "https://rarebirdantiques.com",
    "phone": "615-851-2635",
@@ -5592,10 +5478,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": ""
   },
   {
@@ -5617,9 +5500,9 @@
    "city": "Goodlettsville",
    "state": "TN",
    "zip": "37072",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.32457,
+   "lng": -86.71358,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://goodlettsvilleantiquemall.net",
    "phone": "615-859-7002",
@@ -5633,9 +5516,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -5657,9 +5538,9 @@
    "city": "Goodlettsville",
    "state": "TN",
    "zip": "37072",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.30416,
+   "lng": -86.70234,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-851-5915",
@@ -5672,8 +5553,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -5813,9 +5692,9 @@
    "city": "Hendersonville",
    "state": "TN",
    "zip": "37075",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.30926,
+   "lng": -86.60238,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-826-7050",
@@ -5828,8 +5707,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -5892,9 +5769,9 @@
    "city": "Gallatin",
    "state": "TN",
    "zip": "37066",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.39249,
+   "lng": -86.45055,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://gallatincares.org",
    "phone": "615-452-5732",
@@ -5908,9 +5785,7 @@
    "source_url": "https://citylifestyle.com/articles/repurposing-and-reuse-in-the-city-by-the-lake",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -6342,9 +6217,9 @@
    "city": "Springfield",
    "state": "TN",
    "zip": "37172",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.50822,
+   "lng": -86.88508,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-943-7819",
@@ -6356,9 +6231,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -6380,9 +6253,9 @@
    "city": "Springfield",
    "state": "TN",
    "zip": "37172",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.50676,
+   "lng": -86.88546,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-667-1850",
@@ -6394,9 +6267,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -6455,9 +6326,9 @@
    "city": "Joelton",
    "state": "TN",
    "zip": "37080",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.34575,
+   "lng": -86.93478,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-247-8447",
@@ -6470,8 +6341,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -6643,9 +6512,9 @@
    "city": "Mt. Juliet",
    "state": "TN",
    "zip": "37122",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.22316,
+   "lng": -86.54692,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-288-3996",
@@ -6658,8 +6527,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -6684,9 +6551,9 @@
    "city": "Mt. Juliet",
    "state": "TN",
    "zip": "37122",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.231,
+   "lng": -86.52295,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-613-2800",
@@ -6701,9 +6568,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://citylifestyle.com/articles/the-unique-antique",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Also sells local honey"
   },
@@ -6769,9 +6634,9 @@
    "city": "Mt. Juliet",
    "state": "TN",
    "zip": "",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20207,
+   "lng": -86.52649,
+   "needs_geocode": false,
    "hours": "By reservation",
    "website": "",
    "phone": "",
@@ -6786,9 +6651,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "French imports; warehouse by reservation; city on address unconfirmed"
   },
@@ -6811,9 +6674,9 @@
    "city": "Old Hickory",
    "state": "TN",
    "zip": "37138",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.21947,
+   "lng": -86.57056,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -6828,8 +6691,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "types"
    ],
    "notes": "Mix of artisan + vendor finds"
@@ -6930,9 +6791,9 @@
    "city": "Lebanon",
    "state": "TN",
    "zip": "37087",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.20901,
+   "lng": -86.29079,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://antiqueson231.com",
    "phone": "615-516-3777",
@@ -6947,8 +6808,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "types"
    ],
    "notes": ""
@@ -6972,9 +6831,9 @@
    "city": "Lebanon",
    "state": "TN",
    "zip": "37090",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.09546,
+   "lng": -86.33495,
+   "needs_geocode": false,
    "hours": "Weekends; Sat from midnight, Sun until afternoon",
    "website": "",
    "phone": "",
@@ -6990,8 +6849,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone",
     "website"
    ],
@@ -7136,9 +6993,9 @@
    "city": "Franklin",
    "state": "TN",
    "zip": "37064",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.92355,
+   "lng": -86.86586,
+   "needs_geocode": false,
    "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
    "website": "https://thefranklinantiquemall.com",
    "phone": "615-790-8593",
@@ -7152,10 +7009,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": "60+ dealers in old ice house"
   },
   {
@@ -7178,9 +7032,9 @@
    "city": "Franklin",
    "state": "TN",
    "zip": "37064",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.92616,
+   "lng": -86.86789,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-791-5846",
@@ -7196,8 +7050,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -7264,9 +7116,9 @@
    "city": "Nolensville",
    "state": "TN",
    "zip": "37135",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.95365,
+   "lng": -86.6703,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-776-1200",
@@ -7280,8 +7132,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -7414,9 +7264,9 @@
    "city": "Spring Hill",
    "state": "TN",
    "zip": "37174",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.75152,
+   "lng": -86.92811,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://springhillantiquemall.com",
    "phone": "931-489-0022",
@@ -7430,9 +7280,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -7645,9 +7493,9 @@
    "city": "Columbia",
    "state": "TN",
    "zip": "38401",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.62663,
+   "lng": -87.03889,
+   "needs_geocode": false,
    "hours": "Tue-Sat 10am-5pm; Sun 11am-5pm; Mon by appt",
    "website": "https://columbiaantiquemarketplace.com",
    "phone": "931-982-6400",
@@ -7662,9 +7510,7 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -7685,9 +7531,9 @@
    "city": "Columbia",
    "state": "TN",
    "zip": "38401",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.6244,
+   "lng": -87.03257,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "931-548-2333",
@@ -7700,8 +7546,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -7723,9 +7567,9 @@
    "city": "Columbia",
    "state": "TN",
    "zip": "38401",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.71632,
+   "lng": -86.99435,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://cartercreekstationantiques.com",
    "phone": "931-486-0405",
@@ -7737,9 +7581,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -8058,9 +7900,9 @@
    "city": "Murfreesboro",
    "state": "TN",
    "zip": "37129",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.83254,
+   "lng": -86.39673,
+   "needs_geocode": false,
    "hours": "Mon-Sat 10am-5:30pm; Sun 1-5:30pm",
    "website": "https://foursistersantiques.com",
    "phone": "615-624-7285",
@@ -8074,10 +7916,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": ""
   },
   {
@@ -8098,9 +7937,9 @@
    "city": "Murfreesboro",
    "state": "TN",
    "zip": "37128",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.79871,
+   "lng": -86.46555,
+   "needs_geocode": false,
    "hours": "Tue-Sat 10am-5pm; Sun 1-5pm",
    "website": "https://honeybeeantiquemarket.com",
    "phone": "615-624-7239",
@@ -8114,9 +7953,7 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -8139,9 +7976,9 @@
    "city": "Murfreesboro",
    "state": "TN",
    "zip": "37128",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.84477,
+   "lng": -86.45981,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://reinvintagehome.com",
    "phone": "615-617-5632",
@@ -8153,9 +7990,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -8176,9 +8011,9 @@
    "city": "Readyville",
    "state": "TN",
    "zip": "37149",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.79862,
+   "lng": -86.15032,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-563-8929",
@@ -8191,8 +8026,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -8215,9 +8048,9 @@
    "city": "Woodbury",
    "state": "TN",
    "zip": "37190",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.82879,
+   "lng": -86.07132,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://oldfeedstoreantiquemall.com",
    "phone": "615-563-2108",
@@ -8232,9 +8065,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Edge of 1-hr range"
   },
@@ -8256,9 +8087,9 @@
    "city": "Woodbury",
    "state": "TN",
    "zip": "37190",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.82487,
+   "lng": -86.08656,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-563-2159",
@@ -8273,9 +8104,7 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": "Edge of 1-hr range"
   },
@@ -8298,9 +8127,9 @@
    "city": "Beechgrove",
    "state": "TN",
    "zip": "37018",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.63869,
+   "lng": -86.17635,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-900-4523",
@@ -8313,8 +8142,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -8449,9 +8276,9 @@
    "city": "Shelbyville",
    "state": "TN",
    "zip": "37160",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.48153,
+   "lng": -86.45434,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "931-580-6134",
@@ -8464,8 +8291,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -8601,9 +8426,9 @@
    "city": "Dickson",
    "state": "TN",
    "zip": "37055",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.08129,
+   "lng": -87.38163,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "615-441-5840",
@@ -8616,8 +8441,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -8640,9 +8463,9 @@
    "city": "Dickson",
    "state": "TN",
    "zip": "37055",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.07602,
+   "lng": -87.38703,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://highcottondickson.com",
    "phone": "615-326-8147",
@@ -8656,9 +8479,7 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -8756,9 +8577,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.56309,
+   "lng": -87.31224,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -8771,8 +8592,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone"
    ],
    "notes": ""
@@ -8984,9 +8803,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37043",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.50761,
+   "lng": -87.2686,
+   "needs_geocode": false,
    "hours": "Mon-Sat 9am-6pm; Sun 11am-5pm",
    "website": "https://misslucillesmarketplace.com",
    "phone": "931-896-1700",
@@ -9002,10 +8821,7 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "lat",
-    "lng"
-   ],
+   "uncertain_fields": [],
    "notes": "Has a cafe"
   },
   {
@@ -9026,9 +8842,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.51531,
+   "lng": -87.33484,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://outofthepastantiquesandcollectibles.com",
    "phone": "931-645-5612",
@@ -9041,9 +8857,7 @@
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -9064,9 +8878,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.52074,
+   "lng": -87.33344,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "931-553-0420",
@@ -9080,8 +8894,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -9103,9 +8915,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37042",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.5619,
+   "lng": -87.40049,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -9118,8 +8930,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone",
     "website",
     "zip"
@@ -9230,9 +9040,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.53548,
+   "lng": -87.34006,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://warehousefortyonetn.com",
    "phone": "",
@@ -9246,8 +9056,6 @@
    "uncertain_fields": [
     "address",
     "hours",
-    "lat",
-    "lng",
     "phone"
    ],
    "notes": "Article also gives 1214 College St"
@@ -9271,9 +9079,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.51194,
+   "lng": -87.36646,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://refineryontheriver.com",
    "phone": "931-553-1003",
@@ -9287,9 +9095,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -9311,9 +9117,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37040",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.47011,
+   "lng": -87.33835,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://creeksidefarmantiquesandrestoration.com",
    "phone": "931-648-2540",
@@ -9325,9 +9131,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -9350,9 +9154,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37042",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.57656,
+   "lng": -87.40842,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "931-266-4418",
@@ -9367,8 +9171,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "website"
    ],
    "notes": ""
@@ -9391,9 +9193,9 @@
    "city": "Guthrie",
    "state": "KY",
    "zip": "42234",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.64505,
+   "lng": -87.18784,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -9408,8 +9210,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone",
     "zip"
    ],
