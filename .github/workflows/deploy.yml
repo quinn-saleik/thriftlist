@@ -17,11 +17,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
-      - run: npm run build
-        env:
-          # Repo Settings > Secrets and variables > Actions > Variables. Both are public by design.
-          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      - run: npm run build # Supabase URL + publishable key come from .env.production
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   deploy:
