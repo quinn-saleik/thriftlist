@@ -4,7 +4,7 @@ const BASE = "http://localhost:4173/thriftlist/";
 const VIEWS = { metro: "36.17,-86.78,10.2", east: "36.19,-86.745,13.2" };
 (async () => {
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-  for (const theme of ["paper", "night", "riso"]) {
+  for (const theme of ["paper"]) {
     for (const [dev, opts] of [["desktop", { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }], ["iphone", devices["iPhone 14"]]]) {
       const ctx = await b.newContext({ ...opts, geolocation: undefined });
       const p = await ctx.newPage();

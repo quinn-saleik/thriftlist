@@ -4,7 +4,7 @@ import * as maplibregl from "maplibre-gl";
 // Bundlers move maplibre's worker, so point it at the copy Vite emits.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { buildStyle } from "./mapStyle.js";
-import { THEMES, pickTheme } from "./themes.js";
+import { pickTheme } from "./themes.js";
 import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
   loadStores, topCategories, topTags, setKindColors,
@@ -565,18 +565,8 @@ $("#locBtn").addEventListener("click", locate);
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
 
-// Temporary: lets Quinn flip between the candidate looks. Remove once one is picked.
-function themeSwitcher() {
-  const el = document.createElement("div");
-  el.className = "themesw";
-  el.innerHTML = `<span>Look</span>` + Object.entries(THEMES)
-    .map(([id, t]) => `<a href="?theme=${id}" class="${id === theme.id ? "on" : ""}" title="${esc(t.blurb)}">${esc(t.name.split(" · ")[0])}</a>`).join("");
-  document.body.appendChild(el);
-}
-
 async function init() {
   legend();
-  themeSwitcher();
   state.stores = await loadStores();
   state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
   const shared = new URLSearchParams(location.search).get("crawl");
