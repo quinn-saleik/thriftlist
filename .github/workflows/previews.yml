@@ -1,0 +1,32 @@
+name: UI previews
+# Renders screenshots of each candidate look and pushes them to the ui-previews branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [src/**, index.html, scripts/previews/**, .github/workflows/previews.yml]
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          npx vite preview --port 4173 &
+          sleep 3
+          mkdir -p previews
+          node scripts/previews/shoot.cjs
+      - name: Push screenshots
+        run: |
+          cd previews
+          git init -q -b ui-previews
+          git config user.name "thriftlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "UI previews for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-previews

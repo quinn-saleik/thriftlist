@@ -2,6 +2,7 @@
 
 export const DOWNTOWN = { lat: 36.1627, lng: -86.7816 };
 
+// Colors come from the active theme (see themes.js) via setKindColors().
 export const KINDS = {
   vintage: { label: "Vintage", color: "#e4572e" },
   thrift: { label: "Thrift", color: "#2a9d8f" },
@@ -9,6 +10,9 @@ export const KINDS = {
   antique: { label: "Antique", color: "#8e5572" },
   resale: { label: "Resale & more", color: "#f08aa6" },
 };
+export function setKindColors(colors) {
+  for (const k in KINDS) if (colors[k]) KINDS[k].color = colors[k];
+}
 
 export const TYPE_LABELS = {
   thrift: "Thrift", vintage: "Vintage", resale: "Resale", consignment: "Consignment",

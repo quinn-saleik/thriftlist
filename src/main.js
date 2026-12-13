@@ -4,13 +4,18 @@ import * as maplibregl from "maplibre-gl";
 // Bundlers move maplibre's worker, so point it at the copy Vite emits.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { buildStyle } from "./mapStyle.js";
+import { THEMES, pickTheme } from "./themes.js";
 import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
-  loadStores, topCategories, topTags,
+  loadStores, topCategories, topTags, setKindColors,
 } from "./data.js";
 import { openStatus } from "./hours.js";
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as db from "./supabase.js";
+
+// ---------- theme ----------
+const theme = pickTheme();
+setKindColors(theme.kinds);
 
 // ---------- state ----------
 const LS = { crawl: "tl.crawl", filters: "tl.filters" };
@@ -84,7 +89,7 @@ function card(s) {
   const st = openStatus(s.hours);
   const d = dist(s);
   const inCrawl = state.crawl.includes(s.id);
-  return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}">
+  return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}" style="--c:${k.color}">
     <span class="dot" style="--c:${k.color}"></span>
     <div class="card-main">
       <h3>${esc(s.name)}</h3>
@@ -122,11 +127,14 @@ $("#list").addEventListener("click", (e) => {
 maplibregl.setWorkerUrl(workerUrl);
 const map = new maplibregl.Map({
   container: "map",
-  style: buildStyle(),
+  style: buildStyle(theme.map),
   center: [DOWNTOWN.lng, DOWNTOWN.lat],
   zoom: 9.2,
   attributionControl: { compact: true, customAttribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' },
 });
+// ?view=lat,lng,zoom opens the map on a specific spot (shareable).
+const view = new URLSearchParams(location.search).get("view")?.split(",").map(Number);
+if (view?.length === 3 && view.every(Number.isFinite)) map.jumpTo({ center: [view[1], view[0]], zoom: view[2] });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 const mapReady = new Promise((r) => map.on("load", r));
 
@@ -137,24 +145,25 @@ mapReady.then(() => {
   map.addSource("crawl", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
   map.addLayer({ id: "crawl-line", type: "line", source: "crawl", filter: ["==", ["geometry-type"], "LineString"],
     layout: { "line-cap": "round", "line-join": "round" },
-    paint: { "line-color": "#2b1d14", "line-width": 3, "line-dasharray": [1, 2] } });
+    paint: { "line-color": theme.route, "line-width": 3, "line-dasharray": [1, 2] } });
   map.addLayer({ id: "stores-shadow", type: "circle", source: "stores",
-    paint: { "circle-color": "#2b1d14", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10],
-      "circle-translate": [2, 2] } });
+    paint: theme.pinShadow
+      ? { "circle-color": theme.pinShadow, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10], "circle-translate": [2, 2] }
+      : { "circle-color": kindColor, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 18], "circle-blur": 1, "circle-opacity": 0.7 } });
   map.addLayer({ id: "stores", type: "circle", source: "stores",
     paint: { "circle-color": kindColor, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10],
-      "circle-stroke-color": "#2b1d14", "circle-stroke-width": 2 } });
+      "circle-stroke-color": theme.pinStroke, "circle-stroke-width": 2 } });
   map.addLayer({ id: "stores-sel", type: "circle", source: "stores", filter: ["==", ["get", "id"], ""],
     paint: { "circle-color": "transparent", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 17],
-      "circle-stroke-color": "#2b1d14", "circle-stroke-width": 3 } });
+      "circle-stroke-color": theme.labelColor, "circle-stroke-width": 3 } });
   map.addLayer({ id: "stores-label", type: "symbol", source: "stores", minzoom: 12.5,
     layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
       "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 },
-    paint: { "text-color": "#2b1d14", "text-halo-color": "#fffaf0", "text-halo-width": 2 } });
+    paint: { "text-color": theme.labelColor, "text-halo-color": theme.labelHalo, "text-halo-width": 2 } });
   map.addLayer({ id: "crawl-num", type: "symbol", source: "crawl", filter: ["==", ["geometry-type"], "Point"],
     layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11,
       "text-allow-overlap": true, "text-offset": [0, -1.5] },
-    paint: { "text-color": "#fffaf0", "text-halo-color": "#2b1d14", "text-halo-width": 3 } });
+    paint: { "text-color": theme.labelHalo, "text-halo-color": theme.route, "text-halo-width": 3 } });
 
   map.on("click", "stores", (e) => select(e.features[0].properties.id, { scroll: true }));
   map.on("mouseenter", "stores", () => (map.getCanvas().style.cursor = "pointer"));
@@ -556,8 +565,18 @@ $("#locBtn").addEventListener("click", locate);
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
 
+// Temporary: lets Quinn flip between the candidate looks. Remove once one is picked.
+function themeSwitcher() {
+  const el = document.createElement("div");
+  el.className = "themesw";
+  el.innerHTML = `<span>Look</span>` + Object.entries(THEMES)
+    .map(([id, t]) => `<a href="?theme=${id}" class="${id === theme.id ? "on" : ""}" title="${esc(t.blurb)}">${esc(t.name.split(" · ")[0])}</a>`).join("");
+  document.body.appendChild(el);
+}
+
 async function init() {
   legend();
+  themeSwitcher();
   state.stores = await loadStores();
   state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
   const shared = new URLSearchParams(location.search).get("crawl");
