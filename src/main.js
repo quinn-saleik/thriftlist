@@ -230,6 +230,21 @@ function select(id, { fly = false, scroll = false } = {}) {
   openDetail(s);
 }
 
+// Big labeled link to the shop's own site: "@handle" for Instagram, domain otherwise.
+function siteLink(s) {
+  if (!s.website) return "";
+  let label = "Website", sub = "";
+  try {
+    const u = new URL(s.website);
+    const host = u.hostname.replace(/^www\./, "");
+    const handle = u.pathname.split("/").filter(Boolean)[0];
+    if (host.includes("instagram.com") && handle) { label = `@${handle}`; sub = "Instagram"; }
+    else if (host.includes("facebook.com")) { label = "Facebook page"; sub = "Facebook"; }
+    else { label = host; sub = "Website"; }
+  } catch { /* keep defaults */ }
+  return `<a class="sitelink" href="${esc(s.website)}" target="_blank" rel="noopener"><small>${esc(sub)}</small><b>${esc(label)}</b><span aria-hidden="true">↗</span></a>`;
+}
+
 function closeDetail() {
   $("#detail").hidden = true;
   state.selected = null;
@@ -259,13 +274,13 @@ async function openDetail(s) {
       <h2>${esc(s.name)}</h2>
       <p>${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b></p>
     </div>
+    ${siteLink(s)}
     <div class="btnrow">
       <button class="pill${fl.favorite ? " on" : ""}" data-act="favorite">${fl.favorite ? "♥ Favorite" : "♡ Favorite"}</button>
       <button class="pill${fl.visited ? " on" : ""}" data-act="visited">✓ ${fl.visited ? "Visited" : "Been here?"}</button>
       <button class="pill" data-act="addlist">+ List</button>
       <button class="pill${inCrawl ? " on" : ""}" data-act="crawl">${inCrawl ? "In crawl" : "+ Crawl"}</button>
       <a class="pill" href="${esc(directionsUrl(s))}" target="_blank" rel="noopener">Directions</a>
-      ${s.website ? `<a class="pill ghost" href="${esc(s.website)}" target="_blank" rel="noopener">Website</a>` : ""}
     </div>
     <dl class="facts">
       <dt>Address</dt><dd>${esc(s.address)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${hasPin(s) ? ` · ${dist(s).toFixed(1)} mi${state.origin ? "" : " from downtown"}` : " · <i>map pin pending</i>"}</dd>
