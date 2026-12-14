@@ -341,7 +341,7 @@ function wireForms(s, myReview) {
     $("#noteStatus").textContent = "…";
     t = setTimeout(async () => {
       try { await db.saveNote(state.user.id, s.id, note.value); $("#noteStatus").textContent = "Saved"; }
-      catch { $("#noteStatus").textContent = "Couldn't save"; }
+      catch (err) { $("#noteStatus").textContent = `Couldn't save: ${err.message || err}`; }
     }, 700);
   });
   $("#reviewForm").addEventListener("submit", async (e) => {
@@ -362,7 +362,7 @@ function wireForms(s, myReview) {
       openDetail(s);
     } catch (err) {
       console.error(err);
-      toast("Couldn't save review");
+      toast(`Couldn't save review: ${err.message || err}`);
       btn.disabled = false;
       btn.textContent = "Try again";
     }
@@ -507,10 +507,16 @@ function openAccount() {
       <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
     $("#acct").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await db.setDisplayName(state.user.id, new FormData(e.target).get("name").trim());
-      state.profile = await db.getProfile(state.user.id);
-      toast("Saved");
-      dlg.close();
+      try {
+        await db.setDisplayName(state.user.id, new FormData(e.target).get("name").trim());
+        state.profile = await db.getProfile(state.user.id);
+        $("#acctBtn .lbl").textContent = `@${state.profile?.display_name || "me"}`;
+        toast("Saved");
+        dlg.close();
+      } catch (err) {
+        console.error(err);
+        toast(`Couldn't save: ${err.message || err}`);
+      }
     });
     $("#suggest").addEventListener("click", () => openRequest("add"));
     $("#signout").addEventListener("click", async () => { await db.sb.auth.signOut(); dlg.close(); });
@@ -530,7 +536,7 @@ function openRequest(kind, s) {
     e.preventDefault();
     const fd = new FormData(e.target);
     try { await db.submitRequest(fd.get("kind") || kind, fd.get("message"), s?.id); toast("Thanks, sent!"); dlg.close(); }
-    catch { toast("Couldn't send"); }
+    catch (err) { toast(`Couldn't send: ${err.message || err}`); }
   });
   dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
   if (!dlg.open) dlg.showModal();
@@ -538,7 +544,7 @@ function openRequest(kind, s) {
 
 async function onAuth(session) {
   state.user = session?.user || null;
-  state.profile = state.user ? await db.getProfile(state.user.id) : null;
+  state.profile = state.user ? await db.ensureProfile(state.user) : null;
   $("#acctBtn .lbl").textContent = state.user ? `@${state.profile?.display_name || "me"}` : "Sign in";
   if (state.selected) openDetail(state.byId[state.selected]);
 }

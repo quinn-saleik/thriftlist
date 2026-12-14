@@ -1,4 +1,5 @@
 -- ThriftList Nashville: Supabase schema. Paste into Supabase > SQL Editor and run once.
+-- After this, also run repair-001.sql (table grants, profile backfill, Google names).
 -- Store records stay in public/data/stores.json (edited in git). Tables here reference them by store_id ("tn-0001").
 
 -- Profiles: one per signed-in user, created automatically on sign-up.

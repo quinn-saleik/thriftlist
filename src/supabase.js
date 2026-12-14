@@ -83,13 +83,25 @@ export async function submitRequest(kind, message, storeId = null) {
 }
 
 export async function getProfile(userId) {
-  const { data } = await sb.from("profiles").select("*").eq("id", userId).maybeSingle();
+  const { data, error } = await sb.from("profiles").select("*").eq("id", userId).maybeSingle();
+  if (error) console.warn("Couldn't load profile", error);
+  return data;
+}
+
+// Profiles are made by a database trigger at sign-up; this backs it up if the trigger missed one.
+export async function ensureProfile(user) {
+  const existing = await getProfile(user.id);
+  if (existing) return existing;
+  const name = (user.user_metadata?.full_name || user.email?.split("@")[0] || "thrifter").slice(0, 40);
+  const { data, error } = await sb.from("profiles").insert({ id: user.id, display_name: name }).select().maybeSingle();
+  if (error) console.warn("Couldn't create profile", error);
   return data;
 }
 
 export async function setDisplayName(userId, name) {
-  const { error } = await sb.from("profiles").update({ display_name: name }).eq("id", userId);
+  const { data, error } = await sb.from("profiles").update({ display_name: name }).eq("id", userId).select();
   if (error) throw error;
+  if (!data?.length) throw new Error("no profile row for this account");
 }
 
 export async function signIn(email) {
