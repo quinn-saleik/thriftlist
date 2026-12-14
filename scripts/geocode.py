@@ -23,6 +23,36 @@ def lookup(endpoint, params):
     return None
 
 
+def nominatim(s, street):
+    """Fallback: OpenStreetMap's free geocoder (max 1 request/second, identify the app)."""
+    q = urllib.parse.urlencode({"street": street, "city": s["city"], "state": s["state"], "postalcode": s.get("zip", ""),
+                                "countrycodes": "us", "format": "json", "limit": 3})
+    req = urllib.request.Request("https://nominatim.openstreetmap.org/search?" + q,
+                                 headers={"User-Agent": "ThriftList-geocoder/1.0"})
+    time.sleep(1.1)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        for m in json.load(r):
+            lat, lng = float(m["lat"]), float(m["lon"])
+            if BOX[0] <= lat <= BOX[1] and BOX[2] <= lng <= BOX[3]:
+                return round(lat, 5), round(lng, 5)
+    return None
+
+
+# Spellings the geocoders understand better.
+SWAPS = [(r"\bHwy 41A\b", "US Highway 41A"), (r"\bOld Hwy\b", "Old Highway"), (r"\bHwy\b", "Highway"),
+         (r"\bDr\. Martin Luther King Jr\.? Blvd\b", "Martin Luther King Jr Blvd")]
+
+
+def variants(street):
+    out = [street]
+    alt = street
+    for a, b in SWAPS:
+        alt = re.sub(a, b, alt)
+    if alt != street:
+        out.append(alt)
+    return out
+
+
 def clean(addr):
     addr = re.sub(r"\(.*?\)", "", addr)
     addr = re.sub(r"\s*(#|suite|ste\.?|unit|bldg)\s*\S+", "", addr, flags=re.I)
@@ -36,12 +66,15 @@ fixed = 0
 for s in todo:
     street = clean(s["address"])
     hit = None
-    try:
-        hit = lookup("address", {"street": street, "city": s["city"], "state": s["state"], "zip": s.get("zip", "")})
-        if not hit:
-            hit = lookup("onelineaddress", {"address": f"{street}, {s['city']}, {s['state']} {s.get('zip', '')}"})
-    except Exception as e:  # network hiccup: leave it for the next run
-        print("error", s["name"], e)
+    for v in variants(street):
+        try:
+            hit = (lookup("address", {"street": v, "city": s["city"], "state": s["state"], "zip": s.get("zip", "")})
+                   or lookup("onelineaddress", {"address": f"{v}, {s['city']}, {s['state']} {s.get('zip', '')}"})
+                   or nominatim(s, v))
+        except Exception as e:  # network hiccup: leave it for the next run
+            print("error", s["name"], e)
+        if hit:
+            break
     if hit:
         s["lat"], s["lng"] = hit
         s["needs_geocode"] = False

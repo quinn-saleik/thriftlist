@@ -62,7 +62,7 @@ export const hasPin = (s) => s.lat != null && s.lng != null;
 export async function loadStores() {
   const res = await fetch(`${import.meta.env.BASE_URL}data/stores.json`);
   const { stores } = await res.json();
-  return stores.map((s) => ({ ...s, kind: kindOf(s) }));
+  return spreadStacked(stores.map((s) => ({ ...s, kind: kindOf(s) })));
 }
 
 // Categories worth a filter chip: the most common ones in the data.
@@ -76,4 +76,19 @@ export function topTags(stores) {
   const counts = {};
   stores.forEach((s) => s.tags.forEach((t) => (counts[t] = (counts[t] || 0) + 1)));
   return Object.entries(counts).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([t]) => t);
+}
+
+// Shops in the same building share coordinates; fan them out in a tiny ring (~25 m) so each pin is tappable.
+function spreadStacked(stores) {
+  const groups = {};
+  stores.filter(hasPin).forEach((s) => (groups[`${s.lat},${s.lng}`] ||= []).push(s));
+  for (const g of Object.values(groups)) {
+    if (g.length < 2) continue;
+    g.forEach((s, i) => {
+      const a = (2 * Math.PI * i) / g.length;
+      s.lat += 0.00022 * Math.sin(a);
+      s.lng += 0.00027 * Math.cos(a);
+    });
+  }
+  return stores;
 }
