@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 247,
+ "count": 274,
  "stores": [
   {
    "id": "tn-0001",
@@ -9773,6 +9773,1064 @@
     "zip"
    ],
    "notes": ""
+  },
+  {
+   "id": "tn-0249",
+   "slug": "heylee-b",
+   "name": "Heylee B",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.92389,
+   "lng": -86.87201,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/3999663357",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/3999663357"
+  },
+  {
+   "id": "tn-0250",
+   "slug": "the-help-center",
+   "name": "The Help Center",
+   "types": [
+    "thrift",
+    "charity_resale"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.2526,
+   "lng": -85.95169,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [
+    "charity"
+   ],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/6194134787",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/6194134787"
+  },
+  {
+   "id": "tn-0251",
+   "slug": "second-editions-thrift-store",
+   "name": "Second Editions Thrift Store",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.2526,
+   "lng": -85.95174,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/6194134788",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/6194134788"
+  },
+  {
+   "id": "tn-0252",
+   "slug": "remix-furniture-consignment",
+   "name": "Remix Furniture Consignment",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.85034,
+   "lng": -86.42277,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/8564873770",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/8564873770"
+  },
+  {
+   "id": "tn-0253",
+   "slug": "bluebird-antiques",
+   "name": "Bluebird Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.5895,
+   "lng": -86.35411,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/9163678882",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/9163678882"
+  },
+  {
+   "id": "tn-0254",
+   "slug": "livery-stable-antique-mall",
+   "name": "Livery Stable Antique Mall",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.5908,
+   "lng": -86.35544,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/9163678906",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/9163678906"
+  },
+  {
+   "id": "tn-0255",
+   "slug": "accents-antiques-of-columbia",
+   "name": "Accents & Antiques of Columbia",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "37 Public Square",
+   "city": "Columbia",
+   "state": "TN",
+   "zip": "38401",
+   "lat": 35.6153,
+   "lng": -87.03426,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/9595666332",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/9595666332"
+  },
+  {
+   "id": "tn-0256",
+   "slug": "franks-old-stuff",
+   "name": "Franks Old Stuff",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "805 South Main Street",
+   "city": "Columbia",
+   "state": "TN",
+   "zip": "38401",
+   "lat": 35.61417,
+   "lng": -87.03384,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/9595666343",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/9595666343"
+  },
+  {
+   "id": "tn-0257",
+   "slug": "farm-fresh-vintage",
+   "name": "Farm Fresh Vintage",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.89692,
+   "lng": -86.87604,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "https://farmfreshvintagefinds.com/",
+   "phone": "615-519-1500",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/11324285014",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/11324285014"
+  },
+  {
+   "id": "tn-0258",
+   "slug": "jon-english-antique-sports-cards",
+   "name": "Jon English Antique Sports & Cards",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.48231,
+   "lng": -86.45891,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/12029823462",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/12029823462"
+  },
+  {
+   "id": "tn-0259",
+   "slug": "clarabell-collection",
+   "name": "Clarabell Collection",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.48229,
+   "lng": -86.45879,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/12029823464",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/12029823464"
+  },
+  {
+   "id": "tn-0260",
+   "slug": "antique-store-and-more",
+   "name": "Antique Store and More",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "104 South Margin Street",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "37064",
+   "lat": 35.92337,
+   "lng": -86.86457,
+   "needs_geocode": false,
+   "hours": "Mon-Sat 10am-6pm; Sun 11am-4pm",
+   "website": "",
+   "phone": "615-905-8722",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/12065387154",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/12065387154"
+  },
+  {
+   "id": "tn-0261",
+   "slug": "70-south-antiques",
+   "name": "70 South Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "7103 Highway 70 South",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37221-2901",
+   "lat": 36.07379,
+   "lng": -86.92191,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "629-333-5230",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/12587625534",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/12587625534"
+  },
+  {
+   "id": "tn-0262",
+   "slug": "the-depot-emporium",
+   "name": "The Depot Emporium",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "105 Hazelwood Drive",
+   "city": "Smyrna",
+   "state": "TN",
+   "zip": "37167",
+   "lat": 35.98015,
+   "lng": -86.51789,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "https://depotemporiumsmyrna.square.site/?location=LZQ6W078YR0M3",
+   "phone": "629-245-2504",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13374910399",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13374910399"
+  },
+  {
+   "id": "tn-0263",
+   "slug": "farm-fresh-vintage",
+   "name": "Farm Fresh Vintage",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "1831 Fairview Boulevard",
+   "city": "Fairview",
+   "state": "TN",
+   "zip": "37062",
+   "lat": 35.98604,
+   "lng": -87.10725,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "https://www.farmfreshvintagefinds.com/",
+   "phone": "615-519-1500",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13433646419",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13433646419"
+  },
+  {
+   "id": "tn-0264",
+   "slug": "english-company-home-consignment",
+   "name": "English & Company Home Consignment",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.10426,
+   "lng": -86.76419,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13469010931",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13469010931"
+  },
+  {
+   "id": "tn-0265",
+   "slug": "white-elephant-thrift",
+   "name": "White Elephant Thrift",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.1005,
+   "lng": -86.13359,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13469108901",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13469108901"
+  },
+  {
+   "id": "tn-0266",
+   "slug": "the-b-side-art-relics",
+   "name": "The B-Side Art & Relics",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "210 Public Square",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.10036,
+   "lng": -86.13413,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13469108902",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13469108902"
+  },
+  {
+   "id": "tn-0267",
+   "slug": "classy-cat-consignment-furniture",
+   "name": "Classy Cat Consignment Furniture",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.96583,
+   "lng": -86.81638,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13604324205",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13604324205"
+  },
+  {
+   "id": "tn-0268",
+   "slug": "betty-s-antiques",
+   "name": "Betty's Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "121 Franklin Street",
+   "city": "Clarksville",
+   "state": "TN",
+   "zip": "37040",
+   "lat": 36.5277,
+   "lng": -87.35959,
+   "needs_geocode": false,
+   "hours": "Mon-Sat 10am-5pm",
+   "website": "https://www.facebook.com/pages/Bettys-Antiques/100575223339383",
+   "phone": "931-648-9201",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/239156681",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/239156681"
+  },
+  {
+   "id": "tn-0269",
+   "slug": "bright-s-antique-world",
+   "name": "Bright's Antique World",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "281 Steele Road",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "42135",
+   "lat": 36.66472,
+   "lng": -86.55852,
+   "needs_geocode": false,
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
+   "website": "https://www.brightsantiqueworld.com/",
+   "phone": "270-598-9901",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/262761684",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/262761684"
+  },
+  {
+   "id": "tn-0270",
+   "slug": "hylabrook-antiques",
+   "name": "Hylabrook Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "204 Chaffin Place",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "zip": "37129",
+   "lat": 35.84259,
+   "lng": -86.42895,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/516918449",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/516918449"
+  },
+  {
+   "id": "tn-0271",
+   "slug": "magnolia-house-antiques",
+   "name": "Magnolia House Antiques",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.98308,
+   "lng": -86.51608,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/914777979",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/914777979"
+  },
+  {
+   "id": "tn-0272",
+   "slug": "snooper-s-attic",
+   "name": "Snooper's Attic",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.7468,
+   "lng": -86.57941,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1012083681",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/1012083681"
+  },
+  {
+   "id": "tn-0273",
+   "slug": "m-m-s-thrifty-pieces",
+   "name": "M&M's Thrifty Pieces",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.85269,
+   "lng": -86.39243,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1072792981",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/1072792981"
+  },
+  {
+   "id": "tn-0274",
+   "slug": "tubby-s",
+   "name": "Tubby's",
+   "types": [
+    "antique_shop"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$$",
+   "categories": [
+    "antiques"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 36.23367,
+   "lng": -87.44409,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1080672368",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/1080672368"
+  },
+  {
+   "id": "tn-0275",
+   "slug": "graceworks-ministries-thirft-store",
+   "name": "GraceWorks Ministries Thirft Store",
+   "types": [
+    "thrift",
+    "charity_resale"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.89324,
+   "lng": -86.87318,
+   "needs_geocode": false,
+   "hours": "Mon-Sat 9am-6pm",
+   "website": "",
+   "phone": "",
+   "tags": [
+    "charity"
+   ],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/way/1415920441",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "way/1415920441"
   }
  ]
 }
