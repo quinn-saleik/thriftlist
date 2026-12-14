@@ -5015,9 +5015,9 @@
    "city": "Nashville",
    "state": "TN",
    "zip": "37215",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.10943,
+   "lng": -86.81539,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.store5a.com",
    "phone": "",
@@ -5032,9 +5032,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
