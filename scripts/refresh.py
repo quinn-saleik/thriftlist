@@ -180,7 +180,8 @@ def from_website(s):
 
 def overpass_shops():
     q = f"""[out:json][timeout:90];
-    nwr["shop"~"^(second_hand|charity|antiques)$"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
+    (nwr["shop"~"^(second_hand|charity|antiques)$"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
+     nwr["name"~"donation (center|centre|express|drop)",i]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]}););
     out center tags;"""
     body = urllib.parse.urlencode({"data": q}).encode()
     hdr = {"User-Agent": "ThriftList-monthly-check/1.0", "Accept": "application/json"}
@@ -201,6 +202,25 @@ def overpass_shops():
         if t.get("name") and lat:
             out.append({"name": t["name"], "lat": lat, "lng": lng, "tags": t, "osm": f"{e['type']}/{e['id']}"})
     return out
+
+
+DROPOFF = re.compile(r"donation|drop[- ]?off|donate", re.I)
+NATIONAL = re.compile(r"goodwill|salvation army|habitat|america'?s thrift|st\.? vincent|savers|value village|purple heart|vietnam veterans", re.I)
+
+
+def is_dropoff(name):
+    """Donation-only centers (e.g. Goodwill Donation Express) rather than stores."""
+    return bool(DROPOFF.search(name or ""))
+
+
+def give_fields(name, kind, dropoff):
+    """Best-guess Who-runs-it and Donate-here fields for a suggested spot; Quinn checks them in the PR."""
+    if not (dropoff or kind == "charity"):
+        return {}
+    org = "national_nonprofit" if NATIONAL.search(name) else "local_nonprofit"
+    return {"org_type": org, "org_note": "Nonprofit (guess from OpenStreetMap; check before merging).",
+            "give": {"accepts": ["clothing", "household"], "pickup": None, "receipt": None,
+                     "notes": "Donation drop-off." if dropoff else "Donate in person during store hours."}}
 
 
 def osm_match(s, osm):
@@ -339,8 +359,8 @@ def auto():
     # New shops: OSM shops with no existing store nearby by a similar name.
     next_n = max(int(s["id"].split("-")[1]) for s in stores) + 1
     for o in osm:
-        if re.search(r"donation|pantry|food|auction|drop[- ]?off", o["name"], re.I):
-            continue  # donation drop-offs and pantries aren't shops
+        if re.search(r"pantry|food|auction", o["name"], re.I):
+            continue  # pantries and auctions aren't secondhand spots
         if any(s.get("lat") is not None and (similar(s["name"], o["name"]) >= 0.6
                and miles((s["lat"], s["lng"]), (o["lat"], o["lng"])) < 1.0) for s in stores):
             continue
@@ -350,7 +370,8 @@ def auto():
             continue
         t = o["tags"]
         kind = t.get("shop")
-        types = {"second_hand": ["thrift"], "charity": ["thrift", "charity_resale"], "antiques": ["antique_shop"]}[kind]
+        dropoff = is_dropoff(o["name"])
+        types = ["donation_center"] if dropoff else {"second_hand": ["thrift"], "charity": ["thrift", "charity_resale"], "antiques": ["antique_shop"]}[kind]
         addr = " ".join(x for x in [t.get("addr:housenumber"), t.get("addr:street")] if x)
         proposals["add"].append({
             "id": f"tn-{next_n:04d}", "slug": re.sub(r"[^a-z0-9]+", "-", o["name"].lower()).strip("-"), "name": o["name"],
@@ -364,6 +385,7 @@ def auto():
             "source_url": f"https://www.openstreetmap.org/{o['osm']}", "last_verified": TODAY,
             "uncertain_fields": ["types", "price_level", "categories"] + ([] if addr else ["address"]),
             "notes": "Suggested by the monthly check (OpenStreetMap)", "osm_id": o["osm"],
+            **give_fields(o["name"], kind, dropoff),
         })
         next_n += 1
 
@@ -386,7 +408,7 @@ def pr_body(stores, p, log):
         lines.append("### Mark as closed (hidden from the app, reviews kept)")
         lines += [f"- [ ] **{by[c['id']]['name']}** ({by[c['id']]['city']}): {c['why']}" for c in p["close"] if c["id"] in by]
     if p["add"]:
-        lines.append("\n### New shops to add (types and prices are guesses; fix any that are off)")
+        lines.append("\n### New shops and donation drop-offs to add (types, prices and who runs it are guesses; fix any that are off)")
         lines += [f"- [ ] **{a['name']}**, {a['address'] or 'address unknown'} {a['city']} ({', '.join(a['types'])}) [map]({a['source_url']})" for a in p["add"]]
     if p["reports"]:
         lines.append("\n### Friend reports to look at (not changed automatically)")
