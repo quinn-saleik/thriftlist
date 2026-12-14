@@ -1910,9 +1910,9 @@
    "city": "Murfreesboro",
    "state": "TN",
    "zip": "37130",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.83607,
+   "lng": -86.37145,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://www.habitat.org/restore",
    "phone": "615-849-5994",
@@ -1927,9 +1927,7 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -2480,9 +2478,9 @@
    "city": "Brentwood",
    "state": "TN",
    "zip": "37027",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.96518,
+   "lng": -86.81852,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://kidtokid.com",
    "phone": "615-309-0903",
@@ -2497,9 +2495,7 @@
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -6239,9 +6235,9 @@
    "city": "Springfield",
    "state": "TN",
    "zip": "37172",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.45344,
+   "lng": -86.89129,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://rhondasantiques.com",
    "phone": "615-652-0885",
@@ -6253,9 +6249,7 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -6544,9 +6538,9 @@
    "city": "Mt. Juliet",
    "state": "TN",
    "zip": "37122",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.22127,
+   "lng": -86.55456,
+   "needs_geocode": false,
    "hours": "",
    "website": "",
    "phone": "",
@@ -6559,8 +6553,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone",
     "zip"
    ],
@@ -7025,9 +7017,9 @@
    "city": "Franklin",
    "state": "TN",
    "zip": "37064",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 35.93248,
+   "lng": -86.86054,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://instagram.com/thefindfranklin",
    "phone": "",
@@ -7042,9 +7034,7 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng"
+    "hours"
    ],
    "notes": ""
   },
@@ -8949,9 +8939,9 @@
    "city": "Clarksville",
    "state": "TN",
    "zip": "37043",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
+   "lat": 36.49564,
+   "lng": -87.21836,
+   "needs_geocode": false,
    "hours": "",
    "website": "https://shoppesatsango.com",
    "phone": "",
@@ -8966,8 +8956,6 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "lat",
-    "lng",
     "phone",
     "types"
    ],
