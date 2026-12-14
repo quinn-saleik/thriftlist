@@ -165,6 +165,8 @@ function renderList() {
   const n = activeFilterCount();
   $("#filterCount").hidden = !n;
   $("#filterCount").textContent = n;
+  $("#filterCount2").hidden = !n;
+  $("#filterCount2").textContent = n;
   updateMapData(list);
 }
 
@@ -522,6 +524,8 @@ function toggleCrawl(id) {
 function renderCrawlCount() {
   $("#crawlCount").hidden = !state.crawl.length;
   $("#crawlCount").textContent = state.crawl.length;
+  $("#crawlCount2").hidden = !state.crawl.length;
+  $("#crawlCount2").textContent = state.crawl.length;
 }
 
 // Crawl screens: chooser (Custom / Generate) -> step-by-step questions -> result with timing.
@@ -944,6 +948,7 @@ async function onAuth(session) {
   state.user = session?.user || null;
   state.profile = state.user ? await db.ensureProfile(state.user) : null;
   $("#acctBtn .lbl").textContent = state.user ? `@${state.profile?.display_name || "me"}` : "Sign in";
+  $("#meLbl").textContent = state.user ? "Me" : "Sign in";
   state.flags = {};
   state.lists = [];
   if (state.user) {
@@ -988,6 +993,31 @@ $("#listChip").addEventListener("click", (e) => {
   if (e.target.closest("#clearListView")) { state.viewList = null; renderList(); }
 });
 $("#acctBtn").addEventListener("click", openAccount);
+$("#filtersBtn2").addEventListener("click", openFilters);
+$("#keyBtn").addEventListener("click", () => {
+  const open = $("#legend").classList.toggle("show");
+  $("#keyBtn").setAttribute("aria-expanded", String(open));
+});
+// phone tab bar: Explore / Lists / Crawl / Me
+const tabActions = { lists: openLists, crawl: openCrawl, me: openAccount };
+document.querySelector(".tabbar").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tab]");
+  if (!b) return;
+  if (b.dataset.tab === "explore") {
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+    closeDetail();
+    $("#list").scrollTop = 0;
+    return;
+  }
+  tabActions[b.dataset.tab]();
+  setTab(b.dataset.tab);
+});
+function setTab(name) {
+  document.querySelectorAll(".tabbar [data-tab]").forEach((t) => t.classList.toggle("on", t.dataset.tab === name));
+}
+document.querySelectorAll("dialog").forEach((d) => d.addEventListener("close", () => {
+  if (!document.querySelector("dialog[open]")) setTab("explore");
+}));
 $("#locBtn").addEventListener("click", locate);
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });

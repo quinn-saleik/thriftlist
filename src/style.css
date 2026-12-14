@@ -262,3 +262,39 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 .gs h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
 .gs p { margin: 6px 0; }
 .facts.small { grid-template-columns: 90px 1fr; margin: 10px 0 4px; }
+
+/* ---------- phone layout B: search header + bottom tab bar ---------- */
+.phone-only, .tabbar { display: none; }
+.moderow { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; }
+.moderow .modes { flex: 1; margin: 0; }
+@media (max-width: 760px) {
+  :root { --top: 60px; --tabs: calc(58px + env(safe-area-inset-bottom)); }
+  html, body { overflow: hidden; height: 100%; }
+  .top { flex-wrap: nowrap; padding: 8px 12px 10px; padding-top: max(8px, env(safe-area-inset-top)); min-height: 0; }
+  .top .logo, .top .actions { display: none; }
+  .search { order: 0; }
+  .layout { height: calc(100dvh - var(--top) - env(safe-area-inset-top) - var(--tabs)); grid-template-rows: 34dvh 1fr; }
+  .phone-only { display: inline-flex; }
+  .moderow { margin: 8px 10px 0; }
+  .moderow .modes { box-shadow: 2px 2px 0 var(--ink); }
+  .moderow .modes button { padding: 6px 0; font-size: 14px; }
+  .listbar { padding: 6px 12px; font-size: 13px; border-bottom: 0; }
+  .list { padding: 4px 10px 10px; }
+  .legend { display: none; top: 48px; right: 10px; left: auto; }
+  .legend.show { display: flex; }
+  #keyBtn { position: absolute; top: 8px; right: 54px; z-index: 2; }
+  .maplibregl-ctrl-top-right { top: 0; }
+  .card .ico.visit { display: none; }
+  .card .add:not(.on) { display: none; }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabs); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--card); border-top: var(--line); z-index: 4; }
+  .tabbar button { flex: 1; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 800; color: var(--ink); display: flex;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; position: relative; }
+  .tabbar button span { font-size: 20px; line-height: 1; }
+  .tabbar button i { font-style: normal; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar button.on { color: var(--tomato); }
+  .tabbar b { position: absolute; top: 4px; left: 55%; background: var(--tomato); color: var(--card); border-radius: 999px; padding: 0 6px; font-size: 11px; }
+  .detail { z-index: 6; }
+  .toast { bottom: calc(var(--tabs) + 14px); }
+}
+.listbar #resultCount { white-space: nowrap; }
