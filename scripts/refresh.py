@@ -274,7 +274,8 @@ def auto():
                 found, site_ok = {}, True
             if found.get("week") and format_week(found["week"]) != s["hours"]:
                 changed["hours"] = (format_week(found["week"]), "website")
-            if found.get("phone") and not s.get("phone"):
+            # Chain sites often list one corporate number for every store; don't copy that.
+            if found.get("phone") and not s.get("phone") and "chain" not in s.get("tags", []):
                 changed["phone"] = (found["phone"], "website")
         o = osm_match(s, osm)
         if o:
@@ -285,10 +286,11 @@ def auto():
             ph = clean_phone(o["tags"].get("phone") or o["tags"].get("contact:phone"))
             if ph and not s.get("phone") and "phone" not in changed:
                 changed["phone"] = (ph, "OpenStreetMap")
-        if not site_ok:
+        if not site_ok and not re.search(r"instagram\.com|facebook\.com", s["website"]):  # these always block bots
             proposals["check"].append(f"{s['name']} ({s['city']}): website didn't load: {s['website']}")
 
-        need_google = gkey and (not (s["hours"] or "hours" in changed) or not site_ok or s["id"] in reported_closed)
+        dead_site = not site_ok and not re.search(r"instagram\.com|facebook\.com", s.get("website", ""))
+        need_google = gkey and (not (s["hours"] or "hours" in changed) or dead_site or s["id"] in reported_closed)
         if need_google:
             try:
                 p = google_lookup(s, gkey)
@@ -329,10 +331,14 @@ def auto():
     # New shops: OSM shops with no existing store nearby by a similar name.
     next_n = max(int(s["id"].split("-")[1]) for s in stores) + 1
     for o in osm:
+        if re.search(r"donation|pantry|food|auction|drop[- ]?off", o["name"], re.I):
+            continue  # donation drop-offs and pantries aren't shops
         if any(s.get("lat") is not None and (similar(s["name"], o["name"]) >= 0.6
                and miles((s["lat"], s["lng"]), (o["lat"], o["lng"])) < 1.0) for s in stores):
             continue
         if any(norm(s["name"]) == norm(o["name"]) and norm(o["name"]) for s in stores):
+            continue
+        if any(similar(a["name"], o["name"]) >= 0.8 and miles((a["lat"], a["lng"]), (o["lat"], o["lng"])) < 1.0 for a in proposals["add"]):
             continue
         t = o["tags"]
         kind = t.get("shop")
