@@ -146,7 +146,9 @@ def miles(a, b):
 
 
 def clean_phone(p):
-    d = re.sub(r"\D", "", p or "")
+    if isinstance(p, list):
+        p = p[0] if p else ""
+    d = re.sub(r"\D", "", str(p or ""))
     d = d[1:] if len(d) == 11 and d.startswith("1") else d
     return f"{d[:3]}-{d[3:6]}-{d[6:]}" if len(d) == 10 else ""
 
@@ -255,7 +257,11 @@ def auto():
         changed = {}
         site_ok = True
         if s.get("website"):
-            found, site_ok = from_website(s)
+            try:
+                found, site_ok = from_website(s)
+            except Exception as e:  # odd markup on one site shouldn't stop the run
+                print("website parse failed for", s["name"], e)
+                found, site_ok = {}, True
             if found.get("week") and format_week(found["week"]) != s["hours"]:
                 changed["hours"] = (format_week(found["week"]), "website")
             if found.get("phone") and not s.get("phone"):
