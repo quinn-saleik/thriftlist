@@ -1323,6 +1323,7 @@
    "phone": "615-860-0267",
    "tags": [
     "chain",
+    "closed",
     "half_price_days"
    ],
    "approx_drive_min_est": 15,
@@ -1330,12 +1331,13 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [
     "address",
     "hours"
    ],
-   "notes": "Other sources list a bin store at this address; confirm still open"
+   "notes": "Other sources list a bin store at this address; confirm still open Closed per Quinn (2026-12-14).",
+   "closed": true
   },
   {
    "id": "tn-0032",
