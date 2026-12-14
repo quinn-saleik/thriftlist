@@ -315,5 +315,4 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 @media (max-width: 760px) and (display-mode: standalone) {
   :root { --tabs: calc(58px + env(safe-area-inset-bottom)); }
   .tabbar { padding-bottom: env(safe-area-inset-bottom); }
-  .top { padding-top: max(8px, env(safe-area-inset-top)); }
 }
