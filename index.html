@@ -18,6 +18,7 @@
       <div class="search"><input id="q" type="search" placeholder="Search shops, streets, towns…" autocomplete="off" /></div>
       <nav class="actions">
         <button id="filtersBtn" class="pill">Filters <b id="filterCount" hidden></b></button>
+        <button id="listsBtn" class="pill">Lists</button>
         <button id="crawlBtn" class="pill">Crawl <b id="crawlCount" hidden></b></button>
         <button id="acctBtn" class="pill ghost" aria-label="Account"><span class="ico" aria-hidden="true">☻</span><span class="lbl">Sign in</span></button>
       </nav>
@@ -36,6 +37,7 @@
           </label>
           <button id="locBtn" class="link">📍 Use my location</button>
         </div>
+        <div id="listChip" class="listchip" hidden></div>
         <ul id="list" class="list"></ul>
         <aside id="detail" class="detail" hidden></aside>
       </section>
@@ -47,6 +49,7 @@
 
     <dialog id="filtersDlg" class="sheet"></dialog>
     <dialog id="crawlDlg" class="sheet"></dialog>
+    <dialog id="listsDlg" class="sheet"></dialog>
     <dialog id="acctDlg" class="sheet small"></dialog>
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.js"></script>

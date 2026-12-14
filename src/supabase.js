@@ -117,3 +117,55 @@ export async function signInWithGoogle() {
   });
   if (error) throw error;
 }
+
+// ---------- favorites, visited, lists ----------
+export async function getFlags() {
+  const { data, error } = await sb.from("user_stores").select("store_id, favorite, visited");
+  if (error) throw error;
+  return Object.fromEntries(data.map((r) => [r.store_id, r]));
+}
+
+export async function setFlags(userId, storeId, flags) {
+  const { error } = await sb.from("user_stores").upsert({
+    user_id: userId, store_id: storeId, favorite: !!flags.favorite, visited: !!flags.visited, updated_at: new Date().toISOString(),
+  });
+  if (error) throw error;
+}
+
+export async function getMyLists(userId) {
+  const { data, error } = await sb.from("lists").select("id, name, shared, created_at, list_items(store_id)")
+    .eq("owner_id", userId).order("created_at");
+  if (error) throw error;
+  return data.map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) }));
+}
+
+export async function getList(id) {
+  const { data, error } = await sb.from("lists")
+    .select("id, name, shared, owner_id, profiles(display_name), list_items(store_id, added_at)").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data && { ...data, items: data.list_items.sort((a, b) => a.added_at.localeCompare(b.added_at)).map((i) => i.store_id) };
+}
+
+export async function createList(name) {
+  const { data, error } = await sb.from("lists").insert({ name }).select().single();
+  if (error) throw error;
+  return { ...data, items: [] };
+}
+
+export async function updateList(id, fields) {
+  const { error } = await sb.from("lists").update(fields).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteList(id) {
+  const { error } = await sb.from("lists").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function setListItem(listId, storeId, on) {
+  const q = on
+    ? sb.from("list_items").upsert({ list_id: listId, store_id: storeId })
+    : sb.from("list_items").delete().eq("list_id", listId).eq("store_id", storeId);
+  const { error } = await q;
+  if (error) throw error;
+}
