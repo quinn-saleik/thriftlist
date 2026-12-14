@@ -62,8 +62,8 @@ export const hasPin = (s) => s.lat != null && s.lng != null;
 export async function loadStores() {
   const res = await fetch(`${import.meta.env.BASE_URL}data/stores.json`);
   const { stores } = await res.json();
-  // Closed shops stay in the data (with a "closed" tag) so their reviews survive, but the app hides them.
-  return spreadStacked(stores.filter((s) => !s.closed).map((s) => ({ ...s, kind: kindOf(s) })));
+  // Closed (or hidden: unverified) shops stay in the data (with a "closed" tag) so their reviews survive, but the app hides them.
+  return spreadStacked(stores.filter((s) => !s.closed && !s.hidden).map((s) => ({ ...s, kind: kindOf(s) })));
 }
 
 // Categories worth a filter chip: the most common ones in the data.

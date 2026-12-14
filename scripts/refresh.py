@@ -270,7 +270,7 @@ def auto():
 
     calls = 0
     for s in stores:
-        if s.get("closed"):
+        if s.get("closed") or s.get("hidden"):
             continue
         changed = {}
         site_ok = True
