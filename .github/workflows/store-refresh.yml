@@ -1,0 +1,62 @@
+name: Monthly store check
+# Hours + phone numbers are applied straight to main. Closures, new shops and friend reports
+# go into a pull request for Quinn to approve. See scripts/refresh.py.
+on:
+  schedule: [{ cron: "0 14 1 * *" }] # 1st of each month, 8am Nashville
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: report only, change nothing"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency: { group: store-refresh }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }} # optional
+      SUPABASE_URL: https://bmkhjfewwzncpjelmqlz.supabase.co
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }} # optional, for friend reports
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -m unittest scripts/test_refresh.py
+      - name: Check stores
+        run: python3 scripts/refresh.py auto
+      - name: Report
+        run: |
+          { echo "## Applied automatically"; cat .refresh/applied.md; echo; echo "## For approval"; cat .refresh/pr.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit hours and phone updates
+        if: env.DRY != 'true'
+        run: |
+          git config user.name "thriftlist-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet public/data/stores.json; then
+            git commit -qam "data: monthly hours/phone refresh"
+            git push origin main
+            gh workflow run deploy.yml --ref main
+          fi
+      - name: Open approval pull request
+        if: env.DRY != 'true'
+        run: |
+          if ! python3 -c "import json,sys; p=json.load(open('.refresh/proposals.json')); sys.exit(0 if p['close'] or p['add'] or p['reports'] else 1)"; then
+            echo "Nothing needs approval this month"; exit 0
+          fi
+          BR="data/refresh-$(date +%Y-%m)"
+          git checkout -B "$BR"
+          python3 scripts/refresh.py propose
+          git commit -qam "data: monthly closures and new shops for review" --allow-empty
+          git push -f origin "$BR"
+          if gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:$BR&state=open" --jq 'length' | grep -q '^0$'; then
+            gh api "repos/${{ github.repository }}/pulls" -f title="Store check $(date +'%B %Y'): closures and new shops" \
+              -f head="$BR" -f base=main -F body=@.refresh/pr.md --jq .html_url
+          fi
+          python3 scripts/refresh.py mark_reports
