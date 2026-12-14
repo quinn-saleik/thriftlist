@@ -222,3 +222,19 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
   #acctBtn { padding: 0; width: 32px; height: 32px; justify-content: center; }
   .logo { font-size: 19px; }
 }
+
+/* crawl wizard + result */
+.big { display: block; width: 100%; text-align: left; background: var(--card); border: var(--line); border-radius: 16px; padding: 13px 14px; margin: 10px 0;
+  box-shadow: var(--shadow); cursor: pointer; font: inherit; color: inherit; }
+.big b { display: block; font-size: 17px; } .big span { font-size: 13px; color: var(--ink-soft); }
+.big.on { background: var(--mustard); }
+.wiztop { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+.wiztop .link { text-decoration: none; }
+.dots { display: flex; gap: 5px; } .dots i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); } .dots i.on { background: var(--ink); }
+.wiz .chips { margin: 12px 0; }
+.pill.go { width: 100%; justify-content: center; background: var(--tomato); color: var(--card); margin-top: 8px; }
+.btnrow .pill.go { width: auto; flex: 1; margin-top: 0; }
+.crawltop { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin: 4px 0 8px; }
+.crawltop input { border: var(--line); border-radius: 8px; background: var(--card); padding: 2px 6px; font-weight: 700; }
+.okb, .warnb, .unkb { flex: none; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; }
+.okb { background: var(--open-bg); color: var(--open-fg); } .warnb { background: var(--closed-bg); color: var(--closed-fg); } .unkb { background: #ece3cf; color: var(--ink-soft); }

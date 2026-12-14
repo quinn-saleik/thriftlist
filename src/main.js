@@ -9,7 +9,8 @@ import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
   loadStores, topCategories, topTags, setKindColors,
 } from "./data.js";
-import { openStatus } from "./hours.js";
+import { openStatus, nashvilleNow } from "./hours.js";
+import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP_CHOICES } from "./generate.js";
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as db from "./supabase.js";
 
@@ -200,7 +201,8 @@ async function updateMapData(list) {
 async function updateCrawlLayer() {
   await mapReady;
   const stops = state.crawl.map((id) => state.byId[id]).filter((s) => s && hasPin(s));
-  const coords = [...(state.origin ? [[state.origin.lng, state.origin.lat]] : []), ...stops.map((s) => [s.lng, s.lat])];
+  const o = crawlOrigin();
+  const coords = [...(o ? [[o.lng, o.lat]] : []), ...stops.map((s) => [s.lng, s.lat])];
   map.getSource("crawl").setData({
     type: "FeatureCollection",
     features: [
@@ -457,48 +459,194 @@ function renderCrawlCount() {
   $("#crawlCount").textContent = state.crawl.length;
 }
 
+// Crawl screens: chooser (Custom / Generate) -> step-by-step questions -> result with timing.
+const WANTS = [["clothing", "Clothing"], ["denim", "Denim"], ["western", "Western & boots"], ["records", "Records"],
+  ["furniture", "Furniture"], ["home", "Home & decor"], ["books", "Books"], ["designer", "Designer"], ["kids", "Kids"],
+  ["antiques", "Antiques"], ["curated", "Curated picks"], ["half_price_days", "Half-price days"]];
+const loadMeta = () => JSON.parse(localStorage.getItem("tl.crawlMeta") || "{}");
+const saveMeta = () => localStorage.setItem("tl.crawlMeta", JSON.stringify(state.crawlMeta));
+state.crawlMeta = loadMeta();
+let wiz = null; // in-progress generator answers
+
+function defaultStart() {
+  const { min } = nashvilleNow();
+  const m = Math.min(Math.max(Math.ceil(min / 15) * 15, 9 * 60), 17 * 60);
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+// "HH:MM" today in Nashville -> Date
+function startDate(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return new Date(Date.now() + (h * 60 + m - nashvilleNow().min) * 60000);
+}
+const clock = (d) => d.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+function crawlOrigin() {
+  const key = state.crawlMeta.start;
+  if (key && key !== "me") return START_POINTS[key];
+  return state.origin;
+}
+
 function openCrawl() {
+  if (!state.crawl.length && !wiz) return openCrawlChooser();
+  if (wiz) return openWizard();
+  openCrawlResult();
+}
+
+function openCrawlChooser() {
   const dlg = $("#crawlDlg");
-  const stops = state.crawl.map((id) => state.byId[id]).filter(Boolean);
-  const miles = routeMiles(stops, state.origin);
   dlg.innerHTML = `<form method="dialog">
-    <header><h2>Thrift crawl</h2><button class="link" value="x">Close</button></header>
-    ${stops.length ? `
-      <ol class="stops">${stops.map((s, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(s.name)}</b><small>${esc(s.city)} · ${esc(openStatus(s.hours).label)}</small></div>
-        <span class="ord"><button type="button" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button><button type="button" data-rm="${s.id}" aria-label="Remove">✕</button></span></li>`).join("")}</ol>
-      <p class="fine">About ${Math.round(miles * 1.3)} driving miles${state.origin ? " from you" : ""} (estimate).${state.origin ? "" : ` <button class="link" type="button" id="crawlLoc">Start from my location</button>`}</p>
-      <div class="btnrow">
-        <button class="pill" type="button" id="opt">Shortest order</button>
-        <a class="pill" href="${esc(googleMapsUrl(stops, state.origin))}" target="_blank" rel="noopener">Open in Google Maps</a>
-        <button class="pill ghost" type="button" id="share">Share</button>
-        <button class="link danger" type="button" id="clearCrawl">Clear</button>
-      </div>`
-    : `<p class="muted">Tap <b>+</b> on any shop to add it. Then hit <b>Shortest order</b> and open the route in Google Maps. Up to ${MAX_STOPS} stops.</p>`}
+    <header><h2>Create a crawl</h2><button class="link" value="x">Close</button></header>
+    <button type="button" class="big" id="goCustom"><b>Custom</b><span>Pick shops yourself. We'll order the route and check hours.</span></button>
+    <button type="button" class="big" id="goGen"><b>Generate</b><span>Answer 6 quick questions and get a ready-made crawl.</span></button>
   </form>`;
+  $("#goCustom").addEventListener("click", () => {
+    state.crawlMeta = { mode: "custom", startTime: defaultStart() }; saveMeta();
+    dlg.close();
+    toast("Tap + on shops to add stops");
+  });
+  $("#goGen").addEventListener("click", () => {
+    wiz = { step: 0, start: state.origin ? "me" : "downtown", kinds: [], wants: [], prices: [], minutes: 150, stops: "4-5", ...(state.crawlMeta.answers || {}) };
+    wiz.step = 0;
+    openWizard();
+  });
+  if (!dlg.open) dlg.showModal();
+}
+
+const STEPS = [
+  { key: "start", title: "Where are you starting?", single: true, opts: () => Object.entries(START_POINTS).map(([k, v]) => [k, v.label, ""]) },
+  { key: "kinds", title: "What are we hunting?", note: "Pick any. We'll mix them.", opts: () => Object.entries(KIND_CHOICES).map(([k, v]) => [k, v.label, v.sub]) },
+  { key: "wants", title: "Looking for anything?", note: "Optional. We'll favor shops that match.", opts: () => WANTS.map(([k, l]) => [k, l, ""]), chips: true, optional: true },
+  { key: "prices", title: "Price range?", note: "Pick any.", opts: () => [["$", "$", "Cheap thrills"], ["$$", "$$", "Mid, curated resale"], ["$$$", "$$$", "Boutique vintage"]] },
+  { key: "minutes", title: "How long do you have?", single: true, opts: () => Object.entries(TIME_CHOICES).map(([k, l]) => [k, l, k === "420" ? "Up to ~7 hours" : ""]) },
+  { key: "stops", title: "How many stops?", single: true, opts: () => Object.keys(STOP_CHOICES).map((k) => [k, `${k.replace("-", "–")} shops`, ""]) },
+];
+
+function openWizard() {
+  const dlg = $("#crawlDlg");
+  const st = STEPS[wiz.step];
+  const val = wiz[st.key];
+  const on = (k) => (st.single ? String(val) === String(k) : val.includes(k));
+  const last = wiz.step === STEPS.length - 1;
+  dlg.innerHTML = `<form method="dialog" class="wiz">
+    <div class="wiztop"><button type="button" class="link" id="wizBack">← ${wiz.step ? "Back" : "Cancel"}</button>
+      <span class="dots">${STEPS.map((_, i) => `<i class="${i <= wiz.step ? "on" : ""}"></i>`).join("")}</span><span>${wiz.step + 1} of ${STEPS.length}</span></div>
+    <h2>${st.title}</h2>${st.note ? `<p class="fine">${st.note}</p>` : ""}
+    <div class="${st.chips ? "chips" : "bigs"}">${st.opts().map(([k, l, sub]) => st.chips
+      ? `<label class="chip"><input type="checkbox" data-k="${esc(k)}" ${on(k) ? "checked" : ""}><span>${esc(l)}</span></label>`
+      : `<button type="button" class="big${on(k) ? " on" : ""}" data-k="${esc(k)}"><b>${esc(l)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</button>`).join("")}</div>
+    ${st.single ? "" : `<button type="button" class="pill go" id="wizNext">${last ? "Generate my crawl" : (st.optional && !val.length ? "Skip" : "Next")}</button>`}
+  </form>`;
+  const next = () => { if (last) runGenerator(); else { wiz.step++; openWizard(); } };
+  $("#wizBack").addEventListener("click", () => { if (wiz.step) { wiz.step--; openWizard(); } else { wiz = null; openCrawl(); } });
+  dlg.querySelectorAll("button[data-k]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.k;
+    if (st.single) {
+      wiz[st.key] = st.key === "minutes" ? +k : k;
+      if (k === "me" && !state.origin) { locate().then(next); return; }
+      next();
+    } else {
+      wiz[st.key] = on(k) ? val.filter((x) => x !== k) : [...val, k];
+      openWizard();
+    }
+  }));
+  dlg.querySelectorAll("input[data-k]").forEach((c) => c.addEventListener("change", () => {
+    wiz[st.key] = c.checked ? [...wiz[st.key], c.dataset.k] : wiz[st.key].filter((x) => x !== c.dataset.k);
+    $("#wizNext").textContent = last ? "Generate my crawl" : (st.optional && !wiz[st.key].length ? "Skip" : "Next");
+  }));
+  $("#wizNext")?.addEventListener("click", () => {
+    if (!st.optional && !wiz[st.key].length && st.key === "kinds") { toast("Pick at least one"); return; }
+    next();
+  });
+  if (!dlg.open) dlg.showModal();
+}
+
+function runGenerator(avoid = []) {
+  const answers = { ...wiz };
+  delete answers.step;
+  const origin = answers.start === "me" ? state.origin || START_POINTS.downtown : START_POINTS[answers.start];
+  const startTime = state.crawlMeta.startTime || defaultStart();
+  const out = generateCrawl(state.stores, {
+    origin, kinds: answers.kinds, wants: answers.wants, prices: answers.prices,
+    minutes: answers.minutes, stops: STOP_CHOICES[answers.stops],
+  }, { start: startDate(startTime), ratings: state.ratings, avoid });
+  if (!out.ids.length) { toast(out.reason); return; }
+  wiz = null;
+  const kindName = answers.kinds.length === 1 ? KIND_CHOICES[answers.kinds[0]].label.split(" ")[0] : "Thrift";
+  state.crawl = out.ids;
+  state.crawlMeta = { mode: "generated", answers, start: answers.start, startTime,
+    name: `${kindName} crawl from ${START_POINTS[answers.start].label.replace("📍 ", "")}` };
+  saveCrawl(); saveMeta(); renderCrawlCount(); renderList(); updateCrawlLayer();
+  if (out.reason) toast(out.reason);
+  openCrawlResult();
+}
+
+function openCrawlResult() {
+  const dlg = $("#crawlDlg");
+  const meta = state.crawlMeta;
+  meta.startTime ||= defaultStart();
+  const stops = state.crawl.map((id) => state.byId[id]).filter(Boolean);
+  const origin = crawlOrigin();
+  const sch = schedule(stops, origin, startDate(meta.startTime));
+  const miles = routeMiles(stops, origin) * 1.3;
+  const hrs = sch.minutes >= 60 ? `${Math.floor(sch.minutes / 60)} hr ${sch.minutes % 60 ? `${sch.minutes % 60} min` : ""}` : `${sch.minutes} min`;
+  const badge = (x) => x.status.open === true ? `<span class="okb">Open</span>`
+    : x.status.open === false ? `<span class="warnb">${esc(x.status.label === "Closed now" ? "Closed then" : x.status.label)}</span>`
+    : `<span class="unkb">Hours?</span>`;
+  dlg.innerHTML = `<form method="dialog">
+    <header><h2>${esc(meta.name || "Your crawl")}</h2><button class="link" value="x">Close</button></header>
+    <div class="crawltop"><label>Start <input type="time" id="startTime" value="${meta.startTime}" step="900"></label>
+      <span>~${hrs.trim()} · ${Math.round(miles)} mi${origin ? "" : " · from stop 1"}</span></div>
+    <ol class="stops">${sch.stops.map((x, i) => `<li><span class="num">${i + 1}</span><div><b>${esc(x.s.name)}</b>
+      <small>arrive ${clock(x.arrive)} · stay ${x.stay} min</small></div>${badge(x)}
+      <span class="ord"><button type="button" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button><button type="button" data-rm="${x.s.id}" aria-label="Remove">✕</button></span></li>`).join("")}</ol>
+    <p class="fine">Times are estimates (about 30 mph between shops). Shops with unknown hours say "Hours?": call ahead.</p>
+    <div class="btnrow">
+      <a class="pill go" href="${esc(googleMapsUrl(stops, meta.start && meta.start !== "me" ? origin : null))}" target="_blank" rel="noopener">Open in Google Maps</a>
+      <button class="pill" type="button" id="saveCrawlList">Save as list</button>
+    </div>
+    <div class="btnrow">
+      ${meta.mode === "generated" ? `<button class="pill ghost" type="button" id="regen">↻ Regenerate</button><button class="pill ghost" type="button" id="editAns">Edit answers</button>` : ""}
+      <button class="pill ghost" type="button" id="opt">Shortest order</button>
+      <button class="pill ghost" type="button" id="share">Share</button>
+    </div>
+    <p><button class="link danger" type="button" id="clearCrawl">Start a new crawl</button></p>
+  </form>`;
+  $("#startTime").addEventListener("change", (e) => { if (e.target.value) { meta.startTime = e.target.value; saveMeta(); openCrawlResult(); } });
   dlg.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => toggleCrawl(b.dataset.rm)));
   dlg.querySelectorAll("[data-up]").forEach((b) => b.addEventListener("click", () => {
     const i = +b.dataset.up;
     [state.crawl[i - 1], state.crawl[i]] = [state.crawl[i], state.crawl[i - 1]];
-    saveCrawl(); updateCrawlLayer(); openCrawl();
+    saveCrawl(); updateCrawlLayer(); openCrawlResult();
   }));
-  $("#opt")?.addEventListener("click", () => {
-    state.crawl = optimizeOrder(stops, state.origin).map((s) => s.id);
-    saveCrawl(); updateCrawlLayer(); openCrawl();
+  $("#opt").addEventListener("click", () => {
+    state.crawl = optimizeOrder(stops, origin).map((s) => s.id);
+    saveCrawl(); updateCrawlLayer(); openCrawlResult();
     toast("Reordered for the shortest drive");
   });
-  $("#crawlLoc")?.addEventListener("click", () => locate().then(openCrawl));
-  $("#share")?.addEventListener("click", async () => {
+  $("#regen")?.addEventListener("click", () => { wiz = { ...meta.answers, step: STEPS.length - 1 }; runGenerator(state.crawl.slice()); });
+  $("#editAns")?.addEventListener("click", () => { wiz = { ...meta.answers, step: 0 }; openWizard(); });
+  $("#saveCrawlList").addEventListener("click", async () => {
+    if (needSignIn()) return;
+    try {
+      const l = await db.createList(meta.name || `Crawl ${new Date().toLocaleDateString()}`);
+      for (const id of state.crawl) await db.setListItem(l.id, id, true);
+      l.items = state.crawl.slice();
+      state.lists.push(l);
+      toast(`Saved to Lists as "${l.name}"`);
+    } catch (err) { toast(`Couldn't save: ${err.message || err}`); }
+  });
+  $("#share").addEventListener("click", async () => {
     const url = `${location.origin}${location.pathname}?crawl=${state.crawl.join(",")}`;
-    if (navigator.share) navigator.share({ title: "Thrift crawl", url }).catch(() => {});
+    if (navigator.share) navigator.share({ title: meta.name || "Thrift crawl", url }).catch(() => {});
     else { await navigator.clipboard.writeText(url); toast("Link copied"); }
   });
-  $("#clearCrawl")?.addEventListener("click", () => {
-    state.crawl = []; saveCrawl(); renderCrawlCount(); renderList(); updateCrawlLayer(); openCrawl();
+  $("#clearCrawl").addEventListener("click", () => {
+    state.crawl = []; state.crawlMeta = {}; saveCrawl(); saveMeta(); renderCrawlCount(); renderList(); updateCrawlLayer(); openCrawlChooser();
   });
   if (!dlg.open) dlg.showModal();
   if (stops.length) {
     const b = new maplibregl.LngLatBounds();
     stops.filter(hasPin).forEach((s) => b.extend([s.lng, s.lat]));
+    if (origin) b.extend([origin.lng, origin.lat]);
     if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 13 });
   }
 }
@@ -778,6 +926,8 @@ async function init() {
   if (shared) {
     state.crawl = shared.split(",").filter((id) => state.byId[id]).slice(0, MAX_STOPS);
     saveCrawl();
+    state.crawlMeta = { mode: "custom", name: "Shared crawl" };
+    saveMeta();
     history.replaceState(null, "", location.pathname);
   }
   state.crawl = state.crawl.filter((id) => state.byId[id]);

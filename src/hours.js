@@ -86,7 +86,7 @@ export function parseHours(text) {
   return week;
 }
 
-function nashvilleNow(date = new Date()) {
+export function nashvilleNow(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Chicago", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
   }).formatToParts(date);
