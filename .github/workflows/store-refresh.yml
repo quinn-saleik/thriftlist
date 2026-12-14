@@ -33,7 +33,7 @@ jobs:
         run: python3 scripts/refresh.py auto
       - name: Report
         run: |
-          { echo "## Applied automatically"; cat .refresh/applied.md; echo; echo "## For approval"; cat .refresh/pr.md; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Applied automatically"; cat .refresh/applied.md; echo; echo "## For approval"; cat .refresh/pr.md; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit hours and phone updates
         if: env.DRY != 'true'
         run: |

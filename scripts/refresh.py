@@ -182,7 +182,17 @@ def overpass_shops():
     q = f"""[out:json][timeout:90];
     nwr["shop"~"^(second_hand|charity|antiques)$"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
     out center tags;"""
-    data = json.loads(get("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data": q}).encode(), timeout=120))
+    body = urllib.parse.urlencode({"data": q}).encode()
+    hdr = {"User-Agent": "ThriftList-monthly-check/1.0", "Accept": "application/json"}
+    data, err = None, None
+    for ep in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+        try:
+            data = json.loads(get(ep, data=body, headers=hdr, timeout=120))
+            break
+        except Exception as e:
+            err = e
+    if data is None:
+        raise err
     out = []
     for e in data["elements"]:
         t = e.get("tags", {})
