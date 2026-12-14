@@ -55,8 +55,12 @@ jobs:
           python3 scripts/refresh.py propose
           git commit -qam "data: monthly closures and new shops for review" --allow-empty
           git push -f origin "$BR"
-          if gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:$BR&state=open" --jq 'length' | grep -q '^0$'; then
-            gh api "repos/${{ github.repository }}/pulls" -f title="Store check $(date +'%B %Y'): closures and new shops" \
-              -f head="$BR" -f base=main -F body=@.refresh/pr.md --jq .html_url
+          N=$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:$BR&state=open" --jq '.[0].number // empty')
+          if [ -z "$N" ]; then
+            N=$(gh api "repos/${{ github.repository }}/pulls" -f title="Store check $(date +'%B %Y'): closures and new shops" \
+              -f head="$BR" -f base=main -F body=@.refresh/pr.md --jq .number)
+          else
+            gh api -X PATCH "repos/${{ github.repository }}/pulls/$N" -F body=@.refresh/pr.md --jq .number
           fi
+          gh api -X POST "repos/${{ github.repository }}/issues/$N/assignees" -f "assignees[]=${{ github.repository_owner }}" --silent || true
           python3 scripts/refresh.py mark_reports

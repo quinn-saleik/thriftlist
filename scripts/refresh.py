@@ -232,12 +232,20 @@ def google_lookup(s, key):
     return p
 
 
+def sb_headers(key):
+    # New-style keys (sb_secret_...) go only in the apikey header; legacy JWT keys also go in Authorization.
+    h = {"apikey": key}
+    if not key.startswith("sb_"):
+        h["Authorization"] = f"Bearer {key}"
+    return h
+
+
 def supabase_reports():
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SECRET_KEY")
     if not (url and key):
         return []
     q = url.rstrip("/") + "/rest/v1/store_requests?status=eq.open&select=id,kind,store_id,message,created_at&order=created_at"
-    return json.loads(get(q, headers={"apikey": key, "Authorization": f"Bearer {key}"}))
+    return json.loads(get(q, headers=sb_headers(key)))
 
 
 # ---------- main steps ----------
@@ -420,7 +428,7 @@ def mark_reports():
         return
     q = url.rstrip("/") + f"/rest/v1/store_requests?id=in.({','.join(map(str, ids))})"
     req = urllib.request.Request(q, data=json.dumps({"status": "done"}).encode(), method="PATCH", headers={
-        **UA, "apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        **UA, **sb_headers(key), "Content-Type": "application/json"})
     urllib.request.urlopen(req, timeout=30)
     print(f"marked {len(ids)} reports as handled")
 
