@@ -193,6 +193,8 @@ const view = new URLSearchParams(location.search).get("view")?.split(",").map(Nu
 if (view?.length === 3 && view.every(Number.isFinite)) map.jumpTo({ center: [view[1], view[0]], zoom: view[2] });
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 const mapReady = new Promise((r) => map.on("load", r));
+// Start with the map credits folded into the (i) button; tap it to read them.
+map.once("idle", () => document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
 
 const kindColor = ["match", ["get", "kind"], ...Object.entries({ ...KINDS, ...ORGS }).flatMap(([k, v]) => [k, v.color]), "#999"];
 

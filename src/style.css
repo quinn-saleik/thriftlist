@@ -302,3 +302,18 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
   .toast { bottom: calc(var(--tabs) + 14px); }
 }
 .listbar #resultCount { white-space: nowrap; }
+
+/* iOS 26 Safari: keep the search bar clear of Safari's top blur, and since nothing can be drawn under
+   its bottom controls, paint that strip the tab bar's color instead of leaving a cream band. */
+@media (max-width: 760px) {
+  body { background: linear-gradient(var(--header) 50%, var(--card) 50%); }
+  .layout { background: var(--paper); }
+  .top { padding-top: calc(env(safe-area-inset-top) + 14px); }
+  :root { --tabs: 58px; }
+  .tabbar { padding-bottom: 0; }
+}
+@media (max-width: 760px) and (display-mode: standalone) {
+  :root { --tabs: calc(58px + env(safe-area-inset-bottom)); }
+  .tabbar { padding-bottom: env(safe-area-inset-bottom); }
+  .top { padding-top: max(8px, env(safe-area-inset-top)); }
+}
