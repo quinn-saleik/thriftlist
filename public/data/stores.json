@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 247,
+ "count": 250,
  "stores": [
   {
    "id": "tn-0001",
@@ -44,7 +44,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/8064065462"
+   "osm_id": "node/8064065462",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0002",
@@ -87,7 +103,23 @@
     "hours"
    ],
    "notes": "Outlet store at same address",
-   "osm_id": "way/687156318"
+   "osm_id": "way/687156318",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0003",
@@ -131,7 +163,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/6469161781"
+   "osm_id": "node/6469161781",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0004",
@@ -174,7 +222,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0005",
@@ -218,7 +282,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/11215980656"
+   "osm_id": "node/11215980656",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0006",
@@ -261,7 +341,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Large store; City Cast notes good art & dresses"
+   "notes": "Large store; City Cast notes good art & dresses",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0007",
@@ -304,7 +400,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0008",
@@ -348,7 +460,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "way/1043293172"
+   "osm_id": "way/1043293172",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0009",
@@ -392,7 +520,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/11283500944"
+   "osm_id": "node/11283500944",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0010",
@@ -434,7 +578,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0011",
@@ -477,7 +637,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0012",
@@ -521,7 +697,23 @@
     "hours"
    ],
    "notes": "Good for name brands (City Cast)",
-   "osm_id": "way/1210488011"
+   "osm_id": "way/1210488011",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0013",
@@ -565,7 +757,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/12996229858"
+   "osm_id": "node/12996229858",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0014",
@@ -608,7 +816,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0015",
@@ -651,7 +875,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0016",
@@ -695,7 +935,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/9002743394"
+   "osm_id": "node/9002743394",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0017",
@@ -738,7 +994,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0018",
@@ -782,7 +1054,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/13829774601"
+   "osm_id": "node/13829774601",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0019",
@@ -826,7 +1114,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "way/1390850390"
+   "osm_id": "way/1390850390",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0020",
@@ -869,7 +1173,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0021",
@@ -912,7 +1232,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0022",
@@ -955,7 +1291,23 @@
     "hours",
     "zip"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0023",
@@ -999,7 +1351,23 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/14190717147"
+   "osm_id": "node/14190717147",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0024",
@@ -1041,7 +1409,23 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0025",
@@ -1085,7 +1469,23 @@
     "zip"
    ],
    "notes": "",
-   "osm_id": "node/12496653601"
+   "osm_id": "node/12496653601",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics",
+     "furniture"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
+   }
   },
   {
    "id": "tn-0026",
@@ -1127,7 +1527,22 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "Bins: $1.49/lb general, $0.59/lb books",
-   "osm_id": "way/687156318"
+   "osm_id": "way/687156318",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Outlet stores: confirm they take drop-offs before you go."
+   }
   },
   {
    "id": "tn-0027",
@@ -1169,7 +1584,22 @@
    "source_url": "https://giveit2goodwill.org/outlet/ ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "Bins: $1.49/lb general, $0.59/lb books"
+   "notes": "Bins: $1.49/lb general, $0.59/lb books",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Outlet stores: confirm they take drop-offs before you go."
+   }
   },
   {
    "id": "tn-0028",
@@ -1211,7 +1641,25 @@
    "source_url": "https://thriftsmart.com/ ; https://thriftshopatlas.com/tennessee/ ; https://styleblueprint.com/everyday/nashville-thrift-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "100% of profits to local charities; strict quality control; color-tag sales"
+   "notes": "100% of profits to local charities; strict quality control; color-tag sales",
+   "org_type": "local_nonprofit",
+   "org_note": "ThriftSmart (The Thrift Alliance): Nashville nonprofit that funds local charities like Safe Haven Family Shelter.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "furniture",
+     "electronics",
+     "appliances",
+     "linens"
+    ],
+    "pickup": true,
+    "receipt": null,
+    "notes": "Free scheduled pickup. Say a donation is for Safe Haven and families there earn store credit."
+   }
   },
   {
    "id": "tn-0029",
@@ -1252,7 +1700,25 @@
    "source_url": "https://thriftsmart.com/ ; https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "ThriftSmart (The Thrift Alliance): Nashville nonprofit that funds local charities like Safe Haven Family Shelter.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "furniture",
+     "electronics",
+     "appliances",
+     "linens"
+    ],
+    "pickup": true,
+    "receipt": null,
+    "notes": "Free scheduled pickup. Say a donation is for Safe Haven and families there earn store credit."
+   }
   },
   {
    "id": "tn-0030",
@@ -1294,7 +1760,9 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Weekly specials & discount days via newsletter; same operator as City Thrift"
+   "notes": "Weekly specials & discount days via newsletter; same operator as City Thrift",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
   },
   {
    "id": "tn-0031",
@@ -1337,7 +1805,9 @@
     "hours"
    ],
    "notes": "Other sources list a bin store at this address; confirm still open Closed per Quinn (2026-12-14).",
-   "closed": true
+   "closed": true,
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
   },
   {
    "id": "tn-0032",
@@ -1378,7 +1848,9 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/13829870501"
+   "osm_id": "node/13829870501",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
   },
   {
    "id": "tn-0033",
@@ -1420,7 +1892,9 @@
     "address",
     "hours"
    ],
-   "notes": "ClarksvilleNow lists 1846"
+   "notes": "ClarksvilleNow lists 1846",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
   },
   {
    "id": "tn-0034",
@@ -1459,7 +1933,21 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donations are credited to a partner charity."
+   }
   },
   {
    "id": "tn-0035",
@@ -1498,7 +1986,21 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donations are credited to a partner charity."
+   }
   },
   {
    "id": "tn-0036",
@@ -1537,7 +2039,21 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Opened Dec 2, 2026 (6th TN store; other TN locations not yet captured)"
+   "notes": "Opened Dec 2, 2026 (6th TN store; other TN locations not yet captured)",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donations are credited to a partner charity."
+   }
   },
   {
    "id": "tn-0037",
@@ -1580,7 +2096,9 @@
     "hours"
    ],
    "notes": "$1 days & color-tag sales",
-   "osm_id": "way/490529459"
+   "osm_id": "way/490529459",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
   },
   {
    "id": "tn-0038",
@@ -1622,7 +2140,9 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "$1 days & color-tag sales"
+   "notes": "$1 days & color-tag sales",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
   },
   {
    "id": "tn-0039",
@@ -1664,7 +2184,9 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "$1 days & color-tag sales"
+   "notes": "$1 days & color-tag sales",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
   },
   {
    "id": "tn-0040",
@@ -1707,7 +2229,9 @@
     "address",
     "hours"
    ],
-   "notes": "$1 days & color-tag sales"
+   "notes": "$1 days & color-tag sales",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
   },
   {
    "id": "tn-0041",
@@ -1746,7 +2270,9 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Small local chain."
   },
   {
    "id": "tn-0042",
@@ -1787,7 +2313,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "",
-   "osm_id": "node/8364624838"
+   "osm_id": "node/8364624838",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0043",
@@ -1828,7 +2367,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "",
-   "osm_id": "node/3995981858"
+   "osm_id": "node/3995981858",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0044",
@@ -1869,7 +2421,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "",
-   "osm_id": "node/11283500942"
+   "osm_id": "node/11283500942",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0045",
@@ -1909,7 +2474,20 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0046",
@@ -1950,7 +2528,20 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0047",
@@ -1991,7 +2582,20 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0048",
@@ -2033,7 +2637,20 @@
     "hours"
    ],
    "notes": "",
-   "osm_id": "node/13516886003"
+   "osm_id": "node/13516886003",
+   "org_type": "local_nonprofit",
+   "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
+   "give": {
+    "accepts": [
+     "furniture",
+     "appliances",
+     "building materials",
+     "household"
+    ],
+    "pickup": true,
+    "receipt": true,
+    "notes": "Free pickup for large items (ground floor)."
+   }
   },
   {
    "id": "tn-0049",
@@ -2073,7 +2690,22 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "national_nonprofit",
+   "org_note": "The Salvation Army: national nonprofit; stores fund its rehab programs.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "furniture"
+    ],
+    "pickup": null,
+    "receipt": true,
+    "notes": ""
+   }
   },
   {
    "id": "tn-0050",
@@ -2114,7 +2746,22 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "national_nonprofit",
+   "org_note": "The Salvation Army: national nonprofit; stores fund its rehab programs.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "furniture"
+    ],
+    "pickup": null,
+    "receipt": true,
+    "notes": ""
+   }
   },
   {
    "id": "tn-0051",
@@ -2155,7 +2802,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0052",
@@ -2196,7 +2854,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0053",
@@ -2236,7 +2905,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0054",
@@ -2277,7 +2957,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0055",
@@ -2318,7 +3009,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0056",
@@ -2359,7 +3061,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "teen & 20s clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot. Bring clean, current styles."
+   }
   },
   {
    "id": "tn-0057",
@@ -2400,7 +3113,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "women's clothing",
+     "shoes",
+     "handbags"
+    ],
+    "notes": "Pays on the spot."
+   }
   },
   {
    "id": "tn-0058",
@@ -2439,7 +3163,18 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "women's clothing",
+     "shoes",
+     "handbags"
+    ],
+    "notes": "Pays on the spot."
+   }
   },
   {
    "id": "tn-0059",
@@ -2479,7 +3214,18 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "",
-   "osm_id": "node/8562054664"
+   "osm_id": "node/8562054664",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot."
+   }
   },
   {
    "id": "tn-0060",
@@ -2520,7 +3266,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0061",
@@ -2560,7 +3317,18 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0062",
@@ -2602,7 +3370,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0063",
@@ -2644,7 +3423,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0064",
@@ -2686,7 +3476,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0065",
@@ -2728,7 +3529,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit franchise.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "kids' clothing",
+     "toys",
+     "baby gear"
+    ],
+    "notes": "Pays on the spot; store credit is usually worth more."
+   }
   },
   {
    "id": "tn-0066",
@@ -2768,7 +3580,18 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "org_type": "chain_business",
+   "org_note": "For-profit chain.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "clothing",
+     "shoes",
+     "accessories"
+    ],
+    "notes": "Pays on the spot; trade credit is worth more than cash."
+   }
   },
   {
    "id": "tn-0067",
@@ -2809,9 +3632,12 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Showroom-style; MCM furniture, glassware, plants"
+   "notes": "Showroom-style; MCM furniture, glassware, plants",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0068",
@@ -2851,9 +3677,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Behind Grimey's; card/Apple Pay only (no cash); outdoor sale racks"
+   "notes": "Behind Grimey's; card/Apple Pay only (no cash); outdoor sale racks",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0069",
@@ -2892,9 +3721,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0070",
@@ -2930,8 +3762,12 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": ""
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0071",
@@ -2970,9 +3806,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "status"
+    "status",
+    "org_type"
    ],
-   "notes": "POSSIBLY CLOSED: store site lists only the downtown location"
+   "notes": "POSSIBLY CLOSED: store site lists only the downtown location",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0072",
@@ -3009,9 +3848,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Cheaper than most EN boutiques"
+   "notes": "Cheaper than most EN boutiques",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0073",
@@ -3050,9 +3892,12 @@
    "source_url": "https://highclasshillbilly.com/pages/hours-and-location ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": "Luxury tier; e.g. $175-$400 statement pieces"
+   "notes": "Luxury tier; e.g. $175-$400 statement pieces",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0074",
@@ -3093,9 +3938,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Clearance racks"
+   "notes": "Clearance racks",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0075",
@@ -3135,10 +3983,14 @@
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
    "last_verified": "2026-12-14",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "10,000+ sq ft of booths",
    "osm_id": "node/6504989052",
-   "hours_source": "OpenStreetMap"
+   "hours_source": "OpenStreetMap",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0076",
@@ -3175,9 +4027,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0077",
@@ -3214,9 +4069,12 @@
    "source_url": "https://palomavintagegoods.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": "Moved: store site gives 4106 Gallatin Pike (older guide: 3109)"
+   "notes": "Moved: store site gives 4106 Gallatin Pike (older guide: 3109)",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0078",
@@ -3254,9 +4112,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0079",
@@ -3296,9 +4157,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0080",
@@ -3336,8 +4200,12 @@
    ],
    "source_url": "https://www.musiccityvtg.com/pages/visit-us-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Address/hours from store site"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Address/hours from store site",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0081",
@@ -3372,9 +4240,12 @@
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0082",
@@ -3411,9 +4282,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0083",
@@ -3452,8 +4326,12 @@
    ],
    "source_url": "https://blackshagvintage.com/pages/flagship ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Highest price tier; jeans often $100+; in a 1930s firehouse"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Highest price tier; jeans often $100+; in a 1930s firehouse",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0084",
@@ -3488,9 +4366,12 @@
    "uncertain_fields": [
     "hours",
     "price_level",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": "Listed in thrift directory; shop type unconfirmed"
+   "notes": "Listed in thrift directory; shop type unconfirmed",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0085",
@@ -3531,9 +4412,12 @@
    "source_url": "https://www.starstruckvintage.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "1920s-80s; address confirmed on store site"
+   "notes": "1920s-80s; address confirmed on store site",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0086",
@@ -3573,9 +4457,12 @@
    "source_url": "https://www.tnvacation.com/local/nashville-goodbuy-girls ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0087",
@@ -3614,9 +4501,21 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "cash or store credit",
+    "buys": [
+     "clothing",
+     "denim",
+     "shoes"
+    ],
+    "notes": "Call ahead for buying hours."
+   }
   },
   {
    "id": "tn-0088",
@@ -3655,8 +4554,12 @@
    ],
    "source_url": "https://hipzipper.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Oldest all-vintage shop in Nashville (since 1999)"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Oldest all-vintage shop in Nashville (since 1999)",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0089",
@@ -3694,9 +4597,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0090",
@@ -3730,9 +4636,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": "Vintage + salon; confirm still selling vintage"
+   "notes": "Vintage + salon; confirm still selling vintage",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0091",
@@ -3771,9 +4680,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Address from a low-confidence source"
+   "notes": "Address from a low-confidence source",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0092",
@@ -3807,9 +4719,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0093",
@@ -3846,8 +4761,12 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.sustainablejungle.com/thrift-stores-nashville/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Higher-end brands"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Higher-end brands",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0094",
@@ -3882,10 +4801,13 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
    "notes": "Hidden 2026-12-14: could not be verified online (Quinn).",
-   "hidden": true
+   "hidden": true,
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0095",
@@ -3924,7 +4846,19 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Supports cancer patients"
+   "notes": "Supports cancer patients",
+   "org_type": "local_nonprofit",
+   "org_note": "Nonprofit thrift supporting cancer patients.",
+   "give": {
+    "accepts": [
+     "women's clothing",
+     "kids' clothing",
+     "accessories"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": ""
+   }
   },
   {
    "id": "tn-0096",
@@ -3961,9 +4895,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": "Vintage & new guitars/gear"
+   "notes": "Vintage & new guitars/gear",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0097",
@@ -3999,9 +4936,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "status"
+    "status",
+    "org_type"
    ],
-   "notes": "Former Gallatin Rd location permanently closed (Nashville Guru); confirm Old Hickory shop open"
+   "notes": "Former Gallatin Rd location permanently closed (Nashville Guru); confirm Old Hickory shop open",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0098",
@@ -4039,9 +4979,12 @@
    "source_url": "https://www.garagesalevintage.com/nashville-1 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Fifth + Broadway complex; address confirmed on store site"
+   "notes": "Fifth + Broadway complex; address confirmed on store site",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0099",
@@ -4086,9 +5029,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": "Address confirmed (Nashville Guru, Nivessa). Coords from same-address listing. Alt phone 615-292-1958. Clothing mostly $30+, novelties cheap"
+   "notes": "Address confirmed (Nashville Guru, Nivessa). Coords from same-address listing. Alt phone 615-292-1958. Clothing mostly $30+, novelties cheap",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0100",
@@ -4126,9 +5072,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Steep prices"
+   "notes": "Steep prices",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0101",
@@ -4165,10 +5114,13 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
    "notes": "European wood furniture",
-   "phone_source": "website"
+   "phone_source": "website",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0102",
@@ -4208,9 +5160,13 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "",
-   "osm_id": "node/6315018530"
+   "osm_id": "node/6315018530",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0103",
@@ -4250,9 +5206,13 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "",
-   "osm_id": "node/6315018530"
+   "osm_id": "node/6315018530",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0104",
@@ -4289,9 +5249,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": "Mostly surplus/closeout; included as salvage"
+   "notes": "Mostly surplus/closeout; included as salvage",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0105",
@@ -4330,9 +5293,12 @@
    "source_url": "https://dashwoodtn.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": "MCM furniture"
+   "notes": "MCM furniture",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0106",
@@ -4370,9 +5336,12 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "~50 booths near Opry"
+   "notes": "~50 booths near Opry",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0107",
@@ -4408,9 +5377,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0108",
@@ -4447,9 +5419,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0109",
@@ -4486,9 +5461,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0110",
@@ -4525,10 +5503,13 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
    "notes": "",
-   "osm_id": "way/490437412"
+   "osm_id": "way/490437412",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0111",
@@ -4564,9 +5545,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0112",
@@ -4602,10 +5586,13 @@
    "source_url": "https://www.greenmatters.com/style/thrift-stores-nashville",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
    "notes": "",
-   "osm_id": "way/490437416"
+   "osm_id": "way/490437416",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0113",
@@ -4646,7 +5633,17 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
    "notes": "Volunteer-run; biggest restock Tuesdays (line before open)",
-   "osm_id": "node/4796898645"
+   "osm_id": "node/4796898645",
+   "org_type": "local_nonprofit",
+   "org_note": "Funds the Child Development Program at St. Luke's Community House.",
+   "give": {
+    "accepts": [
+     "clothing"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Clean, undamaged clothing for all ages."
+   }
   },
   {
    "id": "tn-0114",
@@ -4683,9 +5680,21 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0115",
@@ -4721,9 +5730,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0116",
@@ -4758,9 +5770,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": "Bellevue"
+   "notes": "Bellevue",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0117",
@@ -4795,9 +5810,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0118",
@@ -4832,9 +5850,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0119",
@@ -4869,9 +5890,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0120",
@@ -4906,9 +5930,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0121",
@@ -4944,8 +5971,21 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": ""
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "designer",
+     "clothing",
+     "accessories"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0122",
@@ -4982,8 +6022,21 @@
    ],
    "source_url": "https://shopdesignerfinds.com/ ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Address/hours confirmed on store site; text 'Designer' to 615-701-4999 for sales"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Address/hours confirmed on store site; text 'Designer' to 615-701-4999 for sales",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "designer",
+     "clothing",
+     "handbags"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0123",
@@ -5021,9 +6074,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "designer",
+     "handbags",
+     "shoes"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0124",
@@ -5062,9 +6127,22 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
    "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "designer",
+     "jewelry",
+     "watches",
+     "handbags"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0125",
@@ -5098,9 +6176,19 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "clothing"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0126",
@@ -5139,9 +6227,21 @@
    "uncertain_fields": [
     "address",
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": "Source undated; confirm still open"
+   "notes": "Source undated; confirm still open",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "designer",
+     "clothing",
+     "menswear"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0127",
@@ -5177,9 +6277,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0128",
@@ -5219,7 +6322,18 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Funds emergency assistance"
+   "notes": "Funds emergency assistance",
+   "org_type": "local_nonprofit",
+   "org_note": "Ladies of Charity Nashville: funds its emergency assistance office.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": ""
+   }
   },
   {
    "id": "tn-0129",
@@ -5256,7 +6370,18 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "Free items"
+   "notes": "Free items",
+   "org_type": "local_nonprofit",
+   "org_note": "Free store: everything is free for neighbors who need it.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for what's needed now."
+   }
   },
   {
    "id": "tn-0130",
@@ -5295,9 +6420,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Prices negotiable"
+   "notes": "Prices negotiable",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0131",
@@ -5337,9 +6465,12 @@
    "source_url": "https://www.thefairgroundsnashville.gov/fleamarket",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "One of the largest monthly flea markets in the US"
+   "notes": "One of the largest monthly flea markets in the US",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0132",
@@ -5376,9 +6507,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0133",
@@ -5414,9 +6557,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Goodlettsville Help Center"
+   "notes": "Goodlettsville Help Center",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0134",
@@ -5453,9 +6608,13 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-14",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "",
-   "hours_source": "website"
+   "hours_source": "website",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0135",
@@ -5492,9 +6651,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0136",
@@ -5529,9 +6691,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "furniture",
+     "home"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0137",
@@ -5571,9 +6744,21 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0138",
@@ -5608,9 +6793,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0139",
@@ -5645,9 +6833,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "clothing",
+     "home"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0140",
@@ -5683,9 +6882,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0141",
@@ -5722,9 +6924,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0142",
@@ -5761,9 +6966,21 @@
    "source_url": "https://citylifestyle.com/articles/repurposing-and-reuse-in-the-city-by-the-lake",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0143",
@@ -5797,9 +7014,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0144",
@@ -5834,9 +7054,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0145",
@@ -5870,9 +7093,19 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "clothing"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0146",
@@ -5906,9 +7139,19 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "clothing"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0147",
@@ -5945,9 +7188,21 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0148",
@@ -5982,9 +7237,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0149",
@@ -6019,9 +7277,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0150",
@@ -6056,9 +7317,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0151",
@@ -6093,9 +7357,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0152",
@@ -6133,9 +7400,21 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0153",
@@ -6171,9 +7450,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0154",
@@ -6207,9 +7489,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0155",
@@ -6243,9 +7528,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0156",
@@ -6277,9 +7565,13 @@
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-14",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "",
-   "hours_source": "website"
+   "hours_source": "website",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0157",
@@ -6314,9 +7606,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "home",
+     "misc"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0158",
@@ -6350,9 +7653,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0159",
@@ -6389,11 +7695,23 @@
    "last_verified": "2026-12-14",
    "uncertain_fields": [
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
    "notes": "",
    "osm_id": "node/12588272301",
-   "hours_source": "OpenStreetMap"
+   "hours_source": "OpenStreetMap",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0160",
@@ -6426,9 +7744,21 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-14",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "",
-   "hours_source": "website"
+   "hours_source": "website",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "clothing",
+     "home"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0161",
@@ -6463,9 +7793,20 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "home",
+     "furniture"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0162",
@@ -6500,9 +7841,19 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "kids"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0163",
@@ -6541,9 +7892,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://citylifestyle.com/articles/the-unique-antique",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Also sells local honey"
+   "notes": "Also sells local honey",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0164",
@@ -6582,9 +7936,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "MCM furniture"
+   "notes": "MCM furniture",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0165",
@@ -6622,9 +7979,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "address",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "French imports; warehouse by reservation; city on address unconfirmed"
+   "notes": "French imports; warehouse by reservation; city on address unconfirmed",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0166",
@@ -6662,9 +8022,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": "Mix of artisan + vendor finds"
+   "notes": "Mix of artisan + vendor finds",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0167",
@@ -6702,9 +8065,21 @@
    "uncertain_fields": [
     "hours",
     "tags",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0168",
@@ -6740,9 +8115,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0169",
@@ -6779,9 +8157,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0170",
@@ -6821,9 +8202,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0171",
@@ -6868,7 +8252,23 @@
     "address",
     "hours"
    ],
-   "notes": "Half price 2nd Saturday monthly; 'influencer's closet' section"
+   "notes": "Half price 2nd Saturday monthly; 'influencer's closet' section",
+   "org_type": "local_nonprofit",
+   "org_note": "GraceWorks Ministries: Franklin nonprofit; funds food and housing help in Williamson County.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "furniture",
+     "appliances"
+    ],
+    "pickup": true,
+    "receipt": null,
+    "notes": "Good or excellent condition only. Free pickup in Williamson County for large items. Never leave items outside."
+   }
   },
   {
    "id": "tn-0172",
@@ -6905,9 +8305,21 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "tags"
+    "tags",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0173",
@@ -6942,9 +8354,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0174",
@@ -6980,9 +8395,13 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
+   "uncertain_fields": [
+    "org_type"
+   ],
    "notes": "60+ dealers in old ice house",
-   "osm_id": "node/12697401488"
+   "osm_id": "node/12697401488",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0175",
@@ -7022,9 +8441,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0176",
@@ -7063,9 +8485,12 @@
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0177",
@@ -7102,9 +8527,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0178",
@@ -7139,9 +8567,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0179",
@@ -7175,9 +8606,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0180",
@@ -7212,9 +8646,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0181",
@@ -7251,9 +8688,12 @@
    "source_url": "https://springhillantiquemall.com ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Sun hours inferred from site"
+   "notes": "Sun hours inferred from site",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0182",
@@ -7288,9 +8728,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0183",
@@ -7326,9 +8769,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "tags"
+    "tags",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0184",
@@ -7363,9 +8818,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0185",
@@ -7402,9 +8869,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0186",
@@ -7441,9 +8911,19 @@
     "hours",
     "phone",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "kids"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0187",
@@ -7481,9 +8961,12 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0188",
@@ -7517,9 +9000,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0189",
@@ -7552,9 +9038,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0190",
@@ -7590,8 +9079,21 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": ""
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0191",
@@ -7627,11 +9129,23 @@
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
    "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "phone"
+    "phone",
+    "org_type"
    ],
    "notes": "",
    "osm_id": "node/9258428913",
-   "hours_source": "OpenStreetMap"
+   "hours_source": "OpenStreetMap",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0192",
@@ -7666,8 +9180,21 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Greenhouse Ministries"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Greenhouse Ministries",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0193",
@@ -7702,9 +9229,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0194",
@@ -7739,9 +9269,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0195",
@@ -7775,9 +9308,12 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0196",
@@ -7812,8 +9348,21 @@
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": ""
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "home",
+     "furniture",
+     "collectibles"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0197",
@@ -7848,9 +9397,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0198",
@@ -7888,8 +9440,12 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": ""
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0199",
@@ -7925,9 +9481,12 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0200",
@@ -7962,9 +9521,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0201",
@@ -7998,9 +9560,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0202",
@@ -8037,9 +9602,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Edge of 1-hr range"
+   "notes": "Edge of 1-hr range",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0203",
@@ -8076,9 +9644,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": "Edge of 1-hr range"
+   "notes": "Edge of 1-hr range",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0204",
@@ -8114,9 +9685,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0205",
@@ -8151,9 +9725,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0206",
@@ -8190,9 +9767,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0207",
@@ -8227,9 +9807,19 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop.",
+   "sell": {
+    "pays": "consignment",
+    "buys": [
+     "kids"
+    ],
+    "notes": "Paid when your item sells; ask about their split and intake days."
+   }
   },
   {
    "id": "tn-0208",
@@ -8263,9 +9853,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0209",
@@ -8300,9 +9893,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0210",
@@ -8338,9 +9934,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0211",
@@ -8376,9 +9975,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0212",
@@ -8413,9 +10015,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0213",
@@ -8451,9 +10056,12 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0214",
@@ -8489,9 +10097,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0215",
@@ -8527,9 +10147,21 @@
    "source_url": "https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Call ahead for large items."
+   }
   },
   {
    "id": "tn-0216",
@@ -8564,9 +10196,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0217",
@@ -8601,9 +10236,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0218",
@@ -8640,9 +10278,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0219",
@@ -8676,9 +10317,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0220",
@@ -8714,9 +10358,12 @@
    "uncertain_fields": [
     "hours",
     "types",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0221",
@@ -8751,9 +10398,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0222",
@@ -8793,8 +10443,12 @@
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
    "last_verified": "2026-12-13",
-   "uncertain_fields": [],
-   "notes": "Has a cafe"
+   "uncertain_fields": [
+    "org_type"
+   ],
+   "notes": "Has a cafe",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0223",
@@ -8829,9 +10483,12 @@
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0224",
@@ -8866,9 +10523,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0225",
@@ -8904,9 +10564,12 @@
     "hours",
     "phone",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0227",
@@ -8945,9 +10608,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "types"
+    "types",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0228",
@@ -8984,9 +10650,12 @@
    "uncertain_fields": [
     "address",
     "hours",
-    "phone"
+    "phone",
+    "org_type"
    ],
-   "notes": "Article also gives 1214 College St"
+   "notes": "Article also gives 1214 College St",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0229",
@@ -9023,9 +10692,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0230",
@@ -9059,9 +10731,12 @@
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [
-    "hours"
+    "hours",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0231",
@@ -9099,9 +10774,12 @@
    "last_verified": "2026-12-13",
    "uncertain_fields": [
     "hours",
-    "website"
+    "website",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0232",
@@ -9139,9 +10817,12 @@
    "uncertain_fields": [
     "hours",
     "phone",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "Kentucky, just over state line"
+   "notes": "Kentucky, just over state line",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0233",
@@ -9181,9 +10862,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "American Pickers TV store; part merch shop"
+   "notes": "American Pickers TV store; part merch shop",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0234",
@@ -9223,9 +10907,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "Bellevue; also houses The French Den, ReNew II booths"
+   "notes": "Bellevue; also houses The French Den, ReNew II booths",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0235",
@@ -9263,9 +10950,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0236",
@@ -9304,9 +10994,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0237",
@@ -9342,9 +11035,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0238",
@@ -9380,9 +11076,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0239",
@@ -9417,9 +11116,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0240",
@@ -9455,9 +11157,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0241",
@@ -9497,9 +11202,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0242",
@@ -9535,9 +11243,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0243",
@@ -9575,9 +11286,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "Type unconfirmed"
+   "notes": "Type unconfirmed",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0244",
@@ -9615,9 +11329,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": "Oddities shop; type unconfirmed"
+   "notes": "Oddities shop; type unconfirmed",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0245",
@@ -9655,10 +11372,13 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
    "notes": "",
-   "osm_id": "node/11047047397"
+   "osm_id": "node/11047047397",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0246",
@@ -9696,9 +11416,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0247",
@@ -9735,9 +11458,12 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
   },
   {
    "id": "tn-0248",
@@ -9773,9 +11499,184 @@
    "uncertain_fields": [
     "hours",
     "website",
-    "zip"
+    "zip",
+    "org_type"
    ],
-   "notes": ""
+   "notes": "",
+   "org_type": "local_business",
+   "org_note": "Independent local shop."
+  },
+  {
+   "id": "tn-0249",
+   "slug": "nashville-rescue-mission-donation-center",
+   "name": "Nashville Rescue Mission Donation Center",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "616 7th Ave S",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37203",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sat 7am-7pm",
+   "website": "https://nashvillerescuemission.org/gifts-in-kind",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "guides"
+   ],
+   "source_url": "https://nashvillemoms.com/places-donate-used-clothes-toys-household-goods-around-nashville/",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "hours"
+   ],
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Nashville nonprofit serving people experiencing homelessness.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "hygiene items"
+    ],
+    "pickup": null,
+    "receipt": true,
+    "notes": "Check their current needs list before you go."
+   }
+  },
+  {
+   "id": "tn-0250",
+   "slug": "dress-for-success-nashville-ywca",
+   "name": "Dress for Success Nashville (YWCA)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1608 Woodmont Blvd",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37215",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "guides"
+   ],
+   "source_url": "https://nashvillemoms.com/places-donate-used-clothes-toys-household-goods-around-nashville/",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "hours"
+   ],
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "YWCA Nashville: work clothes for women entering jobs.",
+   "give": {
+    "accepts": [
+     "women's work clothes",
+     "shoes",
+     "purses",
+     "jewelry",
+     "scrubs"
+    ],
+    "pickup": false,
+    "receipt": null,
+    "notes": "By appointment only. On hangers, under 5 years old, up to 25 items."
+   }
+  },
+  {
+   "id": "tn-0251",
+   "slug": "outreach-thrift-store",
+   "name": "Outreach Thrift Store",
+   "types": [
+    "thrift"
+   ],
+   "is_vintage": false,
+   "is_thrift": true,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "338 SE Broad St Ste A",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "zip": "37130",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [
+    "charity"
+   ],
+   "approx_drive_min_est": null,
+   "source": [
+    "guides"
+   ],
+   "source_url": "https://nashvillemoms.com/places-donate-used-clothes-toys-household-goods-around-nashville/",
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [
+    "hours"
+   ],
+   "notes": "",
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": false,
+    "receipt": null,
+    "notes": "Donate in person during store hours, or at their drop boxes."
+   }
+  }
+ ],
+ "pickup_services": [
+  {
+   "name": "The Arc of Davidson County Pick Up",
+   "phone": "615-248-4112",
+   "url": "",
+   "takes": "Clothes, tools, dishes, books, games, bikes",
+   "note": "Free pickup; supports people with disabilities."
+  },
+  {
+   "name": "ThriftSmart",
+   "phone": "",
+   "url": "https://thriftsmart.com",
+   "takes": "Clothes, housewares, furniture, appliances",
+   "note": "Free scheduled pickup across Nashville."
+  },
+  {
+   "name": "Habitat for Humanity ReStore",
+   "phone": "",
+   "url": "",
+   "takes": "Furniture, appliances, building materials",
+   "note": "Free pickup for large items."
+  },
+  {
+   "name": "GraceWorks",
+   "phone": "",
+   "url": "",
+   "takes": "Furniture, appliances",
+   "note": "Free pickup in Williamson County."
   }
  ]
 }

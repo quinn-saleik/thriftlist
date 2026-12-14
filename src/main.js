@@ -7,7 +7,7 @@ import { buildStyle } from "./mapStyle.js";
 import { pickTheme } from "./themes.js";
 import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
-  loadStores, topCategories, topTags, setKindColors,
+  loadStores, topCategories, topTags, setKindColors, ORGS, DEAL_TAGS, dealsOf, pickupServices,
 } from "./data.js";
 import { openStatus, nashvilleNow } from "./hours.js";
 import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP_CHOICES } from "./generate.js";
@@ -31,13 +31,15 @@ const state = {
   crawl: JSON.parse(localStorage.getItem(LS.crawl) || "[]"),
   flags: {}, // store_id -> { favorite, visited } for the signed-in user
   lists: [], // the signed-in user's custom lists
+  mode: localStorage.getItem("tl.mode") || "shop", // shop | give | sell
   viewList: null, // a list being shown on the map/list (own or shared): { id, name, items, owner }
   f: {
-    q: "", types: [], prices: [], cats: [], tags: [], minRating: 0, openNow: false, favOnly: false, sort: "near",
+    q: "", types: [], prices: [], cats: [], tags: [], orgs: [], minRating: 0, openNow: false, favOnly: false, deals: false, sort: "near",
     ...JSON.parse(localStorage.getItem(LS.filters) || "{}"),
   },
 };
 state.f.q = "";
+state.f.orgs ||= [];
 
 // ---------- helpers ----------
 const $ = (s) => document.querySelector(s);
@@ -57,8 +59,17 @@ const saveFilters = () => localStorage.setItem(LS.filters, JSON.stringify({ ...s
 const saveCrawl = () => localStorage.setItem(LS.crawl, JSON.stringify(state.crawl));
 
 // ---------- filtering ----------
+// Pin/dot color: kind of shop in Shop mode, who runs it in Give and Sell modes.
+const colorKey = (s) => (state.mode === "shop" ? s.kind : s.org_type || "local_business");
+const colorOf = (s) => (state.mode === "shop" ? KINDS[s.kind] : ORGS[colorKey(s)]).color;
+
 function matches(s) {
   const f = state.f;
+  if (state.mode === "shop" && s.types.length === 1 && s.types[0] === "donation_center") return false;
+  if (state.mode === "give" && !s.give) return false;
+  if (state.mode === "sell" && !s.sell) return false;
+  if (f.orgs.length && !f.orgs.includes(s.org_type)) return false;
+  if (f.deals && !dealsOf(s).length) return false;
   if (f.q) {
     const hay = `${s.name} ${s.address} ${s.city} ${s.types.join(" ")} ${s.categories.join(" ")} ${s.notes}`.toLowerCase();
     if (!f.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -85,7 +96,7 @@ function visible() {
 
 const activeFilterCount = () => {
   const f = state.f;
-  return f.types.length + f.prices.length + f.cats.length + f.tags.length + (f.minRating ? 1 : 0) + (f.openNow ? 1 : 0) + (f.favOnly ? 1 : 0);
+  return f.types.length + f.prices.length + f.cats.length + f.tags.length + f.orgs.length + (f.minRating ? 1 : 0) + (f.openNow ? 1 : 0) + (f.favOnly ? 1 : 0) + (f.deals ? 1 : 0);
 };
 
 // ---------- list ----------
@@ -96,11 +107,16 @@ function card(s) {
   const d = dist(s);
   const stop = state.crawl.indexOf(s.id) + 1;
   const fl = state.flags[s.id] || {};
-  return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}" style="--c:${k.color}">
-    <span class="dot" style="--c:${k.color}"></span>
+  const c = colorOf(s);
+  const deals = dealsOf(s);
+  const modeLine = state.mode === "give" ? `<p class="meta give">Takes ${esc(s.give.accepts.slice(0, 3).join(", "))}${s.give.accepts.length > 3 ? "…" : ""}${s.give.pickup ? ` · <b>Free pickup</b>` : ""}</p>`
+    : state.mode === "sell" ? `<p class="meta give">${s.sell.pays === "consignment" ? "Consignment" : "Pays cash or credit"} · buys ${esc(s.sell.buys.slice(0, 2).join(", "))}</p>` : "";
+  return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}" style="--c:${c}">
+    <span class="dot" style="--c:${c}"></span>
     <div class="card-main">
       <h3>${fl.visited ? `<span class="vis" title="Visited">✓</span> ` : ""}${esc(s.name)}</h3>
-      <p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b></p>
+      ${state.mode === "shop" ? `<p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b>${deals.map((d) => ` <span class="deal">${esc(DEAL_TAGS[d])}</span>`).join("")}</p>`
+        : `<p class="meta"><span class="org" style="--c:${c}">${esc(ORGS[colorKey(s)].label)}</span></p>${modeLine}`}
       <p class="meta">${esc(s.city)}${d < Infinity ? ` · ${d.toFixed(1)} mi` : ` · <i>pin pending</i>`}
         ${st.open === true ? `<span class="open">${esc(st.label)}</span>` : st.open === false ? `<span class="closed">${esc(st.label)}</span>` : ""}</p>
     </div>
@@ -115,15 +131,37 @@ function card(s) {
   </li>`;
 }
 
+const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "Ask");
+
+function giveIntro() {
+  if (state.mode === "give") {
+    return `<li class="intro"><details><summary><b>Free pickup</b> · donate without leaving home</summary>
+      <ul>${pickupServices.map((p) => `<li><b>${esc(p.name)}</b>${p.phone ? ` · <a href="tel:${esc(p.phone.replace(/\D/g, ""))}">${esc(p.phone)}</a>` : ""}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">site</a>` : ""}<br><small>${esc(p.takes)}. ${esc(p.note)}</small></li>`).join("")}</ul>
+    </details><details><summary><b>Donate well</b> · so it actually gets used</summary>
+      <ul><li>Clean, working, complete. Broken stuff costs charities money to throw away.</li>
+      <li>Check needs lists for shelters; they often want new socks, underwear and hygiene items most.</li>
+      <li>Ask for a receipt if you itemize taxes.</li>
+      <li>Teal pins are local nonprofits: your donation stays in Nashville.</li></ul></details></li>`;
+  }
+  if (state.mode === "sell") {
+    return `<li class="intro"><details><summary><b>Selling tips</b></summary><ul>
+      <li>Resale shops pay on the spot; store credit is usually worth 20–30% more than cash.</li>
+      <li>Consignment pays more but only once your item sells.</li>
+      <li>Bring clean, in-season items, folded. Call ahead for buying hours.</li></ul></details></li>`;
+  }
+  return "";
+}
+
 function renderList() {
   const list = visible();
+  document.querySelectorAll(".modes [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === state.mode)));
   const chip = $("#listChip");
   chip.hidden = !state.viewList;
   if (state.viewList) chip.innerHTML = `Showing list: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
   $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
-  $("#list").innerHTML = list.length
+  $("#list").innerHTML = giveIntro() + (list.length
     ? list.map(card).join("")
-    : `<li class="empty">Nothing matches. Loosen a filter?</li>`;
+    : `<li class="empty">Nothing matches. Loosen a filter?</li>`);
   const n = activeFilterCount();
   $("#filterCount").hidden = !n;
   $("#filterCount").textContent = n;
@@ -154,7 +192,7 @@ if (view?.length === 3 && view.every(Number.isFinite)) map.jumpTo({ center: [vie
 map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 const mapReady = new Promise((r) => map.on("load", r));
 
-const kindColor = ["match", ["get", "kind"], ...Object.entries(KINDS).flatMap(([k, v]) => [k, v.color]), "#999"];
+const kindColor = ["match", ["get", "kind"], ...Object.entries({ ...KINDS, ...ORGS }).flatMap(([k, v]) => [k, v.color]), "#999"];
 
 mapReady.then(() => {
   map.addSource("stores", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -192,7 +230,7 @@ async function updateMapData(list) {
     type: "FeatureCollection",
     features: list.filter(hasPin).map((s) => ({
       type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] },
-      properties: { id: s.id, name: s.name, kind: s.kind },
+      properties: { id: s.id, name: s.name, kind: colorKey(s) },
     })),
   });
   map.setFilter("stores-sel", ["==", ["get", "id"], state.selected || ""]);
@@ -213,7 +251,7 @@ async function updateCrawlLayer() {
 }
 
 function legend() {
-  $("#legend").innerHTML = Object.values(KINDS)
+  $("#legend").innerHTML = Object.values(state.mode === "shop" ? KINDS : ORGS)
     .map((k) => `<span><i style="--c:${k.color}"></i>${k.label}</span>`).join("");
 }
 
@@ -263,7 +301,7 @@ async function openDetail(s) {
   const r = state.ratings[s.id];
   const inCrawl = state.crawl.includes(s.id);
   const fl = state.flags[s.id] || {};
-  const unsure = s.uncertain_fields.filter((f) => !["lat", "lng", "types"].includes(f));
+  const unsure = s.uncertain_fields.filter((f) => !["lat", "lng", "types"].includes(f)).map((f) => ({ org_type: "who runs it", give: "donation details", sell: "selling details" })[f] || f);
   const d = $("#detail");
   d.hidden = false;
   d.scrollTop = 0;
@@ -291,6 +329,15 @@ async function openDetail(s) {
       ${s.notes ? `<dt>Note</dt><dd>${esc(s.notes)}</dd>` : ""}
     </dl>
     ${unsure.length ? `<p class="fine">Not yet verified: ${esc(unsure.join(", "))}. Last checked ${esc(s.last_verified)}.</p>` : `<p class="fine">Last checked ${esc(s.last_verified)}.</p>`}
+    ${s.org_type ? `<div class="who"><span class="org" style="--c:${ORGS[s.org_type].color}">${esc(ORGS[s.org_type].label)}</span> <span>${esc(s.org_note || "")}</span></div>` : ""}
+    ${s.give ? `<section class="gs"><h3>Donate here</h3>
+      <div class="chips">${s.give.accepts.map((a) => `<span>${esc(pretty(a))}</span>`).join("")}</div>
+      <dl class="facts small"><dt>Pickup</dt><dd>${yesNo(s.give.pickup)}</dd><dt>Tax receipt</dt><dd>${yesNo(s.give.receipt)}</dd></dl>
+      ${s.give.notes ? `<p class="fine">${esc(s.give.notes)}</p>` : ""}</section>` : ""}
+    ${s.sell ? `<section class="gs"><h3>Sell here</h3>
+      <p><b>${s.sell.pays === "consignment" ? "Consignment: paid when it sells" : "Pays cash or store credit"}</b></p>
+      <div class="chips">${s.sell.buys.map((a) => `<span>${esc(pretty(a))}</span>`).join("")}</div>
+      ${s.sell.notes ? `<p class="fine">${esc(s.sell.notes)}</p>` : ""}</section>` : ""}
     <section class="ratings">
       <h3>Ratings</h3>
       ${r ? `<p class="big">${stars(r.overall)} <b>${Number(r.overall).toFixed(1)}</b> <span>${r.review_count} review${r.review_count === 1 ? "" : "s"}</span></p>${scoreBars(r)}`
@@ -428,6 +475,8 @@ function openFilters() {
     <h4>Price</h4><div class="chips">${chipGroup("prices", [["$", "$ cheap"], ["$$", "$$ mid"], ["$$$", "$$$ boutique"]], f.prices)}</div>
     <h4>Looking for</h4><div class="chips">${chipGroup("cats", topCategories(state.stores).map((c) => [c, pretty(c)]), f.cats)}</div>
     <h4>Tags</h4><div class="chips">${chipGroup("tags", topTags(state.stores).map((t) => [t, TAG_LABELS[t] || pretty(t)]), f.tags)}</div>
+    <h4>Who runs it</h4><div class="chips">${chipGroup("orgs", Object.entries(ORGS).map(([k, v]) => [k, v.label]), f.orgs)}</div>
+    <label class="switch"><input type="checkbox" name="deals" ${f.deals ? "checked" : ""}> Deals <i>(half-price days, by the pound, free)</i></label>
     <h4>Rating</h4><div class="chips">${[[0, "Any"], [3, "3★+"], [4, "4★+"], [4.5, "4.5★+"]].map(([v, l]) => `<label class="chip"><input type="radio" name="minRating" value="${v}" ${f.minRating == v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
     <label class="switch"><input type="checkbox" name="openNow" ${f.openNow ? "checked" : ""}> Open now <i>(only shops with known hours)</i></label>
     ${state.user ? `<label class="switch"><input type="checkbox" name="favOnly" ${f.favOnly ? "checked" : ""}> Only my favorites ♥</label>` : ""}
@@ -438,13 +487,14 @@ function openFilters() {
     Object.assign(state.f, {
       types: fd.getAll("types"), prices: fd.getAll("prices"), cats: fd.getAll("cats"), tags: fd.getAll("tags"),
       minRating: +fd.get("minRating") || 0, openNow: fd.has("openNow"), favOnly: fd.has("favOnly"),
+      orgs: fd.getAll("orgs"), deals: fd.has("deals"),
     });
     saveFilters();
     renderList();
   };
   $("#ff").addEventListener("change", apply);
   $("#clearF").addEventListener("click", () => {
-    Object.assign(state.f, { types: [], prices: [], cats: [], tags: [], minRating: 0, openNow: false, favOnly: false });
+    Object.assign(state.f, { types: [], prices: [], cats: [], tags: [], orgs: [], minRating: 0, openNow: false, favOnly: false, deals: false });
     saveFilters();
     renderList();
     openFilters();
@@ -921,6 +971,15 @@ function locate() {
 // ---------- wire up ----------
 $("#q").addEventListener("input", (e) => { state.f.q = e.target.value.trim(); renderList(); });
 $("#sort").value = state.f.sort;
+document.querySelector(".modes").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (!b || b.dataset.mode === state.mode) return;
+  state.mode = b.dataset.mode;
+  localStorage.setItem("tl.mode", state.mode);
+  closeDetail();
+  legend();
+  renderList();
+});
 $("#sort").addEventListener("change", (e) => { state.f.sort = e.target.value; saveFilters(); renderList(); });
 $("#filtersBtn").addEventListener("click", openFilters);
 $("#crawlBtn").addEventListener("click", openCrawl);
