@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 250,
+ "count": 249,
  "stores": [
   {
    "id": "tn-0001",
@@ -9233,8 +9233,17 @@
     "org_type"
    ],
    "notes": "",
-   "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": false,
+    "receipt": null,
+    "notes": "Donate in person during store hours, or at their drop boxes."
+   }
   },
   {
    "id": "tn-0194",
@@ -9273,8 +9282,17 @@
     "org_type"
    ],
    "notes": "",
-   "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_type": "local_nonprofit",
+   "org_note": "Local charity thrift.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": false,
+    "receipt": null,
+    "notes": "Donate in person during store hours, or at their drop boxes."
+   }
   },
   {
    "id": "tn-0195",
@@ -11597,55 +11615,6 @@
     "pickup": false,
     "receipt": null,
     "notes": "By appointment only. On hangers, under 5 years old, up to 25 items."
-   }
-  },
-  {
-   "id": "tn-0251",
-   "slug": "outreach-thrift-store",
-   "name": "Outreach Thrift Store",
-   "types": [
-    "thrift"
-   ],
-   "is_vintage": false,
-   "is_thrift": true,
-   "price_level": "$",
-   "categories": [
-    "clothing",
-    "home"
-   ],
-   "address": "338 SE Broad St Ste A",
-   "city": "Murfreesboro",
-   "state": "TN",
-   "zip": "37130",
-   "lat": 35.8364,
-   "lng": -86.38504,
-   "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
-   "tags": [
-    "charity"
-   ],
-   "approx_drive_min_est": null,
-   "source": [
-    "guides"
-   ],
-   "source_url": "https://nashvillemoms.com/places-donate-used-clothes-toys-household-goods-around-nashville/",
-   "last_verified": "2026-12-14",
-   "uncertain_fields": [
-    "hours"
-   ],
-   "notes": "",
-   "org_type": "local_nonprofit",
-   "org_note": "Local charity thrift.",
-   "give": {
-    "accepts": [
-     "clothing",
-     "household"
-    ],
-    "pickup": false,
-    "receipt": null,
-    "notes": "Donate in person during store hours, or at their drop boxes."
    }
   }
  ],

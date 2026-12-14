@@ -72,10 +72,6 @@ NEW_SPOTS = [  # donation-only places (not shops). Coordinates get filled by the
      "org_type": "local_nonprofit", "org_note": "YWCA Nashville: work clothes for women entering jobs.",
      "give": {"accepts": ["women's work clothes", "shoes", "purses", "jewelry", "scrubs"], "pickup": False, "receipt": None,
               "notes": "By appointment only. On hangers, under 5 years old, up to 25 items."}},
-    {"name": "Outreach Thrift Store", "address": "338 SE Broad St Ste A", "city": "Murfreesboro", "zip": "37130",
-     "hours": "", "website": "", "types": ["thrift"], "categories": ["clothing", "home"], "tags": ["charity"],
-     "org_type": "local_nonprofit", "org_note": "Local charity thrift.",
-     "give": {"accepts": ["clothing", "household"], "pickup": False, "receipt": None, "notes": "Donate in person during store hours, or at their drop boxes."}},
 ]
 
 # Shown in Give mode as a "Free pickup" box (no single map location).
