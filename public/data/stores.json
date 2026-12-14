@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 248,
+ "count": 247,
  "stores": [
   {
    "id": "tn-0001",
@@ -5011,7 +5011,7 @@
     "watches",
     "handbags"
    ],
-   "address": "2805 Green Hills Village Dr",
+   "address": "3805 Green Hills Village Dr",
    "city": "Nashville",
    "state": "TN",
    "zip": "37215",
@@ -5030,7 +5030,7 @@
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [
     "hours",
     "lat",
@@ -8877,48 +8877,6 @@
     "zip"
    ],
    "notes": ""
-  },
-  {
-   "id": "tn-0226",
-   "slug": "second-chance-antiques-treasures-the-radical-relic",
-   "name": "Second Chance Antiques & Treasures / The Radical Relic",
-   "types": [
-    "antique_mall"
-   ],
-   "is_vintage": false,
-   "is_thrift": false,
-   "price_level": "$$",
-   "categories": [
-    "antiques",
-    "collectibles"
-   ],
-   "address": "2448 Hwy 41A Bypass",
-   "city": "Clarksville",
-   "state": "TN",
-   "zip": "37043",
-   "lat": null,
-   "lng": null,
-   "needs_geocode": true,
-   "hours": "",
-   "website": "https://secondchancesantiquesandtreasures.com",
-   "phone": "931-919-5114",
-   "tags": [
-    "multi_vendor"
-   ],
-   "approx_drive_min_est": 50,
-   "source": [
-    "clv",
-    "trail"
-   ],
-   "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours",
-    "lat",
-    "lng",
-    "name"
-   ],
-   "notes": "Two listings share this address"
   },
   {
    "id": "tn-0227",
