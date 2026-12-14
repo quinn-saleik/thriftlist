@@ -308,7 +308,6 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 @media (max-width: 760px) {
   body { background: linear-gradient(var(--header) 50%, var(--card) 50%); }
   .layout { background: var(--paper); }
-  .top { padding-top: calc(env(safe-area-inset-top) + 14px); }
   :root { --tabs: 58px; }
   .tabbar { padding-bottom: 0; }
 }
