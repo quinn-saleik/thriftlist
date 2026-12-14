@@ -25,7 +25,11 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { overflow: hidden; }
+body { overflow: hidden; background: var(--paper); }
+/* iOS Safari 26 tints the status-bar area from the page background and the element touching the top;
+   mustard here keeps it solid header color instead of fading cream into mustard. */
+html { background: var(--header); }
+.top { position: sticky; top: 0; z-index: 3; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; }
