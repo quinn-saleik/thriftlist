@@ -43,7 +43,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/8064065462"
   },
   {
    "id": "tn-0002",
@@ -85,7 +86,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Outlet store at same address"
+   "notes": "Outlet store at same address",
+   "osm_id": "way/687156318"
   },
   {
    "id": "tn-0003",
@@ -128,7 +130,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/6469161781"
   },
   {
    "id": "tn-0004",
@@ -214,7 +217,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/11215980656"
   },
   {
    "id": "tn-0006",
@@ -343,7 +347,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "way/1043293172"
   },
   {
    "id": "tn-0009",
@@ -386,7 +391,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/11283500944"
   },
   {
    "id": "tn-0010",
@@ -514,7 +520,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "Good for name brands (City Cast)"
+   "notes": "Good for name brands (City Cast)",
+   "osm_id": "way/1210488011"
   },
   {
    "id": "tn-0013",
@@ -557,7 +564,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/12996229858"
   },
   {
    "id": "tn-0014",
@@ -686,7 +694,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/9002743394"
   },
   {
    "id": "tn-0017",
@@ -772,7 +781,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/13829774601"
   },
   {
    "id": "tn-0019",
@@ -815,7 +825,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "way/1390850390"
   },
   {
    "id": "tn-0020",
@@ -1072,7 +1083,8 @@
     "hours",
     "zip"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/12496653601"
   },
   {
    "id": "tn-0026",
@@ -1113,7 +1125,8 @@
    "source_url": "https://giveit2goodwill.org/outlet/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "Bins: $1.49/lb general, $0.59/lb books"
+   "notes": "Bins: $1.49/lb general, $0.59/lb books",
+   "osm_id": "way/687156318"
   },
   {
    "id": "tn-0027",
@@ -1361,7 +1374,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/13829870501"
   },
   {
    "id": "tn-0033",
@@ -1562,7 +1576,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "$1 days & color-tag sales"
+   "notes": "$1 days & color-tag sales",
+   "osm_id": "way/490529459"
   },
   {
    "id": "tn-0038",
@@ -1768,7 +1783,8 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/8364624838"
   },
   {
    "id": "tn-0043",
@@ -1808,7 +1824,8 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/3995981858"
   },
   {
    "id": "tn-0044",
@@ -1848,7 +1865,8 @@
    "source_url": "https://www.habitat.org/local/restore?zip=37210 ; https://thriftshopatlas.com/tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/11283500942"
   },
   {
    "id": "tn-0045",
@@ -2011,7 +2029,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/13516886003"
   },
   {
    "id": "tn-0049",
@@ -2456,7 +2475,8 @@
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/8562054664"
   },
   {
    "id": "tn-0060",
@@ -3098,7 +3118,7 @@
    "lat": 36.21026,
    "lng": -86.73368,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 12pm-5pm",
    "website": "https://instagram.com/eastnashvilleantiques",
    "phone": "615-649-8851",
    "tags": [
@@ -3111,11 +3131,11 @@
     "loc8"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
-   "notes": "10,000+ sq ft of booths"
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [],
+   "notes": "10,000+ sq ft of booths",
+   "osm_id": "node/6504989052",
+   "hours_source": "OpenStreetMap"
   },
   {
    "id": "tn-0076",
@@ -4130,7 +4150,7 @@
    "needs_geocode": false,
    "hours": "",
    "website": "https://patinaandco.com",
-   "phone": "",
+   "phone": "615-582-8819",
    "tags": [
     "curated"
    ],
@@ -4139,11 +4159,12 @@
     "sbv"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [
     "hours"
    ],
-   "notes": "European wood furniture"
+   "notes": "European wood furniture",
+   "phone_source": "website"
   },
   {
    "id": "tn-0102",
@@ -4184,7 +4205,8 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/6315018530"
   },
   {
    "id": "tn-0103",
@@ -4225,7 +4247,8 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/6315018530"
   },
   {
    "id": "tn-0104",
@@ -4500,7 +4523,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "way/490437412"
   },
   {
    "id": "tn-0111",
@@ -4576,7 +4600,8 @@
    "uncertain_fields": [
     "hours"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "way/490437416"
   },
   {
    "id": "tn-0113",
@@ -4616,7 +4641,8 @@
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/ ; https://www.greenmatters.com/style/thrift-stores-nashville",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "Volunteer-run; biggest restock Tuesdays (line before open)"
+   "notes": "Volunteer-run; biggest restock Tuesdays (line before open)",
+   "osm_id": "node/4796898645"
   },
   {
    "id": "tn-0114",
@@ -5410,7 +5436,7 @@
    "lat": 36.32037,
    "lng": -86.71312,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://rarebirdantiques.com",
    "phone": "615-851-2635",
    "tags": [
@@ -5422,9 +5448,10 @@
     "trail"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [],
-   "notes": ""
+   "notes": "",
+   "hours_source": "website"
   },
   {
    "id": "tn-0135",
@@ -6236,7 +6263,7 @@
    "lat": 36.45344,
    "lng": -86.89129,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sun 9am-5pm",
    "website": "https://rhondasantiques.com",
    "phone": "615-652-0885",
    "tags": [],
@@ -6245,11 +6272,10 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
-   "notes": ""
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [],
+   "notes": "",
+   "hours_source": "website"
   },
   {
    "id": "tn-0157",
@@ -6345,7 +6371,7 @@
    "lat": 36.21698,
    "lng": -86.51496,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 8:30am-12:30pm",
    "website": "",
    "phone": "615-754-4357",
    "tags": [
@@ -6356,13 +6382,14 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "hours",
     "types",
     "website"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/12588272301",
+   "hours_source": "OpenStreetMap"
   },
   {
    "id": "tn-0160",
@@ -6385,7 +6412,7 @@
    "lat": 36.21961,
    "lng": -86.51543,
    "needs_geocode": false,
-   "hours": "Tue-Wed 11am-3pm (intake hours?)",
+   "hours": "Tue-Sat 10am-5pm",
    "website": "http://www.thedragonflymj.com/",
    "phone": "615-758-4700",
    "tags": [],
@@ -6394,11 +6421,10 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
-   "notes": ""
+   "last_verified": "2026-12-14",
+   "uncertain_fields": [],
+   "notes": "",
+   "hours_source": "website"
   },
   {
    "id": "tn-0161",
@@ -6951,7 +6977,8 @@
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
    "last_verified": "2026-12-13",
    "uncertain_fields": [],
-   "notes": "60+ dealers in old ice house"
+   "notes": "60+ dealers in old ice house",
+   "osm_id": "node/12697401488"
   },
   {
    "id": "tn-0175",
@@ -7583,7 +7610,7 @@
    "lat": 35.82846,
    "lng": -86.39701,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sun 9am-6pm",
    "website": "https://steeredstraightthriftstore.org/",
    "phone": "",
    "tags": [
@@ -7594,12 +7621,13 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-14",
    "uncertain_fields": [
-    "hours",
     "phone"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/9258428913",
+   "hours_source": "OpenStreetMap"
   },
   {
    "id": "tn-0192",
@@ -9625,7 +9653,8 @@
     "website",
     "zip"
    ],
-   "notes": ""
+   "notes": "",
+   "osm_id": "node/11047047397"
   },
   {
    "id": "tn-0246",
