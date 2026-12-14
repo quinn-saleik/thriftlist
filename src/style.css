@@ -306,7 +306,9 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 /* iOS 26 Safari: keep the search bar clear of Safari's top blur, and since nothing can be drawn under
    its bottom controls, paint that strip the tab bar's color instead of leaving a cream band. */
 @media (max-width: 760px) {
-  body { background: linear-gradient(var(--header) 50%, var(--card) 50%); }
+  body { background: linear-gradient(var(--paper) 50%, var(--card) 50%); }
+  html { background: var(--paper); }
+  .top { background: var(--paper); }
   .layout { background: var(--paper); }
   :root { --tabs: 58px; }
   .tabbar { padding-bottom: 0; }
