@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 276,
+ "count": 297,
  "stores": [
   {
    "id": "tn-0001",
@@ -13067,6 +13067,1014 @@
     "notes": "Donate in person during store hours."
    },
    "hidden": true
+  },
+  {
+   "id": "tn-0278",
+   "slug": "goodwill-donation-center-east-nashville-gallatin-pike",
+   "name": "Goodwill Donation Center (East Nashville / Gallatin Pike)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "3200 Gallatin Pike",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37216",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0279",
+   "slug": "goodwill-donation-center-bellevue-drive-through",
+   "name": "Goodwill Donation Center (Bellevue drive-through)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "247 Old Hickory Blvd",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37221",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0280",
+   "slug": "goodwill-donation-center-green-hills-hillmont",
+   "name": "Goodwill Donation Center (Green Hills / Hillmont)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1838 Hillmont Dr",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37215",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0281",
+   "slug": "goodwill-donation-center-opportunity-campus",
+   "name": "Goodwill Donation Center (Opportunity Campus)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "539 Mainstream Dr",
+   "city": "Nashville",
+   "state": "TN",
+   "zip": "37228",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0282",
+   "slug": "goodwill-donation-center-owen-rd",
+   "name": "Goodwill Donation Center (Owen Rd)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1525 Owen Rd",
+   "city": "Brentwood",
+   "state": "TN",
+   "zip": "37027",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0283",
+   "slug": "goodwill-donation-center-wilson-pike-brentwood",
+   "name": "Goodwill Donation Center (Wilson Pike, Brentwood)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1301 Wilson Pike",
+   "city": "Brentwood",
+   "state": "TN",
+   "zip": "37027",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0284",
+   "slug": "goodwill-donation-center-wilson-pike-franklin",
+   "name": "Goodwill Donation Center (Wilson Pike, Franklin)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "3004 Wilson Pike",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "37064",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0285",
+   "slug": "goodwill-donation-center-sneed-rd",
+   "name": "Goodwill Donation Center (Sneed Rd)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1495 Sneed Rd W",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "37069",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0286",
+   "slug": "goodwill-donation-center-leipers-fork",
+   "name": "Goodwill Donation Center (Leipers Fork)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "5406 Pinewood Rd",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "37064",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0287",
+   "slug": "goodwill-donation-center-southall",
+   "name": "Goodwill Donation Center (Southall)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1140 Mile End Rd",
+   "city": "Franklin",
+   "state": "TN",
+   "zip": "37064",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0288",
+   "slug": "goodwill-donation-center-bethesda",
+   "name": "Goodwill Donation Center (Bethesda)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "4905 Bethesda Rd",
+   "city": "Thompson's Station",
+   "state": "TN",
+   "zip": "37179",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0289",
+   "slug": "goodwill-donation-center-thompson-s-station",
+   "name": "Goodwill Donation Center (Thompson's Station)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "1515B Thompson Station Rd W",
+   "city": "Thompson's Station",
+   "state": "TN",
+   "zip": "37179",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0290",
+   "slug": "goodwill-donation-center-college-grove",
+   "name": "Goodwill Donation Center (College Grove)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "6520 Arno-College Grove Rd",
+   "city": "College Grove",
+   "state": "TN",
+   "zip": "37046",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0291",
+   "slug": "goodwill-donation-center-fairview",
+   "name": "Goodwill Donation Center (Fairview)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "2714 Fairview Blvd",
+   "city": "Fairview",
+   "state": "TN",
+   "zip": "37062",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Fri 9am-5pm; Sat-Sun 7am-3pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0292",
+   "slug": "goodwill-donation-center-stewarts-ferry-pike",
+   "name": "Goodwill Donation Center (Stewarts Ferry Pike)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "3519 Stewarts Ferry Pike",
+   "city": "Mt. Juliet",
+   "state": "TN",
+   "zip": "37122",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Tue 7am-5pm; Wed-Thu 7:30am-5pm; Fri-Sun 7am-5pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0293",
+   "slug": "goodwill-donation-center-franklin-rd-murfreesboro",
+   "name": "Goodwill Donation Center (Franklin Rd, Murfreesboro)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "4183 Franklin Rd",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "zip": "37128",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0294",
+   "slug": "goodwill-donation-center-new-salem-hwy",
+   "name": "Goodwill Donation Center (New Salem Hwy)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "2650 New Salem Hwy",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "zip": "37128",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0295",
+   "slug": "goodwill-donation-center-n-thompson-ln",
+   "name": "Goodwill Donation Center (N Thompson Ln)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "2152 N Thompson Ln",
+   "city": "Murfreesboro",
+   "state": "TN",
+   "zip": "37129",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0296",
+   "slug": "goodwill-donation-center-almaville-rd",
+   "name": "Goodwill Donation Center (Almaville Rd)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "571 Almaville Rd",
+   "city": "Smyrna",
+   "state": "TN",
+   "zip": "37167",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0297",
+   "slug": "goodwill-donation-center-president-pl",
+   "name": "Goodwill Donation Center (President Pl)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "722 President Pl",
+   "city": "Smyrna",
+   "state": "TN",
+   "zip": "37167",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
+  },
+  {
+   "id": "tn-0298",
+   "slug": "goodwill-donation-center-white-house-tn-76",
+   "name": "Goodwill Donation Center (White House / TN-76)",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [],
+   "address": "520 TN-76 #13",
+   "city": "White House",
+   "state": "TN",
+   "zip": "37188",
+   "lat": null,
+   "lng": null,
+   "needs_geocode": true,
+   "hours": "Mon-Wed 8am-6pm; Thu 10am-6pm; Fri-Sun 8am-6pm",
+   "website": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "giveit2goodwill.org"
+   ],
+   "source_url": "https://giveit2goodwill.org/locations/category/donation-centers/",
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
+   "notes": "Donation drop-off only (no store).",
+   "org_type": "local_nonprofit",
+   "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
+   "give": {
+    "accepts": [
+     "clothing",
+     "shoes",
+     "household",
+     "books",
+     "toys",
+     "electronics"
+    ],
+    "pickup": false,
+    "receipt": true,
+    "notes": "Drive-up donation center. Working electronics only."
+   },
+   "added": "2026-12-15",
+   "hours_source": "website"
   }
  ],
  "pickup_services": [

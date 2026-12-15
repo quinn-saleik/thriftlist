@@ -438,7 +438,7 @@ async function openDetail(s) {
   d.innerHTML = `
     <button class="back" data-act="close">← Back to list</button>
     <div class="hero" style="--c:${k.color}">
-      <span class="kind">${esc(k.label)}</span>
+      <span class="kind">${esc(s.types.length === 1 && s.types[0] === "donation_center" ? "Donation drop-off" : k.label)}</span>
       <h2>${esc(s.name)}</h2>
       <p>${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b></p>
     </div>
