@@ -323,6 +323,7 @@ async function openDetail(s) {
       <button class="pill" data-act="addlist">+ List</button>
       <button class="pill${inCrawl ? " on" : ""}" data-act="crawl">${inCrawl ? "In crawl" : "+ Crawl"}</button>
       <a class="pill" href="${esc(directionsUrl(s))}" target="_blank" rel="noopener">Directions</a>
+      <button class="pill" data-act="share">Share</button>
     </div>
     <dl class="facts">
       <dt>Address</dt><dd>${esc(s.address)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${hasPin(s) ? ` · ${dist(s).toFixed(1)} mi${state.origin ? "" : " from downtown"}` : " · <i>map pin pending</i>"}</dd>
@@ -363,7 +364,15 @@ $("#detail").addEventListener("click", (e) => {
   if (act === "signin") openAccount();
   if (act === "favorite" || act === "visited") toggleFlag(s.id, act).then(() => openDetail(s));
   if (act === "addlist") openAddToList(s);
+  if (act === "share") shareShop(s);
 });
+
+// Share link goes to a tiny page with a preview card (built by scripts/sharePages.js).
+function shareShop(s) {
+  const url = `${location.origin}${import.meta.env.BASE_URL}s/${s.slug}/`;
+  if (navigator.share) navigator.share({ title: s.name, url }).catch(() => {});
+  else navigator.clipboard?.writeText(url).then(() => toast("Link copied"));
+}
 
 async function renderSocial(s) {
   const mine = $("#mine"), rev = $("#reviews");
@@ -1041,6 +1050,11 @@ async function init() {
   renderList();
   updateCrawlLayer();
   if (shared) openCrawl();
+  const sharedShop = new URLSearchParams(location.search).get("shop");
+  if (sharedShop && state.byId[sharedShop]) {
+    history.replaceState(null, "", location.pathname);
+    select(sharedShop, { fly: true, scroll: true });
+  }
   const sharedList = new URLSearchParams(location.search).get("list");
   if (db.sb) {
     db.sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => onAuth(session), 0); });
