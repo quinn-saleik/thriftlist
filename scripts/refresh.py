@@ -240,8 +240,13 @@ def osm_match(s, osm):
 
 
 def google_lookup(s, key):
-    body = json.dumps({"textQuery": f"{s['name']}, {s['address']}, {s['city']}, {s['state']}", "maxResultCount": 1}).encode()
-    fields = "places.id,places.displayName,places.businessStatus,places.regularOpeningHours,places.nationalPhoneNumber,places.location,places.websiteUri"
+    q = ", ".join(x for x in (s["name"], s.get("address"), s.get("city"), s.get("state") or "TN") if x)
+    req = {"textQuery": q, "maxResultCount": 1}
+    if s.get("lat") is not None:  # shops with no address yet: search around their pin
+        req["locationBias"] = {"circle": {"center": {"latitude": s["lat"], "longitude": s["lng"]}, "radius": 500.0}}
+    body = json.dumps(req).encode()
+    fields = ("places.id,places.displayName,places.businessStatus,places.regularOpeningHours,places.nationalPhoneNumber,"
+              "places.location,places.websiteUri,places.addressComponents")
     data = json.loads(get("https://places.googleapis.com/v1/places:searchText", data=body, headers={
         "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": fields}))
     p = (data.get("places") or [None])[0]
@@ -253,6 +258,16 @@ def google_lookup(s, key):
     if similar(s["name"], p.get("displayName", {}).get("text", "")) < 0.45:
         return None
     return p
+
+
+def google_address(comps):
+    """Street, city and ZIP from Google addressComponents."""
+    by = {}
+    for c in comps:
+        for t in c.get("types", []):
+            by.setdefault(t, c.get("shortText") or c.get("longText"))
+    street = " ".join(x for x in (by.get("street_number"), by.get("route")) if x)
+    return {"address": street, "city": by.get("locality") or by.get("sublocality") or by.get("postal_town"), "zip": by.get("postal_code")}
 
 
 def sb_headers(key):
@@ -351,6 +366,10 @@ def auto():
                     changed["phone"] = (clean_phone(p["nationalPhoneNumber"]), "Google")
                 if p.get("websiteUri") and not s.get("website"):
                     changed["website"] = (p["websiteUri"], "Google")
+                addr = google_address(p.get("addressComponents") or [])
+                for f in ("address", "city", "zip"):
+                    if addr.get(f) and not s.get(f):
+                        changed[f] = (addr[f], "Google")
             time.sleep(0.1)
 
         for field, (val, src) in changed.items():
