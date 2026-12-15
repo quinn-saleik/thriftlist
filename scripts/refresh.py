@@ -384,7 +384,7 @@ def auto():
             "tags": ["charity"] if kind == "charity" else [], "approx_drive_min_est": None, "source": ["osm"],
             "source_url": f"https://www.openstreetmap.org/{o['osm']}", "last_verified": TODAY,
             "uncertain_fields": ["types", "price_level", "categories"] + ([] if addr else ["address"]),
-            "notes": "Suggested by the monthly check (OpenStreetMap)", "osm_id": o["osm"],
+            "notes": "Suggested by the monthly check (OpenStreetMap)", "osm_id": o["osm"], "added": TODAY,
             **give_fields(o["name"], kind, dropoff),
         })
         next_n += 1

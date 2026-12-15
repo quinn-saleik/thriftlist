@@ -11568,7 +11568,8 @@
     "pickup": null,
     "receipt": true,
     "notes": "Check their current needs list before you go."
-   }
+   },
+   "added": "2026-12-14"
   },
   {
    "id": "tn-0250",
@@ -11615,7 +11616,8 @@
     "pickup": false,
     "receipt": null,
     "notes": "By appointment only. On hangers, under 5 years old, up to 25 items."
-   }
+   },
+   "added": "2026-12-14"
   }
  ],
  "pickup_services": [

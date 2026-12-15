@@ -159,7 +159,7 @@ function renderList() {
   chip.hidden = !state.viewList;
   if (state.viewList) chip.innerHTML = `Showing list: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
   $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
-  $("#list").innerHTML = giveIntro() + (list.length
+  $("#list").innerHTML = giveIntro() + newShelf(list) + (list.length
     ? list.map(card).join("")
     : `<li class="empty">Nothing matches. Loosen a filter?</li>`);
   const n = activeFilterCount();
@@ -175,9 +175,39 @@ $("#list").addEventListener("click", (e) => {
   if (flag) { toggleFlag(flag.dataset.sid, flag.dataset.flag); return; }
   const add = e.target.closest("[data-crawl]");
   if (add) { toggleCrawl(add.dataset.crawl); return; }
-  const li = e.target.closest(".card");
+  const li = e.target.closest(".card, .mini");
   if (li) select(li.dataset.id, { fly: true });
 });
+
+// ---------- New this month shelf ----------
+const NEW_DAYS = 30;
+function isNew(s) {
+  return s.added && (Date.now() - new Date(s.added + "T12:00:00").getTime()) / 864e5 <= NEW_DAYS;
+}
+function newShelf(list) {
+  if (state.f.q || state.viewList) return "";
+  const fresh = list.filter(isNew).sort((a, b) => b.added.localeCompare(a.added));
+  if (!fresh.length) return "";
+  return `<li class="shelfwrap"><h3>New this month <small>${fresh.length}</small></h3><div class="shelf">${fresh.map((s) => `
+    <button class="mini" data-id="${s.id}" style="--c:${colorOf(s)}"><i></i><b>${esc(s.name)}</b><small>${esc(TYPE_LABELS[s.types[0]] || "")} · ${esc(s.city)}</small></button>`).join("")}</div></li>`;
+}
+
+// ---------- first-visit welcome ----------
+function openWelcome() {
+  const dlg = $("#welcomeDlg");
+  dlg.innerHTML = `<h2 class="hey">Hey, thrifter!</h2><p class="muted">What brings you here today?</p>
+    <button class="big" data-pick="shop"><b>🛍️ Shop</b><span>Thrift, vintage and antiques near you</span></button>
+    <button class="big" data-pick="give"><b>🎁 Give</b><span>Donate where it helps Nashville most</span></button>
+    <button class="big" data-pick="sell"><b>💵 Sell</b><span>Get cash or credit for your stuff</span></button>`;
+  dlg.onclick = (e) => {
+    const b = e.target.closest("[data-pick]");
+    if (!b && e.target !== dlg) return;
+    if (b) setMode(b.dataset.pick);
+    dlg.close();
+  };
+  dlg.addEventListener("close", () => localStorage.setItem("tl.welcomed", "1"), { once: true });
+  dlg.showModal();
+}
 
 // ---------- map ----------
 maplibregl.setWorkerUrl(workerUrl);
@@ -990,12 +1020,16 @@ $("#sort").value = state.f.sort;
 document.querySelector(".modes").addEventListener("click", (e) => {
   const b = e.target.closest("[data-mode]");
   if (!b || b.dataset.mode === state.mode) return;
-  state.mode = b.dataset.mode;
+  setMode(b.dataset.mode);
+});
+function setMode(mode) {
+  if (mode === state.mode) return;
+  state.mode = mode;
   localStorage.setItem("tl.mode", state.mode);
   closeDetail();
   legend();
   renderList();
-});
+}
 $("#sort").addEventListener("change", (e) => { state.f.sort = e.target.value; saveFilters(); renderList(); });
 $("#filtersBtn").addEventListener("click", openFilters);
 $("#crawlBtn").addEventListener("click", openCrawl);
@@ -1051,6 +1085,8 @@ async function init() {
   updateCrawlLayer();
   if (shared) openCrawl();
   const sharedShop = new URLSearchParams(location.search).get("shop");
+  const arrivedWithLink = shared || sharedShop || new URLSearchParams(location.search).get("list");
+  if (!arrivedWithLink && !localStorage.getItem("tl.welcomed")) openWelcome();
   if (sharedShop && state.byId[sharedShop]) {
     history.replaceState(null, "", location.pathname);
     select(sharedShop, { fly: true, scroll: true });

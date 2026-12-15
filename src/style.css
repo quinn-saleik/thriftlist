@@ -317,3 +317,17 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
   :root { --tabs: calc(58px + env(safe-area-inset-bottom)); }
   .tabbar { padding-bottom: env(safe-area-inset-bottom); }
 }
+
+/* first-visit welcome + New this month shelf */
+.hey { font-family: var(--display-font); font-weight: 400; font-size: 28px; }
+#welcomeDlg .muted { margin: 2px 0 6px; }
+.shelfwrap { list-style: none; margin: 0 -10px 6px; }
+.shelfwrap h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 12px 4px; }
+.shelfwrap h3 small { background: var(--tomato); color: var(--card); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+.shelf { display: flex; gap: 8px; overflow-x: auto; padding: 2px 12px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.mini { flex: none; width: 160px; text-align: left; scroll-snap-align: start; border: var(--line); border-radius: 12px; background: var(--card);
+  padding: 8px 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; font: inherit; color: inherit; position: relative; }
+.mini i { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
+.mini b { display: block; font-size: 14px; padding-right: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini small { font-size: 12px; color: var(--ink-soft); }
+.mini small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
