@@ -331,3 +331,22 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 .mini b { display: block; font-size: 14px; padding-right: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini small { font-size: 12px; color: var(--ink-soft); }
 .mini small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* neighborhood guides */
+h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin: 14px 0 6px; }
+.guides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gtile { text-align: left; background: var(--bg); color: var(--fg); border: var(--line); border-radius: 14px; padding: 10px 12px; min-height: 64px;
+  box-shadow: 3px 3px 0 var(--ink); transform: rotate(var(--rot)); cursor: pointer; font: inherit; transition: transform .12s; }
+.gtile:active { transform: rotate(0) scale(.97); }
+.gtile b { display: block; font-size: 15px; line-height: 1.2; } .gtile span { font-size: 12px; opacity: .85; }
+.ghead { display: block !important; background: var(--bg); color: var(--fg); margin: -18px -18px 12px; padding: 14px 18px 16px; border-bottom: var(--line); border-radius: 18px 18px 0 0; }
+.ghead .link { color: inherit; margin-right: 12px; } .ghead .link[data-g=close] { float: right; margin: 0; }
+.ghead h2 { font-family: var(--display-font); font-weight: 400; font-size: 30px; margin: 10px 0 4px; }
+.ghead p { margin: 0; font-size: 14px; }
+.pill.tomato { background: var(--tomato); color: var(--card); }
+#guideDlg .shelf { margin: 0 -18px; padding-left: 18px; }
+.glist { list-style: none; margin: 0; padding: 0; }
+.glist button { display: grid; grid-template-columns: 14px 1fr; column-gap: 8px; width: 100%; text-align: left; background: none; border: 0;
+  border-bottom: 1.5px dashed rgba(43,29,20,.25); padding: 8px 2px; cursor: pointer; font: inherit; color: inherit; }
+.glist i { grid-row: span 2; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
+.glist small { color: var(--ink-soft); font-size: 12px; }

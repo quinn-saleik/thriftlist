@@ -13,6 +13,7 @@ import { openStatus, nashvilleNow } from "./hours.js";
 import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP_CHOICES } from "./generate.js";
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as db from "./supabase.js";
+import { GUIDES, guideById, shopsIn } from "./guides.js";
 
 // ---------- theme ----------
 const theme = pickTheme();
@@ -804,15 +805,27 @@ function storeRows(items, removable) {
 
 async function openLists() {
   const dlg = $("#listsDlg");
-  if (!db.sb) { openAccount(); return; }
+  dlg.onclick = (e) => {
+    const g = e.target.closest("[data-guide]");
+    if (g) { e.preventDefault(); openGuide(g.dataset.guide); return; }
+    if (e.target === dlg) dlg.close();
+  };
+  if (!db.sb) {
+    dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>${guidesGrid()}</form>`;
+    if (!dlg.open) dlg.showModal();
+    return;
+  }
   if (!state.user) {
     dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>
+      ${guidesGrid()}
       <p class="muted">Sign in to favorite shops, check off where you've been, and make lists you can share.</p>
       <button class="pill" type="button" id="listsSignin">Sign in</button></form>`;
     $("#listsSignin").addEventListener("click", () => { dlg.close(); openAccount(); });
   } else {
     const fav = builtIn("favorite"), vis = builtIn("visited");
     dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>
+      ${guidesGrid()}
+      <h3 class="sub">Your lists</h3>
       <ul class="lists">
         ${[fav, vis, ...state.lists].map((l) => `<li><button type="button" data-open="${l.id}"><span>${esc(l.name)}${l.shared ? ` <i class="tagsm">shared</i>` : ""}</span><small>${l.items.length}</small></button></li>`).join("")}
       </ul>
@@ -830,6 +843,74 @@ async function openLists() {
     });
   }
   if (!dlg.open) dlg.showModal();
+}
+
+// ---------- neighborhood guides ----------
+function guidesGrid() {
+  return `<h3 class="sub">Neighborhood guides</h3><div class="guides">${GUIDES.map((g, i) => {
+    const n = shopsIn(g, state.stores).length;
+    return `<button type="button" class="gtile" data-guide="${g.id}" style="--bg:${g.color};--fg:${g.ink || "var(--ink)"};--rot:${[-1.5, 1, 1.2, -1][i % 4]}deg">
+      <b>${esc(g.name)}</b><span>${n} spots</span></button>`;
+  }).join("")}</div>`;
+}
+
+function guidePicks(g, shops) {
+  // Start here: best rated first, then one of each kind so the picks aren't all the same.
+  const rated = shops.filter((s) => state.ratings[s.id]).sort((a, b) => state.ratings[b.id].overall - state.ratings[a.id].overall);
+  const seen = new Set(), picks = [];
+  for (const s of [...rated, ...shops]) {
+    if (picks.length >= 4 || picks.includes(s)) continue;
+    if (!rated.includes(s) && seen.has(s.kind)) continue;
+    seen.add(s.kind); picks.push(s);
+  }
+  return picks;
+}
+
+function openGuide(id) {
+  const g = guideById[id];
+  if (!g) return;
+  const shops = shopsIn(g, state.stores).sort((a, b) => a.name.localeCompare(b.name));
+  const picks = guidePicks(g, shops);
+  const dlg = $("#guideDlg");
+  dlg.innerHTML = `<header class="ghead" style="--bg:${g.color};--fg:${g.ink || "var(--ink)"}">
+      <button class="link" data-g="back">← All guides</button><button class="link" data-g="close">Close</button>
+      <h2>${esc(g.name)}</h2><p>${shops.length} spots · ${esc(g.blurb)}</p></header>
+    <div class="btnrow"><button class="pill tomato" data-g="crawl">🚗 Start a crawl here</button>
+      <button class="pill" data-g="map">Show on map</button><button class="pill" data-g="share">Share</button></div>
+    <h3 class="sub">Start here</h3>
+    <div class="shelf">${picks.map((s) => `<button class="mini" data-id="${s.id}" style="--c:${colorOf(s)}"><i></i><b>${esc(s.name)}</b><small>${esc(TYPE_LABELS[s.types[0]] || "")} · ${esc(s.price_level || "")}</small></button>`).join("")}</div>
+    <h3 class="sub">All ${shops.length}</h3>
+    <ul class="glist">${shops.map((s) => `<li><button data-id="${s.id}"><i style="--c:${colorOf(s)}"></i><b>${esc(s.name)}</b><small>${esc(TYPE_LABELS[s.types[0]] || "")} · ${esc(s.price_level || "")} · ${esc(s.city)}</small></button></li>`).join("")}</ul>`;
+  dlg.onclick = (e) => {
+    const shop = e.target.closest("[data-id]");
+    if (shop) { dlg.close(); $("#listsDlg").close(); select(shop.dataset.id, { fly: true, scroll: true }); return; }
+    const act = e.target.closest("[data-g]")?.dataset.g;
+    if (act === "back") { dlg.close(); return; }
+    if (act === "close") { dlg.close(); $("#listsDlg").close(); return; }
+    if (act === "map") { dlg.close(); showListOnMap({ id: g.id, name: g.name, items: shops.map((s) => s.id) }); return; }
+    if (act === "share") {
+      const url = `${location.origin}${import.meta.env.BASE_URL}guides/${g.id}/`;
+      if (navigator.share) navigator.share({ title: `${g.name} thrift guide`, url }).catch(() => {});
+      else navigator.clipboard?.writeText(url).then(() => toast("Link copied"));
+      return;
+    }
+    if (act === "crawl") {
+      // Up to 5 stops near the middle of the area, open today where we know the hours, in driving order.
+      const pinned = shops.filter(hasPin);
+      const c = pinned.reduce((a, s) => ({ lat: a.lat + s.lat / pinned.length, lng: a.lng + s.lng / pinned.length }), { lat: 0, lng: 0 });
+      const near = (s) => milesBetween(c, s);
+      const openish = pinned.filter((s) => openStatus(s.hours).open !== false || !s.hours);
+      const stops = (openish.length >= 3 ? openish : pinned).sort((a, b) => near(a) - near(b)).slice(0, 5);
+      state.crawl = optimizeOrder(stops, null).map((s) => s.id);
+      state.crawlMeta = { mode: "custom", name: `${g.name} crawl` };
+      saveCrawl(); saveMeta(); renderCrawlCount(); updateCrawlLayer(); renderList();
+      dlg.close(); $("#listsDlg").close();
+      openCrawl();
+      return;
+    }
+    if (e.target === dlg) dlg.close();
+  };
+  dlg.showModal();
 }
 
 function openListDetail(l, mine) {
@@ -1085,7 +1166,9 @@ async function init() {
   updateCrawlLayer();
   if (shared) openCrawl();
   const sharedShop = new URLSearchParams(location.search).get("shop");
-  const arrivedWithLink = shared || sharedShop || new URLSearchParams(location.search).get("list");
+  const sharedGuide = new URLSearchParams(location.search).get("guide");
+  if (sharedGuide && guideById[sharedGuide]) { history.replaceState(null, "", location.pathname); openGuide(sharedGuide); }
+  const arrivedWithLink = shared || sharedShop || sharedGuide || new URLSearchParams(location.search).get("list");
   if (!arrivedWithLink && !localStorage.getItem("tl.welcomed")) openWelcome();
   if (sharedShop && state.byId[sharedShop]) {
     history.replaceState(null, "", location.pathname);
