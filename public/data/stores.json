@@ -26,7 +26,7 @@
    "lat": 36.07767,
    "lng": -86.95253,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-981-8810",
    "tags": [
@@ -39,10 +39,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/8064065462",
    "org_type": "local_nonprofit",
@@ -60,7 +58,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0002",
@@ -86,7 +86,7 @@
    "lat": 36.11959,
    "lng": -86.77155,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-383-7190",
    "tags": [
@@ -98,10 +98,8 @@
     "gw"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Outlet store at same address",
    "osm_id": "way/687156318",
    "org_type": "local_nonprofit",
@@ -119,7 +117,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0003",
@@ -145,7 +145,7 @@
    "lat": 35.99933,
    "lng": -86.68974,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-346-1696",
    "tags": [
@@ -158,10 +158,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/6469161781",
    "org_type": "local_nonprofit",
@@ -179,7 +177,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0004",
@@ -205,7 +205,7 @@
    "lat": 36.05071,
    "lng": -86.71515,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-742-4151",
    "tags": [
@@ -218,10 +218,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -238,7 +236,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0005",
@@ -264,7 +264,7 @@
    "lat": 36.19794,
    "lng": -86.61835,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-871-4463",
    "tags": [
@@ -277,10 +277,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/11215980656",
    "org_type": "local_nonprofit",
@@ -298,7 +296,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0006",
@@ -324,7 +324,7 @@
    "lat": 36.30196,
    "lng": -86.69093,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-859-4473",
    "tags": [
@@ -337,10 +337,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Large store; City Cast notes good art & dresses",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -357,7 +355,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0007",
@@ -383,7 +383,7 @@
    "lat": 36.165,
    "lng": -86.51655,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-288-2367",
    "tags": [
@@ -396,10 +396,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -416,7 +414,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0008",
@@ -442,7 +442,7 @@
    "lat": 36.31901,
    "lng": -86.60274,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-346-1808",
    "tags": [
@@ -455,10 +455,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "way/1043293172",
    "org_type": "local_nonprofit",
@@ -476,7 +474,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0009",
@@ -502,7 +502,7 @@
    "lat": 36.38321,
    "lng": -86.46299,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-452-7886",
    "tags": [
@@ -515,10 +515,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/11283500944",
    "org_type": "local_nonprofit",
@@ -536,7 +534,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0010",
@@ -562,7 +562,7 @@
    "lat": 36.46093,
    "lng": -86.66323,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-749-6057",
    "tags": [
@@ -574,10 +574,8 @@
     "gw"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -594,7 +592,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0011",
@@ -620,7 +620,7 @@
    "lat": 36.49573,
    "lng": -86.8776,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-384-4873",
    "tags": [
@@ -633,10 +633,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -653,7 +651,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0012",
@@ -679,7 +679,7 @@
    "lat": 35.93213,
    "lng": -86.88057,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-794-7704",
    "tags": [
@@ -692,10 +692,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Good for name brands (City Cast)",
    "osm_id": "way/1210488011",
    "org_type": "local_nonprofit",
@@ -713,7 +711,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0013",
@@ -739,7 +739,7 @@
    "lat": 35.91763,
    "lng": -86.82946,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-346-1651",
    "tags": [
@@ -752,10 +752,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/12996229858",
    "org_type": "local_nonprofit",
@@ -773,7 +771,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0014",
@@ -799,7 +799,7 @@
    "lat": 35.7721,
    "lng": -86.91438,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-392-7766",
    "tags": [
@@ -812,10 +812,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -832,7 +830,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0015",
@@ -858,7 +858,7 @@
    "lat": 35.59053,
    "lng": -87.05053,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "931-548-3338",
    "tags": [
@@ -871,10 +871,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -891,7 +889,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0016",
@@ -917,7 +917,7 @@
    "lat": 35.78861,
    "lng": -86.39939,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-346-1812",
    "tags": [
@@ -930,10 +930,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/9002743394",
    "org_type": "local_nonprofit",
@@ -951,7 +949,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0017",
@@ -977,7 +977,7 @@
    "lat": 35.85222,
    "lng": -86.39533,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-898-0998",
    "tags": [
@@ -990,10 +990,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -1010,7 +1008,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0018",
@@ -1036,7 +1036,7 @@
    "lat": 35.97781,
    "lng": -86.5134,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-346-1801",
    "tags": [
@@ -1049,10 +1049,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/13829774601",
    "org_type": "local_nonprofit",
@@ -1070,7 +1068,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0019",
@@ -1096,9 +1096,9 @@
    "lat": 36.21509,
    "lng": -86.3282,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
-   "phone": "",
+   "phone": "629-220-8431",
    "tags": [
     "charity",
     "chain"
@@ -1109,10 +1109,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "way/1390850390",
    "org_type": "local_nonprofit",
@@ -1130,7 +1128,10 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0020",
@@ -1156,7 +1157,7 @@
    "lat": 36.06045,
    "lng": -87.37328,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "615-740-9655",
    "tags": [
@@ -1169,10 +1170,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -1189,7 +1188,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0021",
@@ -1215,7 +1216,7 @@
    "lat": 35.48687,
    "lng": -86.46111,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "931-680-6883",
    "tags": [
@@ -1228,10 +1229,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Goodwill Industries of Middle Tennessee: Nashville-based nonprofit with its own board; funds job training.",
@@ -1248,7 +1247,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0022",
@@ -1274,7 +1275,7 @@
    "lat": 35.44735,
    "lng": -86.77802,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "931-359-7484",
    "tags": [
@@ -1286,9 +1287,8 @@
     "gw"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "zip"
    ],
    "notes": "",
@@ -1307,7 +1307,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0023",
@@ -1333,7 +1335,7 @@
    "lat": 36.51646,
    "lng": -87.29881,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "931-920-5490",
    "tags": [
@@ -1346,10 +1348,8 @@
     "atlas"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/14190717147",
    "org_type": "local_nonprofit",
@@ -1367,7 +1367,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0024",
@@ -1451,7 +1453,7 @@
    "lat": 36.62567,
    "lng": -87.3588,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm (chain-wide)",
+   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://giveit2goodwill.org",
    "phone": "931-241-4599",
    "tags": [
@@ -1463,9 +1465,8 @@
     "gw"
    ],
    "source_url": "https://giveit2goodwill.org/locations/category/retail-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "zip"
    ],
    "notes": "",
@@ -1485,7 +1486,9 @@
     "pickup": false,
     "receipt": true,
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0026",
@@ -1542,7 +1545,8 @@
     "pickup": false,
     "receipt": true,
     "notes": "Outlet stores: confirm they take drop-offs before you go."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0027",
@@ -1599,7 +1603,8 @@
     "pickup": false,
     "receipt": true,
     "notes": "Outlet stores: confirm they take drop-offs before you go."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0028",
@@ -1625,7 +1630,7 @@
    "lat": 36.06387,
    "lng": -86.71598,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 12-6pm",
+   "hours": "Mon-Sat 9am-8pm; Sun 12pm-6pm",
    "website": "https://thriftsmart.com",
    "phone": "615-833-8200",
    "tags": [
@@ -1639,7 +1644,7 @@
     "sbt"
    ],
    "source_url": "https://thriftsmart.com/ ; https://thriftshopatlas.com/tennessee/ ; https://styleblueprint.com/everyday/nashville-thrift-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "100% of profits to local charities; strict quality control; color-tag sales",
    "org_type": "local_nonprofit",
@@ -1659,7 +1664,9 @@
     "pickup": true,
     "receipt": null,
     "notes": "Free scheduled pickup. Say a donation is for Safe Haven and families there earn store credit."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0029",
@@ -1685,7 +1692,7 @@
    "lat": 36.30257,
    "lng": -86.68916,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 12-6pm",
+   "hours": "Mon-Sat 9am-8pm; Sun 12pm-6pm",
    "website": "https://thriftsmart.com",
    "phone": "615-833-8200",
    "tags": [
@@ -1698,7 +1705,7 @@
     "closo"
    ],
    "source_url": "https://thriftsmart.com/ ; https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
@@ -1718,7 +1725,9 @@
     "pickup": true,
     "receipt": null,
     "notes": "Free scheduled pickup. Say a donation is for Safe Haven and families there earn store credit."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0030",
@@ -1743,7 +1752,7 @@
    "lat": 36.08913,
    "lng": -86.73091,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-9pm; Sun 11am-6pm",
+   "hours": "Mon-Sat 9am-9pm; Sun 10am-7pm",
    "website": "https://buythrift.com",
    "phone": "615-445-7818",
    "tags": [
@@ -1756,13 +1765,13 @@
     "sbt"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://styleblueprint.com/everyday/nashville-thrift-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Weekly specials & discount days via newsletter; same operator as City Thrift",
    "org_type": "chain_business",
-   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0031",
@@ -1831,7 +1840,7 @@
    "lat": 35.99274,
    "lng": -86.52568,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-9pm; Sun 10am-7pm",
    "website": "https://buythrift.com",
    "phone": "615-751-0054",
    "tags": [
@@ -1843,14 +1852,14 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/13829870501",
    "org_type": "chain_business",
-   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0033",
@@ -1874,7 +1883,7 @@
    "lat": 36.55577,
    "lng": -87.32267,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-9pm; Sun 10am-7pm",
    "website": "https://buythrift.com",
    "phone": "931-645-1816",
    "tags": [
@@ -1887,14 +1896,15 @@
     "clv"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "address",
-    "hours"
+    "address"
    ],
    "notes": "ClarksvilleNow lists 1846",
    "org_type": "chain_business",
-   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear."
+   "org_note": "For-profit chain (Texas Thrift); charity beneficiaries unclear.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0034",
@@ -1918,7 +1928,7 @@
    "lat": 36.29382,
    "lng": -86.69879,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 8am-9pm; Fri-Sat 8am-10pm; Sun 10am-8pm",
    "website": "https://americasthrift.com",
    "phone": "615-647-6681",
    "tags": [
@@ -1929,10 +1939,8 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
@@ -1947,7 +1955,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Donations are credited to a partner charity."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0035",
@@ -1971,7 +1981,7 @@
    "lat": 35.83498,
    "lng": -86.37623,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 8am-9pm; Fri-Sat 8am-10pm; Sun 10am-8pm",
    "website": "https://americasthrift.com",
    "phone": "629-218-0806",
    "tags": [
@@ -1982,10 +1992,8 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
@@ -2000,7 +2008,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Donations are credited to a partner charity."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0036",
@@ -2024,9 +2034,9 @@
    "lat": 36.53829,
    "lng": -87.36721,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 8am-9pm; Fri-Sat 8am-10pm; Sun 10am-8pm",
    "website": "https://americasthrift.com",
-   "phone": "",
+   "phone": "931-614-7467",
    "tags": [
     "chain"
    ],
@@ -2035,10 +2045,8 @@
     "atx"
    ],
    "source_url": "https://menafn.com/1112030395/AMERICAs-THRIFT-STORES-BRINGS-MORE-FINDS-MORE-STYLE-AND-MORE-VALUE-TO-CLARKSVILLE",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Opened Dec 2, 2026 (6th TN store; other TN locations not yet captured)",
    "org_type": "chain_business",
    "org_note": "For-profit chain (mostly private-equity owned); pays partner charities a share for donations.",
@@ -2053,7 +2061,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Donations are credited to a partner charity."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0037",
@@ -2078,7 +2089,7 @@
    "lat": 36.15217,
    "lng": -86.84778,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-7pm; Sun 10am-6pm",
    "website": "https://www.huntsthrift.com",
    "phone": "615-292-1807",
    "tags": [
@@ -2091,14 +2102,14 @@
     "sbt"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://styleblueprint.com/everyday/nashville-thrift-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "$1 days & color-tag sales",
    "osm_id": "way/490529459",
    "org_type": "chain_business",
-   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0038",
@@ -2123,7 +2134,7 @@
    "lat": 36.08796,
    "lng": -86.69437,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-7pm; Sun 10am-6pm",
    "website": "https://www.huntsthrift.com",
    "phone": "615-833-1319",
    "tags": [
@@ -2136,13 +2147,13 @@
     "sbt"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://styleblueprint.com/everyday/nashville-thrift-stores/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "$1 days & color-tag sales",
    "org_type": "chain_business",
-   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service."
+   "org_note": "For-profit chain; buys donated goods collected by The Arc of Davidson County's pickup service.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0039",
@@ -2255,7 +2266,7 @@
    "lat": 35.59132,
    "lng": -87.04015,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-7pm; Sun 10am-6pm",
    "website": "https://www.huntsthrift.com",
    "phone": "931-286-3007",
    "tags": [
@@ -2266,13 +2277,13 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Small local chain."
+   "org_note": "Small local chain.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0042",
@@ -2326,7 +2337,8 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0043",
@@ -2380,7 +2392,8 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0044",
@@ -2434,7 +2447,8 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0045",
@@ -2487,7 +2501,8 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0046",
@@ -2566,7 +2581,7 @@
    "lat": 36.07383,
    "lng": -87.37169,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 9am-5pm",
    "website": "https://www.habitat.org/restore",
    "phone": "615-446-4385",
    "tags": [
@@ -2578,10 +2593,8 @@
     "habitat"
    ],
    "source_url": "https://www.habitat.org/local/restore?zip=37210",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "local_nonprofit",
    "org_note": "Run by the local Habitat affiliate; proceeds build homes in the county.",
@@ -2595,7 +2608,9 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0048",
@@ -2620,7 +2635,7 @@
    "lat": 36.52564,
    "lng": -87.35565,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-5pm",
    "website": "https://www.habitat.org/restore",
    "phone": "931-645-4242",
    "tags": [
@@ -2632,10 +2647,8 @@
     "habitat"
    ],
    "source_url": "https://www.habitat.org/local/restore?zip=37210",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/13516886003",
    "org_type": "local_nonprofit",
@@ -2650,7 +2663,9 @@
     "pickup": true,
     "receipt": true,
     "notes": "Free pickup for large items (ground floor)."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0049",
@@ -2729,7 +2744,7 @@
    "lat": 36.54182,
    "lng": -87.34519,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 8:30am-5pm",
    "website": "https://salvationarmytennessee.org/clarksville/family-store/",
    "phone": "931-553-8494",
    "tags": [
@@ -2742,10 +2757,8 @@
     "clv"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "national_nonprofit",
    "org_note": "The Salvation Army: national nonprofit; stores fund its rehab programs.",
@@ -2761,7 +2774,9 @@
     "pickup": null,
     "receipt": true,
     "notes": ""
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0051",
@@ -2785,7 +2800,7 @@
    "lat": 36.13027,
    "lng": -86.85188,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-8pm; Fri-Sat 10am-9pm; Sun 11am-6pm",
    "website": "https://www.platoscloset.com/location/nashville-tn-white-bridge/",
    "phone": "615-353-5006",
    "tags": [
@@ -2798,10 +2813,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -2813,7 +2826,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0052",
@@ -2837,7 +2852,7 @@
    "lat": 36.05094,
    "lng": -86.65042,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-9pm; Sun 11am-6pm",
    "website": "https://www.platoscloset.com",
    "phone": "615-717-0717",
    "tags": [
@@ -2850,10 +2865,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -2865,7 +2878,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0053",
@@ -2940,7 +2955,7 @@
    "lat": 35.96112,
    "lng": -86.81704,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-8pm; Fri-Sat 10am-9pm; Sun 11am-6pm",
    "website": "https://www.platoscloset.com/location/brentwood-tn-cool-springs/",
    "phone": "615-309-8906",
    "tags": [
@@ -2953,10 +2968,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -2968,7 +2981,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0055",
@@ -2992,7 +3007,7 @@
    "lat": 35.85432,
    "lng": -86.43091,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-8pm; Fri-Sat 10am-9pm; Sun 11am-6pm",
    "website": "https://www.platoscloset.com/location/murfreesboro-tn/",
    "phone": "615-896-8511",
    "tags": [
@@ -3005,10 +3020,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3020,7 +3033,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0056",
@@ -3044,7 +3059,7 @@
    "lat": 36.59189,
    "lng": -87.28724,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-9pm; Sun 11am-8pm",
    "website": "https://shopplatosclosetclarksville.com/",
    "phone": "931-542-9894",
    "tags": [
@@ -3057,10 +3072,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3072,7 +3085,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0057",
@@ -3148,7 +3163,7 @@
    "lat": 36.58407,
    "lng": -87.29944,
    "needs_geocode": false,
-   "hours": "Mon-Fri 11am-7pm; Sat 11am-6pm; Sun closed",
+   "hours": "Mon-Fri 11am-7pm; Sat 11am-6pm",
    "website": "https://clarksvilletn.clothesmentor.com/",
    "phone": "931-802-8665",
    "tags": [
@@ -3161,7 +3176,7 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
@@ -3174,7 +3189,9 @@
      "handbags"
     ],
     "notes": "Pays on the spot."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0059",
@@ -3198,7 +3215,7 @@
    "lat": 35.84958,
    "lng": -86.42563,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-8pm; Sun 1-6pm",
+   "hours": "Mon-Sat 10am-8pm; Sun 12pm-6pm",
    "website": "https://www.uptowncheapskate.com/location/murfreesboro",
    "phone": "615-809-2324",
    "tags": [
@@ -3211,7 +3228,7 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "",
    "osm_id": "node/8562054664",
@@ -3225,7 +3242,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0060",
@@ -3250,7 +3269,7 @@
    "lat": 35.96518,
    "lng": -86.81852,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 1pm-5pm",
    "website": "https://kidtokid.com",
    "phone": "615-309-0903",
    "tags": [
@@ -3262,10 +3281,8 @@
     "yp"
    ],
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3277,7 +3294,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0061",
@@ -3302,7 +3321,7 @@
    "lat": 35.84941,
    "lng": -86.42172,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 12-7pm",
+   "hours": "Mon-Sat 9am-8pm; Sun 12pm-6pm",
    "website": "https://kidtokid.com/location/murfreesboro/",
    "phone": "615-396-0401",
    "tags": [
@@ -3315,7 +3334,7 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
@@ -3328,7 +3347,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0062",
@@ -3353,7 +3374,7 @@
    "lat": 35.96216,
    "lng": -86.81424,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-8pm; Sun 11am-6pm",
    "website": "https://www.onceuponachild.com",
    "phone": "615-790-8081",
    "tags": [
@@ -3366,10 +3387,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3381,7 +3400,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0063",
@@ -3406,7 +3427,7 @@
    "lat": 36.04689,
    "lng": -86.64846,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-8pm; Sun 11am-7pm",
    "website": "https://www.onceuponachild.com",
    "phone": "615-731-7409",
    "tags": [
@@ -3419,10 +3440,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3434,7 +3453,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0064",
@@ -3459,7 +3480,7 @@
    "lat": 35.87096,
    "lng": -86.41391,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-8pm; Sun 11am-6pm",
    "website": "https://www.onceuponachild.com",
    "phone": "615-907-0500",
    "tags": [
@@ -3472,10 +3493,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3487,7 +3506,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0065",
@@ -3512,7 +3533,7 @@
    "lat": 36.58472,
    "lng": -87.29923,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-8pm; Sun 11am-6pm",
    "website": "https://www.onceuponachild.com/locations/clarksville-tn",
    "phone": "931-645-9346",
    "tags": [
@@ -3525,10 +3546,8 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
    "org_note": "For-profit franchise.",
@@ -3540,7 +3559,9 @@
      "baby gear"
     ],
     "notes": "Pays on the spot; store credit is usually worth more."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0066",
@@ -3565,7 +3586,7 @@
    "lat": 36.15094,
    "lng": -86.8047,
    "needs_geocode": false,
-   "hours": "Daily 11am-8pm",
+   "hours": "Mon-Sun 11am-8pm",
    "website": "https://buffaloexchange.com/location/elliston-place-nashville/",
    "phone": "615-327-3415",
    "tags": [
@@ -3578,7 +3599,7 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "",
    "org_type": "chain_business",
@@ -3591,7 +3612,9 @@
      "accessories"
     ],
     "notes": "Pays on the spot; trade credit is worth more than cash."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0067",
@@ -3617,9 +3640,9 @@
    "lat": 36.20508,
    "lng": -86.75789,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 11am-7pm; Sat 10am-6pm; Sun 12pm-5pm",
    "website": "https://instagram.com/lykke_haus_vintage",
-   "phone": "",
+   "phone": "615-621-1185",
    "tags": [
     "curated",
     "multi_vendor"
@@ -3630,14 +3653,16 @@
     "lexy2"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Showroom-style; MCM furniture, glassware, plants",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0068",
@@ -3662,7 +3687,7 @@
    "lat": 36.20381,
    "lng": -86.74092,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sun 11am-7pm",
    "website": "https://www.anacondavintage.com",
    "phone": "615-864-8635",
    "tags": [
@@ -3675,14 +3700,15 @@
     "loc8"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Behind Grimey's; card/Apple Pay only (no cash); outdoor sale racks",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0069",
@@ -3706,9 +3732,9 @@
    "lat": 36.2036,
    "lng": -86.73927,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Wed-Fri 12pm-5pm; Sat 11am-6pm; Sun 12pm-5pm",
+   "website": "https://www.luckystarsvtg.com/",
+   "phone": "615-200-0109",
    "tags": [
     "curated",
     "multi_vendor"
@@ -3718,15 +3744,17 @@
     "lexy2"
    ],
    "source_url": "https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0070",
@@ -3749,7 +3777,7 @@
    "lat": 36.19382,
    "lng": -86.76365,
    "needs_geocode": false,
-   "hours": "Sun 10-6; Mon 11-5; Tue closed; Wed-Fri 11-5; Sat 10-6",
+   "hours": "Mon 11am-5pm; Wed-Fri 11am-5pm; Sat-Sun 10am-6pm",
    "website": "http://cherrypickednashville.com/",
    "phone": "615-578-2879",
    "tags": [
@@ -3761,13 +3789,15 @@
     "lexy2"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0071",
@@ -3835,7 +3865,7 @@
    "lat": 36.22921,
    "lng": -86.72506,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 11am-6pm; Sun 11am-5pm",
    "website": "https://instagram.com/backslidevintage",
    "phone": "615-649-8562",
    "tags": [],
@@ -3846,14 +3876,15 @@
     "loc8"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Cheaper than most EN boutiques",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0073",
@@ -3878,7 +3909,7 @@
    "lat": 36.2292,
    "lng": -86.72506,
    "needs_geocode": false,
-   "hours": "Daily 11am-5pm",
+   "hours": "Thu-Sat 11am-5pm",
    "website": "https://highclasshillbilly.com",
    "phone": "",
    "tags": [
@@ -3890,14 +3921,16 @@
     "opry"
    ],
    "source_url": "https://highclasshillbilly.com/pages/hours-and-location ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "phone",
     "org_type"
    ],
    "notes": "Luxury tier; e.g. $175-$400 statement pieces",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0074",
@@ -3990,7 +4023,8 @@
    "osm_id": "node/6504989052",
    "hours_source": "OpenStreetMap",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0076",
@@ -4015,7 +4049,7 @@
    "lat": 36.21239,
    "lng": -86.73212,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Tue 11am-5pm; Thu-Sat 11am-5pm; Sun 1pm-5pm",
    "website": "",
    "phone": "615-262-7879",
    "tags": [],
@@ -4024,15 +4058,16 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0077",
@@ -4055,7 +4090,7 @@
    "lat": 36.22138,
    "lng": -86.72644,
    "needs_geocode": false,
-   "hours": "Tue-Fri 10am-5pm; Sat-Sun 9am-5pm (Mon unlisted)",
+   "hours": "Tue-Sun 10am-5pm",
    "website": "https://palomavintagegoods.com",
    "phone": "",
    "tags": [
@@ -4067,14 +4102,16 @@
     "sbv"
    ],
    "source_url": "https://palomavintagegoods.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "phone",
     "org_type"
    ],
    "notes": "Moved: store site gives 4106 Gallatin Pike (older guide: 3109)",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0078",
@@ -4098,9 +4135,9 @@
    "lat": 36.20521,
    "lng": -86.73757,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Wed-Sat 10am-5pm; Sun 12pm-5pm",
    "website": "https://www.torresvintage.com",
-   "phone": "",
+   "phone": "615-621-2187",
    "tags": [
     "curated"
    ],
@@ -4110,14 +4147,16 @@
     "lexy1"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0079",
@@ -4144,7 +4183,7 @@
    "needs_geocode": false,
    "hours": "",
    "website": "https://theboweryvault.com",
-   "phone": "",
+   "phone": "615-730-5024",
    "tags": [
     "curated",
     "live_music"
@@ -4155,14 +4194,16 @@
     "opry"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0080",
@@ -4189,7 +4230,7 @@
    "needs_geocode": false,
    "hours": "Mon 11-5; Tue-Wed closed; Thu-Sat 11-5; Sun 12-5",
    "website": "https://www.musiccityvtg.com",
-   "phone": "",
+   "phone": "615-915-4123",
    "tags": [
     "curated"
    ],
@@ -4199,13 +4240,14 @@
     "lexy1"
    ],
    "source_url": "https://www.musiccityvtg.com/pages/visit-us-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "Address/hours from store site",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0081",
@@ -4228,7 +4270,7 @@
    "lat": 36.17411,
    "lng": -86.75107,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Wed-Sat 12pm-6pm; Sun 12pm-5pm",
    "website": "http://elliemonster.com",
    "phone": "615-295-6248",
    "tags": [],
@@ -4238,14 +4280,15 @@
     "opry"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://www.opry.com/story/explore-east-nashville-s-vintage-clothing-trail",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0082",
@@ -4270,8 +4313,8 @@
    "lat": 36.17411,
    "lng": -86.75107,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Thu 12pm-5pm; Fri-Sat 12pm-5:30pm; Sun 12pm-5pm",
+   "website": "http://www.rustyrats.com/",
    "phone": "615-797-8834",
    "tags": [],
    "approx_drive_min_est": 15,
@@ -4279,15 +4322,16 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0083",
@@ -4313,7 +4357,7 @@
    "lat": 36.19215,
    "lng": -86.74474,
    "needs_geocode": false,
-   "hours": "Mon-Sat 11am-7pm; Sun 12-5pm",
+   "hours": "Mon-Sat 11am-7pm; Sun 12pm-5pm",
    "website": "https://blackshagvintage.com",
    "phone": "615-626-1606",
    "tags": [
@@ -4325,13 +4369,15 @@
     "vandy"
    ],
    "source_url": "https://blackshagvintage.com/pages/flagship ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "Highest price tier; jeans often $100+; in a 1930s firehouse",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0084",
@@ -4397,7 +4443,7 @@
    "lat": 36.18227,
    "lng": -86.74909,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 11am-6pm; Sun 12pm-4pm",
    "website": "https://www.starstruckvintage.com",
    "phone": "615-679-9675",
    "tags": [
@@ -4410,14 +4456,15 @@
     "lexy1"
    ],
    "source_url": "https://www.starstruckvintage.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "1920s-80s; address confirmed on store site",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0086",
@@ -4444,7 +4491,7 @@
    "needs_geocode": false,
    "hours": "Mon & Wed-Sat 12-6pm; Sun 12-5pm; Tue by appointment",
    "website": "https://goodbuygirlsnashville.com",
-   "phone": "",
+   "phone": "615-281-9447",
    "tags": [
     "curated"
    ],
@@ -4455,14 +4502,15 @@
     "lexy1"
    ],
    "source_url": "https://www.tnvacation.com/local/nashville-goodbuy-girls ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "phone",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0087",
@@ -4487,7 +4535,7 @@
    "lat": 36.17732,
    "lng": -86.74918,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 11am-5pm; Fri 11am-6pm; Sat 10am-6pm; Sun 10am-5pm",
    "website": "",
    "phone": "",
    "tags": [
@@ -4498,9 +4546,8 @@
     "lexy2"
    ],
    "source_url": "https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-secondhand-guide-part-ii/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
@@ -4515,7 +4562,9 @@
      "shoes"
     ],
     "notes": "Call ahead for buying hours."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0088",
@@ -4540,7 +4589,7 @@
    "lat": 36.17855,
    "lng": -86.75078,
    "needs_geocode": false,
-   "hours": "Daily 11am-7pm; Tue closed",
+   "hours": "Mon 11am-7pm; Wed-Sun 11am-7pm",
    "website": "https://hipzipper.com",
    "phone": "615-228-1942",
    "tags": [
@@ -4553,13 +4602,15 @@
     "lexy1"
    ],
    "source_url": "https://hipzipper.com/ ; https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville ; https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "Oldest all-vintage shop in Nashville (since 1999)",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0089",
@@ -4583,7 +4634,7 @@
    "lat": 36.18438,
    "lng": -86.75458,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 11am-7pm; Sun 11am-5pm",
    "website": "",
    "phone": "",
    "tags": [
@@ -4594,15 +4645,16 @@
     "lexy1"
    ],
    "source_url": "https://lexysilverstein.com/blog/lex-in-the-city-east-nashville-second-hand-thrift-guide/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0090",
@@ -4624,24 +4676,26 @@
    "lat": 36.18231,
    "lng": -86.74892,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 8am-8pm; Sat 9am-6pm; Sun 10am-5pm",
    "website": "http://www.lhnashville.com",
-   "phone": "",
+   "phone": "615-915-1354",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
     "paste"
    ],
    "source_url": "https://www.pastemagazine.com/style/vintage/4-of-the-best-vintage-stores-in-east-nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "org_type"
    ],
    "notes": "Vintage + salon; confirm still selling vintage",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0091",
@@ -4707,7 +4761,7 @@
    "lat": 36.1699,
    "lng": -86.67349,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sun 11am-7pm",
    "website": "",
    "phone": "615-200-8770",
    "tags": [],
@@ -4716,15 +4770,16 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0093",
@@ -4766,7 +4821,8 @@
    ],
    "notes": "Higher-end brands",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0094",
@@ -4830,7 +4886,7 @@
    "lat": 36.26658,
    "lng": -86.75697,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 12pm-5pm",
    "website": "https://pinkglitter.org",
    "phone": "615-358-7465",
    "tags": [
@@ -4842,10 +4898,8 @@
     "loc8"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Supports cancer patients",
    "org_type": "local_nonprofit",
    "org_note": "Nonprofit thrift supporting cancer patients.",
@@ -4858,7 +4912,9 @@
     "pickup": null,
     "receipt": null,
     "notes": ""
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0096",
@@ -4880,8 +4936,8 @@
    "lat": 36.17625,
    "lng": -86.75,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 11am-6pm; Sun 12pm-5pm",
+   "website": "http://www.fannyshouseofmusic.com/",
    "phone": "615-750-5746",
    "tags": [
     "curated"
@@ -4891,16 +4947,17 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
-    "website",
     "org_type"
    ],
    "notes": "Vintage & new guitars/gear",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0097",
@@ -4923,7 +4980,7 @@
    "lat": 36.24824,
    "lng": -86.64211,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Fri-Sun 12pm-5pm",
    "website": "https://instagram.com/livetruevintage",
    "phone": "615-578-0527",
    "tags": [],
@@ -4933,15 +4990,16 @@
     "loc8"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "status",
     "org_type"
    ],
    "notes": "Former Gallatin Rd location permanently closed (Nashville Guru); confirm Old Hickory shop open",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0098",
@@ -4964,7 +5022,7 @@
    "lat": 36.16079,
    "lng": -86.78036,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-10pm; Fri-Sat 10am-11pm; Sun 10am-10pm",
    "website": "https://garagesalevintage.com/nashville-1",
    "phone": "615-891-7635",
    "tags": [
@@ -4977,14 +5035,15 @@
     "atlas"
    ],
    "source_url": "https://www.garagesalevintage.com/nashville-1 ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Fifth + Broadway complex; address confirmed on store site",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0099",
@@ -5012,7 +5071,7 @@
    "lat": 36.13164,
    "lng": -86.7789,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 11am-6pm",
    "website": "https://instagram.com/starlandemporium",
    "phone": "629-777-7827",
    "tags": [
@@ -5026,15 +5085,16 @@
     "nguru_starland"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://nashvilleguru.com/businesses/starland-vintage-unusual",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "phone",
     "org_type"
    ],
    "notes": "Address confirmed (Nashville Guru, Nivessa). Coords from same-address listing. Alt phone 615-292-1958. Clothing mostly $30+, novelties cheap",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0100",
@@ -5057,7 +5117,7 @@
    "lat": 36.12705,
    "lng": -86.78912,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 12pm-6pm; Sun 1pm-5pm",
    "website": "https://instagram.com/savantvintage",
    "phone": "615-385-0856",
    "tags": [
@@ -5070,14 +5130,15 @@
     "vandy"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Steep prices",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0101",
@@ -5101,7 +5162,7 @@
    "lat": 36.12418,
    "lng": -86.77648,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Wed-Fri 10am-5pm; Sat 10am-3pm",
    "website": "https://patinaandco.com",
    "phone": "615-582-8819",
    "tags": [
@@ -5112,15 +5173,16 @@
     "sbv"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "European wood furniture",
    "phone_source": "website",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0102",
@@ -5146,7 +5208,7 @@
    "lat": 36.10633,
    "lng": -86.76515,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-6pm; Sun 12-6pm",
+   "hours": "Mon-Sat 10am-6pm; Sun 12pm-6pm",
    "website": "https://gaslampantiques.com",
    "phone": "615-297-2224",
    "tags": [
@@ -5159,14 +5221,16 @@
     "sbv"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "",
    "osm_id": "node/6315018530",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0103",
@@ -5192,7 +5256,7 @@
    "lat": 36.10613,
    "lng": -86.76536,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-6pm; Sun 12-6pm",
+   "hours": "Mon-Sat 10am-6pm; Sun 12pm-6pm",
    "website": "https://gaslampantiques.com",
    "phone": "615-292-2250",
    "tags": [
@@ -5205,14 +5269,16 @@
     "sbv"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "",
    "osm_id": "node/6315018530",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0104",
@@ -5236,9 +5302,9 @@
    "lat": 36.11325,
    "lng": -86.75424,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 9am-6pm; Sat 8am-6pm; Sun 10am-6pm",
    "website": "https://southeasternsalvage.com",
-   "phone": "",
+   "phone": "615-244-1001",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
@@ -5246,15 +5312,17 @@
     "atlas"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "org_type"
    ],
    "notes": "Mostly surplus/closeout; included as salvage",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0105",
@@ -5279,7 +5347,7 @@
    "lat": 36.21853,
    "lng": -86.69564,
    "needs_geocode": false,
-   "hours": "Wed-Sun 10am-4pm; Mon-Tue closed",
+   "hours": "Wed-Sun 10am-4pm",
    "website": "https://dashwoodtn.com",
    "phone": "615-712-7091",
    "tags": [
@@ -5291,14 +5359,16 @@
     "sbv"
    ],
    "source_url": "https://dashwoodtn.com ; https://styleblueprint.com/everyday/nashville-vintage-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "phone",
     "org_type"
    ],
    "notes": "MCM furniture",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0106",
@@ -5322,7 +5392,7 @@
    "lat": 36.21853,
    "lng": -86.69564,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon 10am-5pm; Wed-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://musicvalleyantiques.com",
    "phone": "615-557-6560",
    "tags": [
@@ -5334,14 +5404,15 @@
     "trail"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-vintage-stores/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "~50 booths near Opry",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0107",
@@ -5365,24 +5436,26 @@
    "lat": 36.21853,
    "lng": -86.69564,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 11am-5pm; Fri-Sat 10am-7pm; Sun 10am-3pm",
    "website": "https://facebook.com/wickedolliesvintage",
-   "phone": "",
+   "phone": "618-980-5015",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "address",
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0108",
@@ -5407,24 +5480,26 @@
    "lat": 36.21853,
    "lng": -86.69564,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 10am-7pm; Sat 9am-6pm; Sun 11am-5pm",
    "website": "https://vinterestantiques.com",
-   "phone": "",
+   "phone": "615-915-4015",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "address",
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0109",
@@ -5449,24 +5524,26 @@
    "lat": 36.17549,
    "lng": -86.78772,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 12pm-4pm",
    "website": "https://www.btsnpieces.com",
-   "phone": "",
+   "phone": "615-499-4028",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "address",
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0110",
@@ -5490,9 +5567,9 @@
    "lat": 36.15212,
    "lng": -86.84606,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon 10am-5:30pm; Fri-Sat 10am-5:30pm; Sun 11am-5:30pm",
    "website": "https://coolstuffweirdthings.com",
-   "phone": "",
+   "phone": "615-460-1112",
    "tags": [
     "curated"
    ],
@@ -5501,15 +5578,17 @@
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "osm_id": "way/490437412",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0111",
@@ -5577,14 +5656,14 @@
    "needs_geocode": false,
    "hours": "",
    "website": "https://facebook.com/Uniquethriftnashville",
-   "phone": "",
+   "phone": "615-460-0022",
    "tags": [],
    "approx_drive_min_est": 15,
    "source": [
     "greenm"
    ],
    "source_url": "https://www.greenmatters.com/style/thrift-stores-nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
@@ -5592,7 +5671,8 @@
    "notes": "",
    "osm_id": "way/490437416",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0113",
@@ -5618,9 +5698,9 @@
    "lat": 36.15532,
    "lng": -86.84785,
    "needs_geocode": false,
-   "hours": "Tue-Fri 10am-4pm; Sat 10am-1pm; Sun-Mon closed",
+   "hours": "Tue 10am-4pm; Wed-Fri 10am-2pm; Sat 10am-1pm",
    "website": "https://thisnthatnashville.com",
-   "phone": "",
+   "phone": "615-292-4032",
    "tags": [
     "charity"
    ],
@@ -5630,7 +5710,7 @@
     "greenm"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/ ; https://www.greenmatters.com/style/thrift-stores-nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [],
    "notes": "Volunteer-run; biggest restock Tuesdays (line before open)",
    "osm_id": "node/4796898645",
@@ -5643,7 +5723,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Clean, undamaged clothing for all ages."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0114",
@@ -5669,7 +5752,7 @@
    "needs_geocode": false,
    "hours": "Mon-Sat 9am-5pm; Sun closed",
    "website": "https://osdtn.org/thrift-store/",
-   "phone": "",
+   "phone": "615-248-2447",
    "tags": [
     "charity"
    ],
@@ -5678,7 +5761,7 @@
     "sbt"
    ],
    "source_url": "https://styleblueprint.com/everyday/nashville-thrift-stores/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
@@ -5694,7 +5777,8 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "phone_source": "Google"
   },
   {
    "id": "tn-0115",
@@ -5798,8 +5882,8 @@
    "lat": 36.20904,
    "lng": -86.8392,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Wed-Sat 8am-2:30pm",
+   "website": "http://youthaboutbusiness.org/",
    "phone": "615-299-9226",
    "tags": [],
    "approx_drive_min_est": 15,
@@ -5807,15 +5891,16 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0118",
@@ -6009,7 +6094,7 @@
    "lat": 36.1092,
    "lng": -86.81493,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-5pm; Sun closed",
+   "hours": "Mon-Sat 10am-5pm",
    "website": "https://shopdesignerfinds.com",
    "phone": "615-279-1994",
    "tags": [
@@ -6021,7 +6106,7 @@
     "atlas"
    ],
    "source_url": "https://shopdesignerfinds.com/ ; https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
@@ -6036,7 +6121,9 @@
      "handbags"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0123",
@@ -6113,9 +6200,9 @@
    "lat": 36.10943,
    "lng": -86.81539,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-5pm; Fri-Sat 10am-6pm",
    "website": "https://www.store5a.com",
-   "phone": "",
+   "phone": "615-610-7656",
    "tags": [
     "curated",
     "buys_clothes"
@@ -6125,9 +6212,8 @@
     "notes"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
@@ -6142,7 +6228,10 @@
      "handbags"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0125",
@@ -6164,7 +6253,7 @@
    "lat": 36.1094,
    "lng": -86.81373,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 8am-5:30pm; Sat 10am-4pm",
    "website": "",
    "phone": "615-383-9558",
    "tags": [],
@@ -6173,9 +6262,8 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
@@ -6188,7 +6276,9 @@
      "clothing"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0126",
@@ -6263,8 +6353,8 @@
    "lat": 36.15159,
    "lng": -86.77918,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 10am-5pm",
+   "website": "http://www.cartervintage.com/",
    "phone": "615-915-1851",
    "tags": [
     "curated"
@@ -6274,15 +6364,16 @@
     "loc8"
    ],
    "source_url": "https://www.loc8nearme.com/tennessee/nashville/used-vintage-and-consignment/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0128",
@@ -6305,7 +6396,7 @@
    "lat": 36.15247,
    "lng": -86.80609,
    "needs_geocode": false,
-   "hours": "Seasonal (open ~twice a year)",
+   "hours": "Mon 10am-4pm; Tue 10am-1:30pm; Wed-Sat 10am-4pm",
    "website": "https://ladiesofcharitynashville.org",
    "phone": "615-327-3453",
    "tags": [
@@ -6318,10 +6409,8 @@
     "citycast"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://nashville.citycast.fm/best/thrift-stores-nashville",
-   "last_verified": "2026-12-13",
-   "uncertain_fields": [
-    "hours"
-   ],
+   "last_verified": "2026-12-15",
+   "uncertain_fields": [],
    "notes": "Funds emergency assistance",
    "org_type": "local_nonprofit",
    "org_note": "Ladies of Charity Nashville: funds its emergency assistance office.",
@@ -6333,7 +6422,9 @@
     "pickup": null,
     "receipt": null,
     "notes": ""
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0129",
@@ -6407,7 +6498,7 @@
    "needs_geocode": false,
    "hours": "Weekends 11am-5pm",
    "website": "https://instagram.com/hillsborovintagemarket",
-   "phone": "",
+   "phone": "615-298-2079",
    "tags": [
     "multi_vendor",
     "recurring_popup"
@@ -6418,14 +6509,16 @@
     "vandy"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://vanderbilthustler.com/2023/12/17/a-vanderbilt-students-guide-to-thrifting-treasures-in-music-city/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
    ],
    "notes": "Prices negotiable",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0131",
@@ -6493,7 +6586,7 @@
    "lat": 36.25901,
    "lng": -86.71283,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-1pm",
    "website": "https://www.acsgreaternashville.com",
    "phone": "615-860-6001",
    "tags": [
@@ -6505,9 +6598,8 @@
     "closo"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
@@ -6521,7 +6613,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0133",
@@ -6544,7 +6638,7 @@
    "lat": 36.31457,
    "lng": -86.712,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-4pm",
    "website": "http://goodlettsvillehelpcenter.com",
    "phone": "615-859-8895",
    "tags": [
@@ -6555,9 +6649,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Goodlettsville Help Center",
@@ -6571,7 +6664,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0134",
@@ -6614,7 +6709,8 @@
    "notes": "",
    "hours_source": "website",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0135",
@@ -6638,7 +6734,7 @@
    "lat": 36.32457,
    "lng": -86.71358,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 10am-5pm; Sat 10am-6pm; Sun 11am-6pm",
    "website": "https://goodlettsvilleantiquemall.net",
    "phone": "615-859-7002",
    "tags": [
@@ -6649,14 +6745,15 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0136",
@@ -6680,7 +6777,7 @@
    "lng": -86.70234,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "http://www.f-keepers.com/",
    "phone": "615-851-5915",
    "tags": [],
    "approx_drive_min_est": 20,
@@ -6688,10 +6785,9 @@
     "yp"
    ],
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -6704,7 +6800,8 @@
      "home"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "website_source": "Google"
   },
   {
    "id": "tn-0137",
@@ -6729,8 +6826,8 @@
    "lat": 36.30295,
    "lng": -86.62235,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Fri 10am-5pm; Sat 10am-3pm",
+   "website": "http://www.facebook.com/hsathriftstore",
    "phone": "615-824-5652",
    "tags": [
     "charity"
@@ -6741,10 +6838,8 @@
     "clh"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://citylifestyle.com/articles/repurposing-and-reuse-in-the-city-by-the-lake",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -6758,7 +6853,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0138",
@@ -6929,7 +7027,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0142",
@@ -6953,7 +7052,7 @@
    "lat": 36.39249,
    "lng": -86.45055,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 8am-3pm",
    "website": "https://gallatincares.org",
    "phone": "615-452-5732",
    "tags": [
@@ -6964,9 +7063,8 @@
     "clh"
    ],
    "source_url": "https://citylifestyle.com/articles/repurposing-and-reuse-in-the-city-by-the-lake",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
@@ -6980,7 +7078,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0143",
@@ -7003,7 +7103,7 @@
    "lat": 36.38833,
    "lng": -86.44705,
    "needs_geocode": false,
-   "hours": "Mon-Fri 10am-6pm",
+   "hours": "Mon-Fri 10am-6pm; Sat 10am-5pm",
    "website": "http://secretgardenkids.blogspot.com",
    "phone": "615-206-0027",
    "tags": [],
@@ -7012,14 +7112,16 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0144",
@@ -7041,8 +7143,8 @@
    "lat": 36.37254,
    "lng": -86.48091,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 10am-5pm",
+   "website": "http://www.upanddowncloset.com/",
    "phone": "615-264-6569",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -7050,16 +7152,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0145",
@@ -7081,8 +7184,8 @@
    "lat": 36.46915,
    "lng": -86.65789,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue-Wed 11am-7pm; Thu 11am-6pm; Fri 11am-5pm; Sat 11am-3pm",
+   "website": "https://www.facebook.com/groups/220425221319984/?ref=share",
    "phone": "615-672-1552",
    "tags": [],
    "approx_drive_min_est": 30,
@@ -7090,10 +7193,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -7105,7 +7206,10 @@
      "clothing"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0146",
@@ -7127,7 +7231,7 @@
    "lat": 36.46624,
    "lng": -86.65701,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue 10am-5pm; Wed 10am-4pm; Thu-Sat 10am-5pm",
    "website": "",
    "phone": "615-334-6145",
    "tags": [],
@@ -7136,9 +7240,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
@@ -7151,7 +7254,9 @@
      "clothing"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0147",
@@ -7174,8 +7279,8 @@
    "lat": 36.46842,
    "lng": -86.69186,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue 9am-4pm; Thu-Fri 9am-4pm; Sat 9am-3pm",
+   "website": "https://www.facebook.com/share/18h7ThVr6N/?mibextid=wwXIfr",
    "phone": "615-672-0298",
    "tags": [
     "charity"
@@ -7185,10 +7290,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -7202,7 +7305,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0148",
@@ -7385,8 +7491,8 @@
    "lat": 36.5066,
    "lng": -86.8853,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue-Sat 10am-3pm",
+   "website": "https://m.facebook.com/profile.php/?id=100057334754810",
    "phone": "615-384-1465",
    "tags": [
     "charity"
@@ -7396,11 +7502,9 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -7414,7 +7518,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0153",
@@ -7438,7 +7545,7 @@
    "lng": -86.88509,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "https://www.facebook.com/share/17yxnr6Anp/",
    "phone": "",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -7446,16 +7553,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "phone",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "website_source": "Google"
   },
   {
    "id": "tn-0154",
@@ -7478,8 +7586,8 @@
    "lat": 36.50822,
    "lng": -86.88508,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Fri 11am-7pm; Sat 10am-6pm; Sun 10am-3pm",
+   "website": "https://www.facebook.com/share/199d2C7Aa5/",
    "phone": "615-943-7819",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -7487,14 +7595,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0155",
@@ -7517,8 +7627,8 @@
    "lat": 36.50676,
    "lng": -86.88546,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 9am-5pm",
+   "website": "https://pappysknivesandantiques.com/",
    "phone": "615-667-1850",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -7526,14 +7636,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0156",
@@ -7641,7 +7753,7 @@
    "lat": 36.22013,
    "lng": -86.51537,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm",
    "website": "",
    "phone": "615-553-4627",
    "tags": [],
@@ -7650,15 +7762,16 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0159",
@@ -7682,7 +7795,7 @@
    "lng": -86.51496,
    "needs_geocode": false,
    "hours": "Mon-Fri 8:30am-12:30pm",
-   "website": "",
+   "website": "http://www.mtjuliethelpcenter.org/",
    "phone": "615-754-4357",
    "tags": [
     "charity"
@@ -7692,10 +7805,9 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -7711,7 +7823,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "website_source": "Google"
   },
   {
    "id": "tn-0160",
@@ -7781,8 +7895,8 @@
    "lat": 36.23088,
    "lng": -86.52674,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue-Sat 11am-5pm",
+   "website": "http://www.facebook.com/pages/Memories-Consignment-Shop/1419382881619029",
    "phone": "615-290-3887",
    "tags": [],
    "approx_drive_min_est": 25,
@@ -7790,10 +7904,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -7806,7 +7918,10 @@
      "furniture"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0162",
@@ -7878,7 +7993,7 @@
    "lat": 36.231,
    "lng": -86.52295,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Thu 10am-5pm; Fri-Sat 10am-6pm; Sun 12pm-6pm",
    "website": "",
    "phone": "615-613-2800",
    "tags": [
@@ -7890,14 +8005,15 @@
     "cl"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://citylifestyle.com/articles/the-unique-antique",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Also sells local honey",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0164",
@@ -7925,23 +8041,23 @@
    "needs_geocode": false,
    "hours": "",
    "website": "",
-   "phone": "",
+   "phone": "615-944-4669",
    "tags": [],
    "approx_drive_min_est": 25,
    "source": [
     "cl"
    ],
    "source_url": "https://citylifestyle.com/articles/the-unique-antique",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "phone",
     "zip",
     "org_type"
    ],
    "notes": "MCM furniture",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0165",
@@ -7961,13 +8077,13 @@
    "address": "421 E Main St",
    "city": "Mt. Juliet",
    "state": "TN",
-   "zip": "",
+   "zip": "37122",
    "lat": 36.20207,
    "lng": -86.52649,
    "needs_geocode": false,
    "hours": "By reservation",
-   "website": "",
-   "phone": "",
+   "website": "http://gargoylesfrenchdecor.com/",
+   "phone": "630-460-4097",
    "tags": [
     "appointment"
    ],
@@ -7976,7 +8092,7 @@
     "cl"
    ],
    "source_url": "https://citylifestyle.com/articles/the-unique-antique",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "address",
     "hours",
@@ -7984,7 +8100,10 @@
    ],
    "notes": "French imports; warehouse by reservation; city on address unconfirmed",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0166",
@@ -8008,9 +8127,9 @@
    "lat": 36.21947,
    "lng": -86.57056,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 12pm-4pm",
+   "website": "https://the-basement-marketplace-copy.square.site/s/shop",
+   "phone": "615-754-9500",
    "tags": [
     "multi_vendor"
    ],
@@ -8019,15 +8138,18 @@
     "cl"
    ],
    "source_url": "https://citylifestyle.com/articles/the-unique-antique",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "org_type"
    ],
    "notes": "Mix of artisan + vendor finds",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0167",
@@ -8050,8 +8172,8 @@
    "lat": 36.21134,
    "lng": -86.28972,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 9am-5pm",
+   "website": "https://havenhousethriftstores.com/locations/thrift-store-lebanon-tn/",
    "phone": "615-965-2548",
    "tags": [
     "charity"
@@ -8061,11 +8183,9 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "tags",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -8079,7 +8199,10 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0168",
@@ -8143,7 +8266,7 @@
    "lat": 36.20901,
    "lng": -86.29079,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://antiqueson231.com",
    "phone": "615-516-3777",
    "tags": [
@@ -8154,15 +8277,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0170",
@@ -8186,7 +8310,7 @@
    "lat": 36.09546,
    "lng": -86.33495,
    "needs_geocode": false,
-   "hours": "Weekends; Sat from midnight, Sun until afternoon",
+   "hours": "Sun 8am-4pm",
    "website": "",
    "phone": "",
    "tags": [
@@ -8198,16 +8322,17 @@
     "unearth"
    ],
    "source_url": "https://unearththevoyage.com/this-lebanon-tennessee-flea-market-opens-at-midnight-and-is-worth-the-weekend-drive-fbd7c603/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "phone",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0171",
@@ -8233,7 +8358,7 @@
    "lat": 35.89324,
    "lng": -86.87318,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 9am-6pm",
    "website": "https://graceworkstn.org",
    "phone": "615-794-9055",
    "tags": [
@@ -8247,10 +8372,9 @@
     "closo"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/ ; https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "address",
-    "hours"
+    "address"
    ],
    "notes": "Half price 2nd Saturday monthly; 'influencer's closet' section",
    "org_type": "local_nonprofit",
@@ -8268,7 +8392,9 @@
     "pickup": true,
     "receipt": null,
     "notes": "Good or excellent condition only. Free pickup in Williamson County for large items. Never leave items outside."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0172",
@@ -8382,7 +8508,7 @@
    "lat": 35.92355,
    "lng": -86.86586,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://thefranklinantiquemall.com",
    "phone": "615-790-8593",
    "tags": [
@@ -8394,14 +8520,16 @@
     "vf"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "60+ dealers in old ice house",
    "osm_id": "node/12697401488",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0175",
@@ -8426,7 +8554,7 @@
    "lat": 35.92616,
    "lng": -86.86789,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "",
    "phone": "615-791-5846",
    "tags": [
@@ -8438,15 +8566,16 @@
     "trail"
    ],
    "source_url": "https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0176",
@@ -8471,9 +8600,9 @@
    "lat": 35.93248,
    "lng": -86.86054,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-7pm; Sun 11am-6pm",
    "website": "https://instagram.com/thefindfranklin",
-   "phone": "",
+   "phone": "615-478-9061",
    "tags": [
     "curated"
    ],
@@ -8483,14 +8612,16 @@
     "vf"
    ],
    "source_url": "https://notesonnashville.com/things-to-do/shopping/retro-vintage-boutiques-thrift-shops/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0177",
@@ -8514,8 +8645,8 @@
    "lat": 35.95365,
    "lng": -86.6703,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue-Sat 10am-5pm; Sun 1pm-5pm",
+   "website": "http://thevillageantiques.antiquetrail.com/",
    "phone": "615-776-1200",
    "tags": [],
    "approx_drive_min_est": 25,
@@ -8524,15 +8655,16 @@
     "vf"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/ ; https://visitfranklin.com/blog/the-best-thrift-stores-vintage-shops-in-franklin-tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0178",
@@ -8594,8 +8726,8 @@
    "lat": 35.75177,
    "lng": -86.9265,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 10am-5pm",
+   "website": "https://www.facebook.com/likenewusedfurnitureandmore/",
    "phone": "931-486-9943",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -8603,15 +8735,16 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0180",
@@ -8674,7 +8807,7 @@
    "lat": 35.75152,
    "lng": -86.92811,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-5pm; Sun 1-5pm",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://springhillantiquemall.com",
    "phone": "931-489-0022",
    "tags": [
@@ -8686,14 +8819,15 @@
     "trail"
    ],
    "source_url": "https://springhillantiquemall.com ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "Sun hours inferred from site",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0182",
@@ -8756,7 +8890,7 @@
    "lat": 35.63983,
    "lng": -87.01393,
    "needs_geocode": false,
-   "hours": "Mon-Wed 10-5; Thu 10-6; Fri 10-5; Sat 10-4",
+   "hours": "Mon-Wed 10am-5pm; Thu 10am-6pm; Fri 10am-5pm; Sat 10am-4pm",
    "website": "http://www.thriftlove.org/",
    "phone": "931-374-6754",
    "tags": [
@@ -8767,7 +8901,7 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "tags",
     "org_type"
@@ -8783,7 +8917,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0184",
@@ -8805,7 +8941,7 @@
    "lat": 35.59286,
    "lng": -87.03843,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Fri 10am-5pm; Sat 10am-2pm",
    "website": "http://familycenter.org/",
    "phone": "931-398-5658",
    "tags": [
@@ -8816,9 +8952,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
@@ -8832,7 +8967,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0185",
@@ -8947,7 +9084,7 @@
    "lat": 35.62663,
    "lng": -87.03889,
    "needs_geocode": false,
-   "hours": "Tue-Sat 10am-5pm; Sun 11am-5pm; Mon by appt",
+   "hours": "Tue-Sat 10am-5pm; Sun 11am-5pm",
    "website": "https://columbiaantiquemarketplace.com",
    "phone": "931-982-6400",
    "tags": [
@@ -8959,14 +9096,15 @@
     "trail"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0188",
@@ -8988,7 +9126,7 @@
    "lat": 35.6244,
    "lng": -87.03257,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm",
    "website": "",
    "phone": "931-548-2333",
    "tags": [],
@@ -8997,15 +9135,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0189",
@@ -9027,7 +9166,7 @@
    "lat": 35.71632,
    "lng": -86.99435,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Thu-Sat 10am-5pm; Sun 1pm-5pm",
    "website": "https://cartercreekstationantiques.com",
    "phone": "931-486-0405",
    "tags": [],
@@ -9036,14 +9175,15 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0190",
@@ -9067,7 +9207,7 @@
    "lat": 35.83666,
    "lng": -86.37558,
    "needs_geocode": false,
-   "hours": "Tue-Sat 9am-7pm; Sun 11am-5pm; Mon closed",
+   "hours": "Tue-Sat 9am-7pm; Sun 11am-5pm",
    "website": "https://steeredstraightthriftstore.org/",
    "phone": "615-896-5730",
    "tags": [
@@ -9078,7 +9218,7 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
@@ -9093,7 +9233,9 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0191",
@@ -9118,7 +9260,7 @@
    "needs_geocode": false,
    "hours": "Tue-Sun 9am-6pm",
    "website": "https://steeredstraightthriftstore.org/",
-   "phone": "",
+   "phone": "615-896-5730",
    "tags": [
     "charity"
    ],
@@ -9127,9 +9269,8 @@
     "closo"
    ],
    "source_url": "https://closo.co/tools/registry/places/thrift-stores/in/tn/madison",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "phone",
     "org_type"
    ],
    "notes": "",
@@ -9145,7 +9286,8 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "phone_source": "Google"
   },
   {
    "id": "tn-0192",
@@ -9194,7 +9336,8 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0193",
@@ -9217,8 +9360,8 @@
    "lat": 35.84026,
    "lng": -86.38837,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 9am-7pm; Sun 1pm-5pm",
+   "website": "https://www.facebook.com/outreachthriftstore",
    "phone": "615-849-8278",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -9226,10 +9369,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
@@ -9243,7 +9384,10 @@
     "pickup": false,
     "receipt": null,
     "notes": "Donate in person during store hours, or at their drop boxes."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0194",
@@ -9315,8 +9459,8 @@
    "lat": 35.83382,
    "lng": -86.37647,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Wed 9am-4:30pm; Fri-Sat 9am-4:30pm",
+   "website": "https://m.facebook.com/profile.php?id=100089532699738&name=xhp_nt__fb__action__open_user",
    "phone": "615-617-3621",
    "tags": [],
    "approx_drive_min_est": 35,
@@ -9324,14 +9468,16 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0196",
@@ -9380,7 +9526,8 @@
      "collectibles"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0197",
@@ -9445,7 +9592,7 @@
    "lat": 35.83254,
    "lng": -86.39673,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-5:30pm; Sun 1-5:30pm",
+   "hours": "Mon-Sat 10am-5:30pm; Sun 1pm-5:30pm",
    "website": "https://foursistersantiques.com",
    "phone": "615-624-7285",
    "tags": [
@@ -9457,13 +9604,15 @@
     "trail"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/ ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0199",
@@ -9528,7 +9677,7 @@
    "lat": 35.84477,
    "lng": -86.45981,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 10am-5pm",
    "website": "https://reinvintagehome.com",
    "phone": "615-617-5632",
    "tags": [],
@@ -9537,14 +9686,15 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0201",
@@ -9566,8 +9716,8 @@
    "lat": 35.79862,
    "lng": -86.15032,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 1pm-5pm",
+   "website": "https://www.facebook.com/overthehillantiques/",
    "phone": "615-563-8929",
    "tags": [],
    "approx_drive_min_est": 50,
@@ -9575,15 +9725,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0202",
@@ -9606,7 +9757,7 @@
    "lat": 35.82879,
    "lng": -86.07132,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 10am-5pm; Sat 9am-5pm; Sun 1pm-5pm",
    "website": "https://oldfeedstoreantiquemall.com",
    "phone": "615-563-2108",
    "tags": [
@@ -9617,15 +9768,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours",
     "org_type"
    ],
    "notes": "Edge of 1-hr range",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0203",
@@ -9648,7 +9800,7 @@
    "lat": 35.82487,
    "lng": -86.08656,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Sat-Sun 7am-6pm",
    "website": "",
    "phone": "615-563-2159",
    "tags": [
@@ -9659,15 +9811,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "approx_drive_min_est",
-    "hours",
     "org_type"
    ],
    "notes": "Edge of 1-hr range",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0204",
@@ -9691,7 +9844,7 @@
    "lat": 35.63869,
    "lng": -86.17635,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Thu-Sat 10am-5pm",
    "website": "",
    "phone": "615-900-4523",
    "tags": [],
@@ -9700,15 +9853,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0205",
@@ -9772,7 +9926,7 @@
    "lat": 35.48572,
    "lng": -86.4599,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Fri 10am-4pm; Sat 10am-3pm; Sun 11am-3pm",
    "website": "",
    "phone": "615-410-8512",
    "tags": [],
@@ -9781,16 +9935,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0207",
@@ -9813,7 +9968,7 @@
    "lat": 35.48838,
    "lng": -86.45308,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 10am-5pm",
    "website": "",
    "phone": "931-492-5411",
    "tags": [],
@@ -9822,9 +9977,8 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
@@ -9837,7 +9991,9 @@
      "kids"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0208",
@@ -9859,7 +10015,7 @@
    "lat": 35.48153,
    "lng": -86.45434,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Fri 10am-5pm; Sat 10am-4pm",
    "website": "",
    "phone": "931-580-6134",
    "tags": [],
@@ -9868,15 +10024,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0209",
@@ -9916,7 +10073,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0210",
@@ -9939,8 +10097,8 @@
    "lat": 36.07359,
    "lng": -87.39183,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Thu 10am-3pm",
+   "website": "https://www.facebook.com/loritasopendoor/",
    "phone": "615-441-1769",
    "tags": [],
    "approx_drive_min_est": 40,
@@ -9948,16 +10106,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0211",
@@ -9980,7 +10139,7 @@
    "lat": 36.07662,
    "lng": -87.39075,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Fri 12pm-5pm; Sat 10am-6pm",
    "website": "",
    "phone": "615-375-1323",
    "tags": [],
@@ -9989,16 +10148,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0212",
@@ -10021,8 +10181,8 @@
    "lat": 36.08129,
    "lng": -87.38163,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon 10am-5pm; Tue 10am-8pm; Wed-Sat 10am-5pm; Sun 1pm-5pm",
+   "website": "http://www.yttantiquemall.com/",
    "phone": "615-441-5840",
    "tags": [],
    "approx_drive_min_est": 40,
@@ -10030,15 +10190,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0213",
@@ -10061,7 +10222,7 @@
    "lat": 36.07602,
    "lng": -87.38703,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10:30am-6pm; Sun 1pm-6pm",
    "website": "https://highcottondickson.com",
    "phone": "615-326-8147",
    "tags": [
@@ -10072,14 +10233,15 @@
     "amf"
    ],
    "source_url": "https://antiquemallfinder.com/tennessee/antique-malls/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0214",
@@ -10204,22 +10366,22 @@
    "needs_geocode": false,
    "hours": "",
    "website": "",
-   "phone": "",
+   "phone": "931-896-1634",
    "tags": [],
    "approx_drive_min_est": 50,
    "source": [
     "clv"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "phone",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0217",
@@ -10241,8 +10403,8 @@
    "lat": 36.55035,
    "lng": -87.40074,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Wed-Fri 10am-5pm; Sat 9am-3pm",
+   "website": "https://www.facebook.com/share/1Dm6yRYo2k/?mibextid=wwXIfr",
    "phone": "931-272-6650",
    "tags": [],
    "approx_drive_min_est": 50,
@@ -10250,16 +10412,17 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "types",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0218",
@@ -10324,7 +10487,7 @@
    "lng": -87.35586,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "https://www.patches-collectibles.com/",
    "phone": "615-812-3169",
    "tags": [],
    "approx_drive_min_est": 50,
@@ -10332,15 +10495,15 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "website_source": "Google"
   },
   {
    "id": "tn-0220",
@@ -10421,7 +10584,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15"
   },
   {
    "id": "tn-0222",
@@ -10489,7 +10653,7 @@
    "lat": 36.51531,
    "lng": -87.33484,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Wed 9am-4pm; Thu-Sat 9am-5pm",
    "website": "https://outofthepastantiquesandcollectibles.com",
    "phone": "931-645-5612",
    "tags": [],
@@ -10499,14 +10663,15 @@
     "trail"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0224",
@@ -10528,7 +10693,7 @@
    "lat": 36.52074,
    "lng": -87.33344,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Thu-Sat 10am-5pm",
    "website": "",
    "phone": "931-553-0420",
    "tags": [],
@@ -10538,15 +10703,16 @@
     "trail"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville ; https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0225",
@@ -10570,24 +10736,24 @@
    "needs_geocode": false,
    "hours": "",
    "website": "",
-   "phone": "",
+   "phone": "931-906-5600",
    "tags": [],
    "approx_drive_min_est": 50,
    "source": [
     "clv"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "phone",
     "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0227",
@@ -10611,9 +10777,9 @@
    "lat": 36.49564,
    "lng": -87.21836,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Sat 10am-6pm; Sun 1pm-6pm",
    "website": "https://shoppesatsango.com",
-   "phone": "",
+   "phone": "931-820-1500",
    "tags": [
     "multi_vendor"
    ],
@@ -10622,16 +10788,17 @@
     "clv"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "phone",
     "types",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0228",
@@ -10655,25 +10822,26 @@
    "lat": 36.53548,
    "lng": -87.34006,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Fri 10am-6pm; Sat 9am-6pm; Sun 12pm-5pm",
    "website": "https://warehousefortyonetn.com",
-   "phone": "",
+   "phone": "931-905-0023",
    "tags": [],
    "approx_drive_min_est": 50,
    "source": [
     "clv"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "address",
-    "hours",
-    "phone",
     "org_type"
    ],
    "notes": "Article also gives 1214 College St",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0229",
@@ -10697,7 +10865,7 @@
    "lat": 36.51194,
    "lng": -87.36646,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 12pm-5pm",
    "website": "https://refineryontheriver.com",
    "phone": "931-553-1003",
    "tags": [
@@ -10708,14 +10876,15 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0230",
@@ -10738,7 +10907,7 @@
    "lat": 36.47011,
    "lng": -87.33835,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Tue-Fri 10am-5pm",
    "website": "https://creeksidefarmantiquesandrestoration.com",
    "phone": "931-648-2540",
    "tags": [],
@@ -10747,14 +10916,15 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0231",
@@ -10778,8 +10948,8 @@
    "lat": 36.57656,
    "lng": -87.40842,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 10am-4pm",
+   "website": "https://www.shadypinesvintage.com/",
    "phone": "931-266-4418",
    "tags": [
     "multi_vendor"
@@ -10789,15 +10959,16 @@
     "trail"
    ],
    "source_url": "https://www.tennesseeantiquetrail.com/Region/Middle-Tennessee-Region/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0232",
@@ -10820,9 +10991,9 @@
    "lat": 36.64505,
    "lng": -87.18784,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Fri-Sun 10am-5pm",
    "website": "",
-   "phone": "",
+   "phone": "270-604-2876",
    "tags": [
     "multi_vendor"
    ],
@@ -10831,16 +11002,17 @@
     "clv"
    ],
    "source_url": "https://clarksvillenow.com/local/explore-thrift-shopping-and-antiquing-in-clarksville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "phone",
     "zip",
     "org_type"
    ],
    "notes": "Kentucky, just over state line",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0233",
@@ -10866,7 +11038,7 @@
    "lng": -86.79585,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "http://www.antiquearchaeology.com/",
    "phone": "615-810-9906",
    "tags": [
     "curated"
@@ -10876,16 +11048,16 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "American Pickers TV store; part merch shop",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "website_source": "Google"
   },
   {
    "id": "tn-0234",
@@ -10955,8 +11127,8 @@
    "lat": 36.13608,
    "lng": -86.77901,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Tue-Sat 9am-5pm",
+   "website": "http://www.thepreservationstation.com/",
    "phone": "615-292-3595",
    "tags": [],
    "approx_drive_min_est": 15,
@@ -10964,16 +11136,17 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0236",
@@ -11162,8 +11335,8 @@
    "lat": 36.10407,
    "lng": -86.81543,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Wed 11am-5pm; Fri-Sat 11am-5pm; Sun 1pm-4pm",
+   "website": "https://www.marymontplantation.net/",
    "phone": "615-297-4902",
    "tags": [],
    "approx_drive_min_est": 15,
@@ -11171,16 +11344,17 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0241",
@@ -11206,7 +11380,7 @@
    "lng": -86.68003,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "http://millcreekmercantiletn.com/",
    "phone": "615-760-5617",
    "tags": [
     "multi_vendor"
@@ -11216,16 +11390,16 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "website_source": "Google"
   },
   {
    "id": "tn-0242",
@@ -11332,8 +11506,8 @@
    "lat": 36.19402,
    "lng": -86.7436,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Thu 1pm-5pm; Fri-Sun 12pm-5pm",
+   "website": "https://haildarkaesthetics.squarespace.com/",
    "phone": "615-727-4199",
    "tags": [
     "curated"
@@ -11343,16 +11517,17 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "Oddities shop; type unconfirmed",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0245",
@@ -11376,7 +11551,7 @@
    "lng": -86.65615,
    "needs_geocode": false,
    "hours": "",
-   "website": "",
+   "website": "http://phoenix-flea-market.edan.io/",
    "phone": "615-847-1044",
    "tags": [
     "multi_vendor"
@@ -11386,17 +11561,17 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "osm_id": "node/11047047397",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "website_source": "Google"
   },
   {
    "id": "tn-0246",
@@ -11419,8 +11594,8 @@
    "lat": 36.32411,
    "lng": -86.7136,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
+   "hours": "Mon-Fri 10am-5pm; Sat 10am-6pm; Sun 11am-6pm",
+   "website": "http://www.goodlettsvilleantiquemall.net/",
    "phone": "615-859-7673",
    "tags": [
     "multi_vendor"
@@ -11430,16 +11605,17 @@
     "nivessa_g"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/goodlettsville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
-    "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0247",
@@ -11463,7 +11639,7 @@
    "lat": 36.32407,
    "lng": -86.71359,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-6pm; Sun 11am-6pm",
    "website": "",
    "phone": "615-448-6586",
    "tags": [],
@@ -11472,16 +11648,17 @@
     "nivessa_g"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/goodlettsville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
-    "hours",
     "website",
     "zip",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0248",
@@ -11544,14 +11721,14 @@
    "needs_geocode": false,
    "hours": "Mon-Sat 7am-7pm",
    "website": "https://nashvillerescuemission.org/gifts-in-kind",
-   "phone": "",
+   "phone": "615-255-2475",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "guides"
    ],
    "source_url": "https://nashvillemoms.com/places-donate-used-clothes-toys-household-goods-around-nashville/",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours"
    ],
@@ -11569,7 +11746,9 @@
     "receipt": true,
     "notes": "Check their current needs list before you go."
    },
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0250",
@@ -11632,32 +11811,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "502 W Main St",
+   "city": "Franklin",
    "state": "TN",
-   "zip": "",
+   "zip": "37064",
    "lat": 35.92389,
    "lng": -86.87201,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Tue-Sat 11am-4pm",
+   "website": "http://heyleeb.com/",
+   "phone": "615-614-3808",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/3999663357",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/3999663357",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0252",
@@ -11728,32 +11913,38 @@
     "clothing",
     "home"
    ],
-   "address": "",
-   "city": "",
+   "address": "318 Main St N",
+   "city": "Carthage",
    "state": "TN",
-   "zip": "",
+   "zip": "37030",
    "lat": 36.2526,
    "lng": -85.95174,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Fri 10am-4pm; Sat 10am-2pm",
+   "website": "https://www.facebook.com/schelpcenter/",
+   "phone": "615-735-8090",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/6194134788",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/6194134788",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0254",
@@ -11769,32 +11960,38 @@
     "clothing",
     "home"
    ],
-   "address": "",
-   "city": "",
+   "address": "211 Robert Rose Dr",
+   "city": "Murfreesboro",
    "state": "TN",
-   "zip": "",
+   "zip": "37129",
    "lat": 35.85034,
    "lng": -86.42277,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 12pm-5pm",
+   "website": "http://www.remixfurniturestore.com/",
+   "phone": "615-295-2355",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/8564873770",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/8564873770",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0255",
@@ -11809,32 +12006,37 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "15 Webb Rd E",
+   "city": "Bell Buckle",
    "state": "TN",
-   "zip": "",
+   "zip": "37020",
    "lat": 35.5895,
    "lng": -86.35411,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 10am-5pm; Sun 12pm-5pm",
    "website": "",
-   "phone": "",
+   "phone": "931-389-6549",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/9163678882",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/9163678882",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0256",
@@ -11849,32 +12051,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "107 Main St",
+   "city": "Bell Buckle",
    "state": "TN",
-   "zip": "",
+   "zip": "37020",
    "lat": 35.5908,
    "lng": -86.35544,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Thu 10am-4pm; Fri-Sat 9am-5pm; Sun 11am-4pm",
+   "website": "https://liverystableantiques.com/",
+   "phone": "931-389-6354",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/9163678906",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/9163678906",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0257",
@@ -11896,16 +12104,16 @@
    "lat": 35.6153,
    "lng": -87.03426,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon 10am-4pm; Tue-Wed 10am-5pm; Thu-Sat 10am-7pm; Sun 12pm-4pm",
    "website": "",
-   "phone": "",
+   "phone": "931-380-8975",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/9595666332",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -11913,7 +12121,10 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/9595666332",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0258",
@@ -11937,14 +12148,14 @@
    "needs_geocode": false,
    "hours": "",
    "website": "",
-   "phone": "",
+   "phone": "931-215-8031",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/9595666343",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -11952,7 +12163,9 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/9595666343",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "phone_source": "Google"
   },
   {
    "id": "tn-0259",
@@ -12007,32 +12220,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "204 E Depot St",
+   "city": "Shelbyville",
    "state": "TN",
-   "zip": "",
+   "zip": "37160",
    "lat": 35.48231,
    "lng": -86.45891,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Tue 10am-5pm; Thu-Sat 10am-5pm",
+   "website": "https://vintagesportsantiques.com/",
+   "phone": "931-492-4304",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/12029823462",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/12029823462",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0261",
@@ -12047,32 +12266,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "208 E Depot St",
+   "city": "Shelbyville",
    "state": "TN",
-   "zip": "",
+   "zip": "37160",
    "lat": 35.48229,
    "lng": -86.45879,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Tue-Fri 2pm-5pm; Sat 10am-4pm",
+   "website": "https://kagunter0.wixsite.com/mysite",
+   "phone": "931-607-7249",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/12029823464",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/12029823464",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0262",
@@ -12094,7 +12319,7 @@
    "lat": 35.92337,
    "lng": -86.86457,
    "needs_geocode": false,
-   "hours": "Mon-Sat 10am-6pm; Sun 11am-4pm",
+   "hours": "Mon-Sat 10am-5:30pm; Sun 11am-4pm",
    "website": "",
    "phone": "615-905-8722",
    "tags": [],
@@ -12103,7 +12328,7 @@
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/12065387154",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -12111,7 +12336,9 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/12065387154",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0263",
@@ -12212,7 +12439,7 @@
    "lat": 35.98604,
    "lng": -87.10725,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Mon-Sat 11am-5pm",
    "website": "https://www.farmfreshvintagefinds.com/",
    "phone": "615-519-1500",
    "tags": [],
@@ -12221,7 +12448,7 @@
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/13433646419",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -12229,7 +12456,9 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/13433646419",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0266",
@@ -12245,32 +12474,38 @@
     "clothing",
     "home"
    ],
-   "address": "",
-   "city": "",
+   "address": "118 Powell Pl",
+   "city": "Nashville",
    "state": "TN",
-   "zip": "",
+   "zip": "37204",
    "lat": 36.10426,
    "lng": -86.76419,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Tue-Sat 10am-5pm",
+   "website": "http://englishandcompanytn.com/",
+   "phone": "615-315-5589",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/13469010931",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/13469010931",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0267",
@@ -12366,32 +12601,38 @@
     "clothing",
     "home"
    ],
-   "address": "",
-   "city": "",
+   "address": "91 Seaboard Ln",
+   "city": "Brentwood",
    "state": "TN",
-   "zip": "",
+   "zip": "37027",
    "lat": 35.96583,
    "lng": -86.81638,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Sat 10am-5pm",
+   "website": "https://classycatconsignmentfurniture.com/",
+   "phone": "615-377-7738",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/13604324205",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/13604324205",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0270",
@@ -12452,7 +12693,7 @@
    "lat": 36.66472,
    "lng": -86.55852,
    "needs_geocode": false,
-   "hours": "Mon-Sat 9am-8pm; Sun 10am-6pm",
+   "hours": "Mon-Fri 10am-7pm; Sat 9am-8pm; Sun 10am-6pm",
    "website": "https://www.brightsantiqueworld.com/",
    "phone": "270-598-9901",
    "tags": [],
@@ -12461,7 +12702,7 @@
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/way/262761684",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -12469,7 +12710,9 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "way/262761684",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google"
   },
   {
    "id": "tn-0272",
@@ -12491,16 +12734,16 @@
    "lat": 35.84259,
    "lng": -86.42895,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Mon-Sat 9:30am-5:30pm; Sun 12pm-5:30pm",
+   "website": "https://www.facebook.com/hylabrook.antiquemall",
+   "phone": "615-907-6066",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/way/516918449",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -12508,7 +12751,11 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "way/516918449",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google"
   },
   {
    "id": "tn-0273",
@@ -12523,32 +12770,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "101 Main St",
+   "city": "Smyrna",
    "state": "TN",
-   "zip": "",
+   "zip": "37167",
    "lat": 35.98308,
    "lng": -86.51608,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Wed-Sat 10am-5pm",
+   "website": "https://www.facebook.com/Magnolia-House-Antiques-1414409395551429/",
+   "phone": "615-653-2439",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/way/914777979",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "way/914777979",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0274",
@@ -12563,32 +12816,38 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "1705 Bowling Green Rd",
+   "city": "Franklin",
    "state": "TN",
-   "zip": "",
+   "zip": "42134",
    "lat": 36.7468,
    "lng": -86.57941,
    "needs_geocode": false,
-   "hours": "",
-   "website": "",
-   "phone": "",
+   "hours": "Tue-Thu 10am-5pm; Fri-Sat 9am-5pm",
+   "website": "http://www.facebook.com/Snoopers-Attic-398522260218772/",
+   "phone": "270-586-8869",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/way/1012083681",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "way/1012083681",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "website_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0275",
@@ -12644,32 +12903,37 @@
    "categories": [
     "antiques"
    ],
-   "address": "",
-   "city": "",
+   "address": "4713 TN-49",
+   "city": "Vanleer",
    "state": "TN",
-   "zip": "",
+   "zip": "37181",
    "lat": 36.23367,
    "lng": -87.44409,
    "needs_geocode": false,
-   "hours": "",
+   "hours": "Sat 10am-3pm",
    "website": "",
-   "phone": "",
+   "phone": "615-887-3911",
    "tags": [],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/way/1080672368",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
-    "categories",
-    "address"
+    "categories"
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "way/1080672368",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "confirmed": "2026-12-15",
+   "hours_source": "Google",
+   "phone_source": "Google",
+   "address_source": "Google",
+   "city_source": "Google",
+   "zip_source": "Google"
   },
   {
    "id": "tn-0277",
