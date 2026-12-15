@@ -74,3 +74,6 @@ create policy "admin reviews" on public.shop_submissions for update using (
   exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_admin));
 grant select on public.shop_submissions to anon, authenticated;
 grant insert, update on public.shop_submissions to authenticated;
+
+-- Tell the API about the new tables right away.
+notify pgrst, 'reload schema';

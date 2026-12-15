@@ -1,0 +1,34 @@
+{
+  "note": "Curated by hand. Needs come from each nonprofit's own posted list; update 'checked' when re-verified. Spotlight rotates monthly (YYYY-MM).",
+  "spotlights": [
+    {
+      "month": "2026-12",
+      "store_id": "tn-0249",
+      "name": "Nashville Rescue Mission",
+      "blurb": "Shelter, meals and recovery programs for people experiencing homelessness. Cold months are their busiest.",
+      "needs": ["Winter coats", "Gloves & beanies", "Socks", "Men's work boots (9–14)"],
+      "url": "https://nashvillerescuemission.org/gifts-in-kind"
+    }
+  ],
+  "needs": [
+    {
+      "store_id": "tn-0249",
+      "items": ["Winter coats", "Gloves & beanies", "Socks", "Underwear (large sizes)", "Men's work boots (9–14)", "Bath towels", "Twin XL sheets", "Toiletries"],
+      "not": "No furniture, used toys, or opened food.",
+      "source": "https://nashvillerescuemission.org/content/uploads/2024/10/Current-Needs_2024.pdf",
+      "checked": "2026-12-15"
+    },
+    {
+      "store_id": "tn-0250",
+      "items": ["Gift cards (Target, Walmart, Uber, Lyft)", "Work clothes for women", "Scrubs", "Toiletries"],
+      "not": "Clothing drop-off is by appointment (sign-up on their site).",
+      "source": "https://ywcanashville.com/dfs-nashville",
+      "checked": "2026-12-15"
+    }
+  ],
+  "impact": {
+    "lb_per_shop_visit": 3,
+    "lb_per_drop_off": 15,
+    "how": "Rough estimates: about 3 lb of secondhand goods bought per shop visit, and about 15 lb per donation trip (one bag or box). These are guesses to show scale, not measurements."
+  }
+}

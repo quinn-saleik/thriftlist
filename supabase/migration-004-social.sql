@@ -142,3 +142,6 @@ language sql stable security definer set search_path = public as $$
   select edit_token from public.lists where id = lid and owner_id = auth.uid();
 $$;
 grant execute on function public.list_edit_token(uuid) to authenticated;
+
+-- Tell the API about the new tables right away.
+notify pgrst, 'reload schema';

@@ -37,6 +37,7 @@ const state = {
   viewList: null, // a list being shown on the map/list (own or shared): { id, name, items, owner }
   f: {
     q: "", types: [], prices: [], cats: [], tags: [], orgs: [], minRating: 0, openNow: false, favOnly: false, deals: false, sort: "near",
+    needed: false, pickup: false, receipt: false, // Give-mode quick chips
     ...JSON.parse(localStorage.getItem(LS.filters) || "{}"),
   },
 };
@@ -69,6 +70,9 @@ function matches(s) {
   const f = state.f;
   if (state.mode === "shop" && s.types.length === 1 && s.types[0] === "donation_center") return false;
   if (state.mode === "give" && !s.give) return false;
+  if (state.mode === "give" && f.needed && !needsOf(s)) return false;
+  if (state.mode === "give" && f.pickup && s.give.pickup !== true) return false;
+  if (state.mode === "give" && f.receipt && s.give.receipt !== true) return false;
   if (state.mode === "sell" && !s.sell) return false;
   if (f.orgs.length && !f.orgs.includes(s.org_type)) return false;
   if (f.deals && !dealsOf(s).length) return false;
@@ -98,7 +102,8 @@ function visible() {
 
 const activeFilterCount = () => {
   const f = state.f;
-  return f.types.length + f.prices.length + f.cats.length + f.tags.length + f.orgs.length + (f.minRating ? 1 : 0) + (f.openNow ? 1 : 0) + (f.favOnly ? 1 : 0) + (f.deals ? 1 : 0);
+  const g = state.mode === "give" ? (f.needed ? 1 : 0) + (f.pickup ? 1 : 0) + (f.receipt ? 1 : 0) : 0;
+  return g + f.types.length + f.prices.length + f.cats.length + f.tags.length + f.orgs.length + (f.minRating ? 1 : 0) + (f.openNow ? 1 : 0) + (f.favOnly ? 1 : 0) + (f.deals ? 1 : 0);
 };
 
 // ---------- list ----------
@@ -111,7 +116,7 @@ function card(s) {
   const fl = state.flags[s.id] || {};
   const c = colorOf(s);
   const deals = dealsOf(s);
-  const modeLine = state.mode === "give" ? `<p class="meta give">Takes ${esc(s.give.accepts.slice(0, 3).join(", "))}${s.give.accepts.length > 3 ? "…" : ""}${s.give.pickup ? ` · <b>Free pickup</b>` : ""}</p>`
+  const modeLine = state.mode === "give" ? `<p class="meta give">Takes ${esc(s.give.accepts.slice(0, 3).join(", "))}${s.give.accepts.length > 3 ? "…" : ""}${s.give.pickup ? ` · <b>Free pickup</b>` : ""}</p>${needChips(s)}`
     : state.mode === "sell" ? `<p class="meta give">${s.sell.pays === "consignment" ? "Consignment" : "Pays cash or credit"} · buys ${esc(s.sell.buys.slice(0, 2).join(", "))}</p>` : "";
   return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}" style="--c:${c}">
     <span class="dot" style="--c:${c}"></span>
@@ -136,9 +141,52 @@ function card(s) {
 const checked = (s) => (s.confirmed ? `Confirmed open ${esc(s.confirmed)} (Google).` : `Last checked ${esc(s.last_verified)}.`);
 const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "Ask");
 
+// ---------- community good: spotlight, Most needed, impact ----------
+const good = { spotlights: [], needs: {}, impact: null };
+async function loadGood() {
+  try {
+    const g = await (await fetch(`${import.meta.env.BASE_URL}data/good.json`)).json();
+    good.spotlights = g.spotlights || [];
+    good.needs = Object.fromEntries((g.needs || []).map((n) => [n.store_id, n]));
+    good.impact = g.impact;
+    if (state.stores.length && state.mode === "give") renderList();
+  } catch (e) { console.warn(e); }
+}
+const needsOf = (s) => good.needs[s.id];
+const needChips = (s) => {
+  const n = needsOf(s);
+  return n ? `<p class="needs">${n.items.slice(0, 2).map((i) => `<span class="need">🔥 ${esc(i)}</span>`).join("")}${n.items.length > 2 ? `<small>+${n.items.length - 2} more</small>` : ""}</p>` : "";
+};
+function spotlight() {
+  const t = nashvilleToday(), month = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}`;
+  const sp = good.spotlights.filter((x) => x.month <= month).sort((a, b) => b.month.localeCompare(a.month))[0];
+  if (!sp) return "";
+  const label = new Date(sp.month + "-15T12:00:00").toLocaleString("en-US", { month: "long" }).toUpperCase();
+  return `<li class="spot"><small>${label} SPOTLIGHT</small><h3>${esc(sp.name)}</h3><p>${esc(sp.blurb)}</p>
+    <p><b>Needs right now:</b> ${esc(sp.needs.join(", "))}</p>
+    <div class="btnrow">${state.byId[sp.store_id] ? `<button class="pill" data-spot="${esc(sp.store_id)}">Where to drop off →</button>` : ""}<a class="link" href="${esc(sp.url)}" target="_blank" rel="noopener">Their site</a></div></li>`;
+}
+function giveChips() {
+  const f = state.f;
+  const c = (k, l) => `<button class="kchip${f[k] ? " on" : ""}" data-gf="${k}" aria-pressed="${!!f[k]}">${l}</button>`;
+  return `<li class="gchips">${c("needed", "🔥 Most needed")}${c("pickup", "Free pickup")}${c("receipt", "Tax receipt")}</li>`;
+}
+function impactCard() {
+  if (!good.impact) return "";
+  const vis = Object.entries(state.flags).filter(([, v]) => v.visited).map(([id]) => state.byId[id]).filter(Boolean);
+  const drops = vis.filter((s) => s.give).length;
+  const local = vis.filter((s) => (s.org_type ? s.org_type.startsWith("local") : !s.tags.includes("chain"))).length;
+  const lb = vis.length * good.impact.lb_per_shop_visit + drops * good.impact.lb_per_drop_off;
+  const stat = (n, l) => `<div class="stat"><b>${n}</b><small>${l}</small></div>`;
+  return `<section class="impact"><h3>Your impact</h3>
+    ${vis.length ? `<div class="stats">${stat(vis.length, "spots visited")}${stat(drops, "donation spots")}${stat(local, "local spots")}${stat(`~${lb.toLocaleString()} lb`, "kept in use*")}</div>
+    <details><summary class="fine">*Estimate. How we count</summary><p class="fine">${esc(good.impact.how)} Based on shops you mark visited ✓.</p></details>`
+    : `<p class="fine">Mark shops visited ✓ to see your impact add up.</p>`}</section>`;
+}
+
 function giveIntro() {
   if (state.mode === "give") {
-    return `<li class="intro"><details><summary><b>Free pickup</b> · donate without leaving home</summary>
+    return spotlight() + giveChips() + `<li class="intro"><details><summary><b>Free pickup</b> · donate without leaving home</summary>
       <ul>${pickupServices.map((p) => `<li><b>${esc(p.name)}</b>${p.phone ? ` · <a href="tel:${esc(p.phone.replace(/\D/g, ""))}">${esc(p.phone)}</a>` : ""}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">site</a>` : ""}<br><small>${esc(p.takes)}. ${esc(p.note)}</small></li>`).join("")}</ul>
     </details><details><summary><b>Donate well</b> · so it actually gets used</summary>
       <ul><li>Clean, working, complete. Broken stuff costs charities money to throw away.</li>
@@ -175,6 +223,10 @@ function renderList() {
 }
 
 $("#list").addEventListener("click", (e) => {
+  const gf = e.target.closest("[data-gf]");
+  if (gf) { state.f[gf.dataset.gf] = !state.f[gf.dataset.gf]; saveFilters(); renderList(); return; }
+  const sp = e.target.closest("[data-spot]");
+  if (sp) { select(sp.dataset.spot, { fly: true }); return; }
   const flag = e.target.closest("[data-flag]");
   if (flag) { toggleFlag(flag.dataset.sid, flag.dataset.flag); return; }
   const add = e.target.closest("[data-crawl]");
@@ -372,7 +424,10 @@ async function openDetail(s) {
     ${s.give ? `<section class="gs"><h3>Donate here</h3>
       <div class="chips">${s.give.accepts.map((a) => `<span>${esc(pretty(a))}</span>`).join("")}</div>
       <dl class="facts small"><dt>Pickup</dt><dd>${yesNo(s.give.pickup)}</dd><dt>Tax receipt</dt><dd>${yesNo(s.give.receipt)}</dd></dl>
-      ${s.give.notes ? `<p class="fine">${esc(s.give.notes)}</p>` : ""}</section>` : ""}
+      ${s.give.notes ? `<p class="fine">${esc(s.give.notes)}</p>` : ""}
+      ${needsOf(s) ? `<h4>🔥 Most needed now</h4><ul class="needlist">${needsOf(s).items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+        ${needsOf(s).not ? `<p class="fine">${esc(needsOf(s).not)}</p>` : ""}
+        <p class="fine">From <a href="${esc(needsOf(s).source)}" target="_blank" rel="noopener">their posted needs list</a>, checked ${esc(needsOf(s).checked)}.</p>` : ""}</section>` : ""}
     ${s.sell ? `<section class="gs"><h3>Sell here</h3>
       <p><b>${s.sell.pays === "consignment" ? "Consignment: paid when it sells" : "Pays cash or store credit"}</b></p>
       <div class="chips">${s.sell.buys.map((a) => `<span>${esc(pretty(a))}</span>`).join("")}</div>
@@ -544,7 +599,7 @@ function openFilters() {
   };
   $("#ff").addEventListener("change", apply);
   $("#clearF").addEventListener("click", () => {
-    Object.assign(state.f, { types: [], prices: [], cats: [], tags: [], orgs: [], minRating: 0, openNow: false, favOnly: false, deals: false });
+    Object.assign(state.f, { types: [], prices: [], cats: [], tags: [], orgs: [], minRating: 0, openNow: false, favOnly: false, deals: false, needed: false, pickup: false, receipt: false });
     saveFilters();
     renderList();
     openFilters();
@@ -989,7 +1044,9 @@ async function openFinds() {
       : `<p class="muted">${soc.who === "following" ? "Nobody you follow has posted yet. Tap a photo, then a name, to follow someone." : "No finds yet. Be the first: snap that $4 lamp."}</p>`;
     if (state.profile?.is_admin) renderModQueue();
   } catch (err) {
-    $("#fgrid").innerHTML = `<p class="muted">Finds aren't switched on yet (the database update hasn't been run).</p>`;
+    const missing = /does not exist|schema cache|relationship/i.test(err?.message || "");
+    $("#fgrid").innerHTML = `<p class="muted">${missing ? "Finds aren't switched on yet (the database update hasn't been run)." : "Couldn't load finds."}</p>
+      <p class="fine">Details: ${esc(err?.message || String(err))}${err?.code ? ` (${esc(err.code)})` : ""}</p>`;
     console.warn(err);
   }
 }
@@ -1337,6 +1394,7 @@ function openAccount() {
     dlg.innerHTML = `<form id="acct"><h2>Your account</h2>
       <label>Display name <input name="name" maxlength="40" required value="${esc(state.profile?.display_name || "")}"></label>
       <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">+ Add a shop</button></div>
+      ${impactCard()}
       <div id="pendingShops"></div>
       <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
     if (state.profile?.is_admin) renderPendingShops();
@@ -1579,6 +1637,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !documen
 async function init() {
   legend();
   loadEvents();
+  loadGood();
   state.stores = await loadStores();
   state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
   const shared = new URLSearchParams(location.search).get("crawl");
@@ -1623,4 +1682,4 @@ async function init() {
   }
 }
 init();
-if (import.meta.env.DEV) window.__tl = { state, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
+if (import.meta.env.DEV) window.__tl = { state, impactCard, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
