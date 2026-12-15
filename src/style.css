@@ -367,3 +367,17 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #evForm label { display: block; margin: 8px 0; font-weight: 700; font-size: 14px; }
 #evForm input, #evForm select, #evForm textarea { display: block; width: 100%; margin-top: 4px; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); font: inherit; font-size: 16px; font-weight: 400; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Add a shop */
+#addForm header { display: flex; justify-content: space-between; align-items: center; }
+#addForm label:not(.tchip):not(.pill) { display: block; margin: 8px 0; font-weight: 700; font-size: 14px; }
+#addForm input:not([type=checkbox]):not([type=radio]):not([type=file]), #addForm textarea { display: block; width: 100%; margin-top: 4px; border: var(--line);
+  border-radius: 10px; padding: 8px 10px; background: var(--card); font: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box; }
+.lbl { font-weight: 700; font-size: 14px; margin: 10px 0 4px; }
+.tchip input { position: absolute; opacity: 0; pointer-events: none; }
+.tchip span { display: inline-block; border: var(--line); border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 700; background: var(--card); cursor: pointer; }
+.tchip input:checked + span { background: var(--tomato); color: var(--card); }
+#addMap { height: 190px; border: var(--line); border-radius: 12px; overflow: hidden; }
+#dupWarn { background: var(--sel); border: 2px dashed var(--ink); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
+.subphoto { max-width: 100%; max-height: 160px; border-radius: 10px; border: var(--line); margin-top: 6px; }
+.addshop { list-style: none; text-align: center; padding: 10px 0 18px; }

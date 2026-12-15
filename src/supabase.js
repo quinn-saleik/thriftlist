@@ -184,3 +184,18 @@ export async function setEventStatus(id, status) {
   const { error } = await sb.from("events").update({ status }).eq("id", id);
   if (error) throw error;
 }
+
+// ---------- Add a shop (migration-003) ----------
+export async function submitShop(row) {
+  const { error } = await sb.from("shop_submissions").insert({ ...row, status: "pending" });
+  if (error) throw error;
+}
+export async function pendingShops() {
+  const { data, error } = await sb.from("shop_submissions").select("*").eq("status", "pending").order("created_at");
+  if (error) throw error;
+  return data;
+}
+export async function setShopStatus(id, status) {
+  const { error } = await sb.from("shop_submissions").update({ status }).eq("id", id);
+  if (error) throw error;
+}

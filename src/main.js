@@ -164,7 +164,8 @@ function renderList() {
   $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
   $("#list").innerHTML = giveIntro() + newShelf(list) + (list.length
     ? list.map(card).join("")
-    : `<li class="empty">Nothing matches. Loosen a filter?</li>`);
+    : `<li class="empty">Nothing matches. Loosen a filter?</li>`) +
+    `<li class="addshop"><button class="link" id="addShopLink">Missing a shop? Add it</button></li>`;
   const n = activeFilterCount();
   $("#filterCount").hidden = !n;
   $("#filterCount").textContent = n;
@@ -1137,8 +1138,10 @@ function openAccount() {
   } else {
     dlg.innerHTML = `<form id="acct"><h2>Your account</h2>
       <label>Display name <input name="name" maxlength="40" required value="${esc(state.profile?.display_name || "")}"></label>
-      <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">Suggest a shop</button></div>
+      <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">+ Add a shop</button></div>
+      <div id="pendingShops"></div>
       <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
+    if (state.profile?.is_admin) renderPendingShops();
     $("#acct").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
@@ -1152,11 +1155,113 @@ function openAccount() {
         toast(`Couldn't save: ${err.message || err}`);
       }
     });
-    $("#suggest").addEventListener("click", () => openRequest("add"));
+    $("#suggest").addEventListener("click", () => openAddShop());
     $("#signout").addEventListener("click", async () => { await db.sb.auth.signOut(); dlg.close(); });
   }
   dlg.querySelector("[data-close]")?.addEventListener("click", () => dlg.close());
   if (!dlg.open) dlg.showModal();
+}
+
+// ---------- Add a shop (one form; Quinn approves) ----------
+const ADD_TYPES = [["vintage", "Vintage"], ["thrift", "Thrift"], ["antique_shop", "Antique"], ["consignment", "Consignment"],
+  ["flea_market", "Flea"], ["donation_center", "Donation drop-off"]];
+let addMap = null;
+function similarName(a, b) {
+  const n = (x) => x.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\b(the|and|co|llc|inc|shop|store|thrift|vintage|antiques?)\b/g, "").trim();
+  const A = n(a), B = n(b);
+  return !!A && !!B && (A.includes(B) || B.includes(A));
+}
+function openAddShop() {
+  if (!db.sb || !state.user) { toast("Sign in to add a shop"); openAccount(); return; }
+  const dlg = $("#addShopDlg");
+  const c = map.getCenter();
+  const start = state.origin ? { lat: state.origin.lat, lng: state.origin.lng } : { lat: c.lat, lng: c.lng };
+  dlg.innerHTML = `<form id="addForm"><header><h2 class="hey">Add a shop</h2><button class="link" type="button" data-x>Close</button></header>
+    <p class="muted">Quinn checks it before it goes live.</p>
+    <label>Name <input name="name" required minlength="2" maxlength="120" placeholder="e.g. Rag & Bone Vintage"></label>
+    <div class="lbl">Type</div><div class="evkinds">${ADD_TYPES.map(([k, l], i) => `<label class="tchip"><input type="checkbox" name="types" value="${k}"${i === 0 ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>
+    <div class="lbl">Price <small class="muted">(optional)</small></div><div class="evkinds">${["$", "$$", "$$$"].map((p) => `<label class="tchip"><input type="radio" name="price_level" value="${p}"><span>${p}</span></label>`).join("")}</div>
+    <div class="lbl">Drag the pin to the door</div><div id="addMap"></div>
+    <div id="dupWarn" hidden></div>
+    <label>Address <small class="muted">(fills in from the pin)</small><input name="address" maxlength="200"></label>
+    <div class="row2"><label>City <input name="city" maxlength="60"></label><label>ZIP <input name="zip" maxlength="10"></label></div>
+    <label>Website or Instagram <input name="website" maxlength="300" placeholder="https://"></label>
+    <label>Notes <textarea name="notes" maxlength="600" rows="2" placeholder="Hours, what they sell, anything helpful"></textarea></label>
+    <div class="btnrow"><label class="pill" style="cursor:pointer">📷 <span id="photoLbl">Add photo</span><input type="file" name="photo" accept="image/*" hidden></label>
+      <span style="flex:1"></span><button class="pill tomato">Send</button></div></form>`;
+  const f = $("#addForm");
+  const pin = { ...start };
+  dlg.onclick = (e) => { if (e.target.closest("[data-x]") || e.target === dlg) dlg.close(); };
+  f.photo.addEventListener("change", () => { $("#photoLbl").textContent = f.photo.files[0] ? "Photo added" : "Add photo"; });
+  const checkDupes = () => {
+    const name = f.name.value.trim();
+    const near = state.stores.filter(hasPin).map((s) => [s, milesBetween(pin, s)]).filter(([s, d]) => d < 0.05 || (d < 0.5 && name && similarName(name, s.name)))
+      .sort((a, b) => a[1] - b[1]).slice(0, 3);
+    const w = $("#dupWarn");
+    w.hidden = !near.length;
+    w.innerHTML = near.length ? `<b>Already listed?</b> ${near.map(([s, d]) => `<button type="button" class="link" data-dup="${s.id}">${esc(s.name)}</button> <small>(${(d * 5280).toFixed(0)} ft)</small>`).join(", ")}` : "";
+  };
+  $("#dupWarn").addEventListener("click", (e) => { const id = e.target.closest("[data-dup]")?.dataset.dup; if (id) { dlg.close(); select(id, { fly: true }); } });
+  f.name.addEventListener("input", checkDupes);
+  let geoT;
+  const reverse = () => {
+    clearTimeout(geoT);
+    geoT = setTimeout(async () => {
+      try {
+        const r = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat=${pin.lat}&lon=${pin.lng}`)).json();
+        const a = r.address || {};
+        f.address.value = [a.house_number, a.road].filter(Boolean).join(" ");
+        f.city.value = a.city || a.town || a.village || a.suburb || "";
+        f.zip.value = a.postcode || "";
+      } catch { /* typing it in still works */ }
+    }, 500);
+  };
+  dlg.showModal();
+  addMap?.remove();
+  addMap = new maplibregl.Map({ container: "addMap", style: buildStyle(theme.map), center: [pin.lng, pin.lat], zoom: 15, attributionControl: false });
+  const marker = new maplibregl.Marker({ draggable: true, color: "#e4572e" }).setLngLat([pin.lng, pin.lat]).addTo(addMap);
+  const moved = (ll) => { pin.lat = ll.lat; pin.lng = ll.lng; checkDupes(); reverse(); };
+  marker.on("dragend", () => moved(marker.getLngLat()));
+  addMap.on("click", (e) => { marker.setLngLat(e.lngLat); moved(e.lngLat); });
+  checkDupes(); reverse();
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(f);
+    const types = fd.getAll("types");
+    if (!types.length) { toast("Pick at least one type"); return; }
+    const btn = f.querySelector(".tomato"); btn.disabled = true;
+    try {
+      const photo = f.photo.files[0] ? (await db.uploadPhotos(state.user.id, [f.photo.files[0]]))[0] : null;
+      await db.submitShop({
+        name: fd.get("name").trim(), types, price_level: fd.get("price_level") || null,
+        lat: +pin.lat.toFixed(6), lng: +pin.lng.toFixed(6), address: fd.get("address") || null, city: fd.get("city") || null,
+        zip: fd.get("zip") || null, website: fd.get("website") || null, notes: fd.get("notes") || null, photo,
+      });
+      toast("Thanks! Quinn will check it soon.");
+      dlg.close();
+    } catch (err) { btn.disabled = false; toast(`Couldn't send: ${err.message || err}`); }
+  });
+}
+
+async function renderPendingShops() {
+  const box = $("#pendingShops");
+  let rows = [];
+  try { rows = await db.pendingShops(); } catch { return; }
+  if (!box || !rows.length) return;
+  box.innerHTML = `<h3 class="sub">New shops waiting for your OK (${rows.length})</h3><ul class="evlist">${rows.map((r) => {
+    const near = state.stores.filter(hasPin).map((s) => [s, milesBetween(r, s)]).filter(([s, d]) => d < 0.05 || (d < 0.5 && similarName(r.name, s.name)));
+    return `<li class="pend"><b>${esc(r.name)}</b><small>${esc(r.types.map((t) => TYPE_LABELS[t] || t).join(", "))}${r.price_level ? ` · ${esc(r.price_level)}` : ""} · ${esc([r.address, r.city].filter(Boolean).join(", "))}</small>
+      ${r.notes ? `<p class="fine">${esc(r.notes)}</p>` : ""}${r.photo ? `<img class="subphoto" src="${esc(db.photoUrl(r.photo))}" alt="">` : ""}
+      ${near.length ? `<p class="fine">⚠️ Maybe a duplicate of ${near.map(([s]) => esc(s.name)).join(", ")}</p>` : ""}
+      <p class="fine"><a href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}" target="_blank" rel="noopener">See the pin</a></p>
+      <div class="btnrow"><button type="button" class="pill" data-ok="${r.id}">Approve</button><button type="button" class="pill ghost" data-no="${r.id}">Reject</button></div></li>`;
+  }).join("")}</ul><p class="fine">Approved shops are added to the map by the daily data job.</p>`;
+  box.onclick = async (e) => {
+    const b = e.target.closest("[data-ok],[data-no]");
+    if (!b) return;
+    try { await db.setShopStatus(+(b.dataset.ok || b.dataset.no), b.dataset.ok ? "approved" : "rejected"); toast(b.dataset.ok ? "Approved" : "Rejected"); renderPendingShops(); }
+    catch (err) { toast(`Couldn't update: ${err.message || err}`); }
+  };
 }
 
 function openRequest(kind, s) {
@@ -1230,6 +1335,7 @@ $("#listChip").addEventListener("click", (e) => {
 });
 $("#acctBtn").addEventListener("click", openAccount);
 $("#filtersBtn2").addEventListener("click", openFilters);
+$("#list").addEventListener("click", (e) => { if (e.target.closest("#addShopLink")) openAddShop(); });
 $("#eventsBtn").addEventListener("click", () => openEvents());
 $("#keyBtn").addEventListener("click", () => {
   const open = $("#legend").classList.toggle("show");
@@ -1299,3 +1405,4 @@ async function init() {
   }
 }
 init();
+if (import.meta.env.DEV) window.__tl = { state, openAddShop, renderPendingShops };

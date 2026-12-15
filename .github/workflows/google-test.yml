@@ -1,0 +1,15 @@
+name: Test Google key
+# Manual only: 3 lookups to confirm the Places key works. Writes nothing.
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 scripts/google_test.py | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
