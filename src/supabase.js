@@ -159,7 +159,7 @@ export async function joinList(listId, token) {
 }
 
 // ---------- finds, follows, likes (migration-004) ----------
-const FIND_COLS = "id, user_id, store_id, photo, caption, price, status, created_at, profiles(display_name), find_likes(user_id)";
+const FIND_COLS = "id, user_id, store_id, photo, caption, price, status, created_at, profiles!user_id(display_name), find_likes(user_id)";
 export async function getFinds({ userIds, storeId, limit = 60 } = {}) {
   let q = sb.from("finds").select(FIND_COLS).eq("status", "live").order("created_at", { ascending: false }).limit(limit);
   if (userIds) q = q.in("user_id", userIds.length ? userIds : ["00000000-0000-0000-0000-000000000000"]);
@@ -217,7 +217,7 @@ export async function getProfileCard(id) {
 
 export async function getList(id) {
   const { data, error } = await sb.from("lists")
-    .select("id, name, shared, owner_id, profiles(display_name), list_items(store_id, added_at)").eq("id", id).maybeSingle();
+    .select("id, name, shared, owner_id, profiles!owner_id(display_name), list_items(store_id, added_at)").eq("id", id).maybeSingle();
   if (error) throw error;
   return data && { ...data, items: data.list_items.sort((a, b) => a.added_at.localeCompare(b.added_at)).map((i) => i.store_id) };
 }
