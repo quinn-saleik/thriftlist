@@ -350,3 +350,20 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
   border-bottom: 1.5px dashed rgba(43,29,20,.25); padding: 8px 2px; cursor: pointer; font: inherit; color: inherit; }
 .glist i { grid-row: span 2; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
 .glist small { color: var(--ink-soft); font-size: 12px; }
+
+/* events: What's on */
+#eventsDlg header { display: flex; justify-content: space-between; align-items: center; }
+.evkinds { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+.kchip { border: var(--line); border-radius: 999px; padding: 3px 11px; font: inherit; font-size: 13px; font-weight: 700; background: var(--card); cursor: pointer; }
+.kchip.on { background: var(--tomato); color: var(--card); }
+.evlist { list-style: none; margin: 0; padding: 0; }
+.evcard { display: flex; gap: 10px; width: 100%; text-align: left; background: var(--card); border: var(--line); border-radius: 14px; padding: 10px 12px;
+  margin-bottom: 8px; box-shadow: 2px 2px 0 var(--ink); font: inherit; color: inherit; cursor: pointer; }
+.evcard span { flex: 1; } .evcard b { display: block; font-size: 15px; } .evcard small { display: block; color: var(--ink-soft); font-size: 13px; }
+.evcard em { font-style: normal; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.evchip { display: inline-block; font-style: normal; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 8px; font-size: 11px; font-weight: 800; margin-top: 4px; }
+.pend { background: var(--sel); border: 2px dashed var(--ink); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+.pend small { display: block; color: var(--ink-soft); }
+#evForm label { display: block; margin: 8px 0; font-weight: 700; font-size: 14px; }
+#evForm input, #evForm select, #evForm textarea { display: block; width: 100%; margin-top: 4px; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); font: inherit; font-size: 16px; font-weight: 400; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

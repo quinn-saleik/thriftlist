@@ -1,0 +1,26 @@
+{
+ "note": "Curated events and repeating deals. Friends' suggestions live in Supabase (events table) and show once Quinn approves them.",
+ "events": [
+  {"id": "gw-senior", "title": "Goodwill Senior Wednesdays (60+)", "kind": "deal", "weekly_day": 3,
+   "stores_match": "^Goodwill", "notes": "Discount on regular-priced items with ID. Needs a free True Blue Rewards account.",
+   "url": "https://giveit2goodwill.org/shop/", "source": "giveit2goodwill.org/shop (checked 2026-12-15)"},
+  {"id": "gw-military", "title": "Goodwill Military Thursdays", "kind": "deal", "weekly_day": 4,
+   "stores_match": "^Goodwill", "notes": "For active-duty service members and veterans, with ID. Needs a free True Blue Rewards account.",
+   "url": "https://giveit2goodwill.org/shop/", "source": "giveit2goodwill.org/shop (checked 2026-12-15)"},
+  {"id": "gw-saturday", "title": "Goodwill Saturday sale", "kind": "deal", "weekly_day": 6,
+   "stores_match": "^Goodwill", "notes": "Weekly sale day; check the in-store Color of the Week sign. Needs a free True Blue Rewards account.",
+   "url": "https://giveit2goodwill.org/shop/", "source": "giveit2goodwill.org/shop (checked 2026-12-15)"},
+  {"id": "nfm-2026-12", "title": "Nashville Flea Market", "kind": "flea", "starts_on": "2026-12-18", "ends_on": "2026-12-20",
+   "place": "Nashville Fairgrounds, 401 Wingrove St", "url": "https://www.thefairgroundsnashville.gov/events/index.asp",
+   "source": "Fairgrounds events page (checked 2026-12-15)"},
+  {"id": "nfm-2027-01", "title": "Nashville Flea Market", "kind": "flea", "starts_on": "2027-01-22", "ends_on": "2027-01-24",
+   "place": "Nashville Fairgrounds, 401 Wingrove St", "url": "https://www.thefairgroundsnashville.gov/events/index.asp",
+   "source": "Fairgrounds events page (checked 2026-12-15)"},
+  {"id": "fiddlers-2027", "title": "Fiddlers Antique Show", "kind": "sale", "starts_on": "2027-02-10", "ends_on": "2027-02-13",
+   "place": "Nashville Fairgrounds, 401 Wingrove St", "url": "https://www.thefairgroundsnashville.gov/events/index.asp",
+   "source": "Fairgrounds events page (checked 2026-12-15)"},
+  {"id": "nfm-2027-02", "title": "Nashville Flea Market", "kind": "flea", "starts_on": "2027-02-26", "ends_on": "2027-02-28",
+   "place": "Nashville Fairgrounds, 401 Wingrove St", "url": "https://www.thefairgroundsnashville.gov/events/index.asp",
+   "source": "Fairgrounds events page (checked 2026-12-15)"}
+ ]
+}

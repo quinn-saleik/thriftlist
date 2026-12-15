@@ -169,3 +169,18 @@ export async function setListItem(listId, storeId, on) {
   const { error } = await q;
   if (error) throw error;
 }
+
+// ---------- events (migration-003) ----------
+export async function getEvents() {
+  const { data, error } = await sb.from("events").select("*").order("created_at");
+  if (error) throw error;
+  return data;
+}
+export async function suggestEvent(ev) {
+  const { error } = await sb.from("events").insert({ ...ev, status: "pending" });
+  if (error) throw error;
+}
+export async function setEventStatus(id, status) {
+  const { error } = await sb.from("events").update({ status }).eq("id", id);
+  if (error) throw error;
+}

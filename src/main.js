@@ -14,6 +14,7 @@ import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as db from "./supabase.js";
 import { GUIDES, guideById, shopsIn } from "./guides.js";
+import { agenda, whenLabel, EVENT_KINDS } from "./events.js";
 
 // ---------- theme ----------
 const theme = pickTheme();
@@ -159,7 +160,7 @@ function renderList() {
   document.querySelectorAll(".modes [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === state.mode)));
   const chip = $("#listChip");
   chip.hidden = !state.viewList;
-  if (state.viewList) chip.innerHTML = `Showing list: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
+  if (state.viewList) chip.innerHTML = `Showing: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
   $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
   $("#list").innerHTML = giveIntro() + newShelf(list) + (list.length
     ? list.map(card).join("")
@@ -846,6 +847,114 @@ async function openLists() {
   if (!dlg.open) dlg.showModal();
 }
 
+// ---------- events: "What's on" ----------
+const ev = { curated: [], db: [], kind: "all" };
+async function loadEvents() {
+  try { ev.curated = (await (await fetch(`${import.meta.env.BASE_URL}data/events.json`)).json()).events; } catch (e) { console.warn(e); }
+  if (db.sb) { try { ev.db = await db.getEvents(); } catch (e) { console.warn("events table not ready", e.message); } }
+}
+function nashvilleToday() {
+  const [m, d, y] = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
+    .format(new Date()).split("/").map(Number);
+  return new Date(y, m - 1, d);
+}
+function eventWhere(e) {
+  if (e.store_id && state.byId[e.store_id]) return state.byId[e.store_id].name;
+  if (e.stores_match) { const n = state.stores.filter((s) => new RegExp(e.stores_match, "i").test(s.name)).length; return `All ${n} ${e.title.split(" ")[0]} stores nearby`; }
+  return e.place || "";
+}
+function evItem(o, i) {
+  const e = o.e, k = EVENT_KINDS[e.kind];
+  return `<li><button class="evcard" data-ev="${i}"><span><b>${esc(e.title)}</b><small>${esc(eventWhere(e))}</small>
+    <i class="evchip" style="--bg:${k.color}">${esc(k.one)}</i></span><em>${esc(whenLabel(o))}</em></button></li>`;
+}
+async function openEvents(kind = ev.kind) {
+  ev.kind = kind;
+  const dlg = $("#eventsDlg");
+  const approved = [...ev.curated, ...ev.db.filter((e) => e.status === "approved")];
+  const sections = agenda(approved, nashvilleToday(), kind);
+  const flat = sections.flatMap((x) => x.items);
+  const pending = ev.db.filter((e) => e.status === "pending");
+  const isAdmin = !!state.profile?.is_admin;
+  let n = 0;
+  dlg.innerHTML = `<header><h2 class="hey">What's on</h2><button class="link" data-x="close">Close</button></header>
+    <div class="chips evkinds">${[["all", "All"], ...Object.entries(EVENT_KINDS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
+      `<button class="kchip${k === kind ? " on" : ""}" data-kind="${k}">${l}</button>`).join("")}</div>
+    ${isAdmin && pending.length ? `<h3 class="sub">Waiting for your OK (${pending.length})</h3><ul class="evlist">${pending.map((e) => `<li class="pend">
+      <b>${esc(e.title)}</b> <small>${esc(EVENT_KINDS[e.kind]?.one || e.kind)} · ${e.weekly_day != null ? `every ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][e.weekly_day]}` : esc(e.starts_on + (e.ends_on ? ` to ${e.ends_on}` : ""))} · ${esc(eventWhere(e))}</small>
+      ${e.notes ? `<p class="fine">${esc(e.notes)}</p>` : ""}${e.url ? `<p class="fine"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)}</a></p>` : ""}
+      <div class="btnrow"><button class="pill" data-approve="${e.id}">Approve</button><button class="pill ghost" data-reject="${e.id}">Reject</button></div></li>`).join("")}</ul>` : ""}
+    ${sections.length ? sections.map((sec) => `<h3 class="sub">${esc(sec.name)}</h3><ul class="evlist">${sec.items.map((o) => evItem(o, n++)).join("")}</ul>`).join("")
+      : `<p class="muted">Nothing listed yet. Know of a sale or pop-up? Add it.</p>`}
+    <p><button class="pill" data-x="suggest">+ Suggest an event</button></p>
+    ${!isAdmin && pending.length ? `<p class="fine">Your suggestion${pending.length > 1 ? "s are" : " is"} waiting for approval.</p>` : ""}`;
+  dlg.onclick = async (e) => {
+    if (e.target === dlg) { dlg.close(); return; }
+    const k = e.target.closest("[data-kind]")?.dataset.kind;
+    if (k) { openEvents(k); return; }
+    const x = e.target.closest("[data-x]")?.dataset.x;
+    if (x === "close") { dlg.close(); return; }
+    if (x === "suggest") { openSuggestEvent(); return; }
+    const ap = e.target.closest("[data-approve],[data-reject]");
+    if (ap) {
+      try {
+        await db.setEventStatus(+(ap.dataset.approve || ap.dataset.reject), ap.dataset.approve ? "approved" : "rejected");
+        await loadEvents(); openEvents();
+      } catch (err) { toast(`Couldn't update: ${err.message || err}`); }
+      return;
+    }
+    const i = e.target.closest("[data-ev]")?.dataset.ev;
+    if (i == null) return;
+    const it = flat[+i].e;
+    if (it.store_id && state.byId[it.store_id]) { dlg.close(); select(it.store_id, { fly: true, scroll: true }); }
+    else if (it.stores_match) {
+      const ids = state.stores.filter((s) => new RegExp(it.stores_match, "i").test(s.name)).map((s) => s.id);
+      dlg.close(); showListOnMap({ id: it.id, name: it.title, items: ids });
+    } else if (it.url) window.open(it.url, "_blank", "noopener");
+  };
+  if (!dlg.open) dlg.showModal();
+}
+
+function openSuggestEvent() {
+  if (!db.sb || !state.user) { toast("Sign in to suggest an event"); openAccount(); return; }
+  const dlg = $("#eventsDlg");
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  dlg.innerHTML = `<form id="evForm"><header><h2>Suggest an event</h2><button class="link" type="button" data-x="back">Back</button></header>
+    <p class="muted">Quinn checks every suggestion before it shows up.</p>
+    <label>What is it? <input name="title" required minlength="3" maxlength="120" placeholder="e.g. $1 Sunday at ThriftSmart"></label>
+    <label>Type <select name="kind">${Object.entries(EVENT_KINDS).map(([k, v]) => `<option value="${k}">${v.one}</option>`).join("")}</select></label>
+    <label>When <select name="when"><option value="once">On a date</option><option value="weekly">Every week</option></select></label>
+    <div class="row2" id="evDates"><label>Starts <input type="date" name="starts_on"></label><label>Ends <input type="date" name="ends_on"></label></div>
+    <label id="evDay" hidden>Every <select name="weekly_day">${days.map((d, i) => `<option value="${i}">${d}</option>`).join("")}</select></label>
+    <div class="row2"><label>From <input name="start_time" maxlength="20" placeholder="10am"></label><label>To <input name="end_time" maxlength="20" placeholder="4pm"></label></div>
+    <label>At which shop? <input name="shop" list="shopNames" placeholder="Start typing a shop, or leave blank"></label>
+    <datalist id="shopNames">${state.stores.map((s) => `<option value="${esc(s.name)}">`).join("")}</datalist>
+    <label>Or where <input name="place" maxlength="160" placeholder="Address or venue"></label>
+    <label>Link <input name="url" type="url" maxlength="400" placeholder="https://"></label>
+    <label>Notes <textarea name="notes" maxlength="600" rows="2"></textarea></label>
+    <button class="pill tomato">Send for approval</button></form>`;
+  const f = $("#evForm");
+  f.when.addEventListener("change", () => { $("#evDates").hidden = f.when.value === "weekly"; $("#evDay").hidden = f.when.value !== "weekly"; });
+  dlg.onclick = (e) => { if (e.target.closest("[data-x=back]")) openEvents(); else if (e.target === dlg) dlg.close(); };
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const shop = state.stores.find((s) => s.name === v.shop);
+    const weekly = v.when === "weekly";
+    if (!weekly && !v.starts_on) { toast("Pick a start date"); return; }
+    try {
+      await db.suggestEvent({
+        title: v.title.trim(), kind: v.kind, weekly_day: weekly ? +v.weekly_day : null,
+        starts_on: weekly ? null : v.starts_on, ends_on: weekly ? null : (v.ends_on || null),
+        start_time: v.start_time || null, end_time: v.end_time || null, store_id: shop?.id || null,
+        place: v.place || (shop ? null : v.shop || null), url: v.url || null, notes: v.notes || null,
+      });
+      toast("Thanks! Sent for approval.");
+      await loadEvents(); openEvents();
+    } catch (err) { toast(`Couldn't send: ${err.message || err}`); }
+  });
+}
+
 // ---------- neighborhood guides ----------
 function guidesGrid() {
   return `<h3 class="sub">Neighborhood guides</h3><div class="guides">${GUIDES.map((g, i) => {
@@ -1121,12 +1230,13 @@ $("#listChip").addEventListener("click", (e) => {
 });
 $("#acctBtn").addEventListener("click", openAccount);
 $("#filtersBtn2").addEventListener("click", openFilters);
+$("#eventsBtn").addEventListener("click", () => openEvents());
 $("#keyBtn").addEventListener("click", () => {
   const open = $("#legend").classList.toggle("show");
   $("#keyBtn").setAttribute("aria-expanded", String(open));
 });
 // phone tab bar: Explore / Lists / Crawl / Me
-const tabActions = { lists: openLists, crawl: openCrawl, me: openAccount };
+const tabActions = { events: () => openEvents(), lists: openLists, crawl: openCrawl, me: openAccount };
 document.querySelector(".tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
@@ -1151,6 +1261,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !documen
 
 async function init() {
   legend();
+  loadEvents();
   state.stores = await loadStores();
   state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
   const shared = new URLSearchParams(location.search).get("crawl");

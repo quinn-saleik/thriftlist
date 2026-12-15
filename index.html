@@ -27,6 +27,7 @@
       <div class="search"><input id="q" type="search" placeholder="Search ThriftList…" autocomplete="off" /></div>
       <nav class="actions">
         <button id="filtersBtn" class="pill">Filters <b id="filterCount" hidden></b></button>
+        <button id="eventsBtn" class="pill">Events</button>
         <button id="listsBtn" class="pill">Lists</button>
         <button id="crawlBtn" class="pill">Crawl <b id="crawlCount" hidden></b></button>
         <button id="acctBtn" class="pill ghost" aria-label="Account"><span class="ico" aria-hidden="true">☻</span><span class="lbl">Sign in</span></button>
@@ -67,6 +68,7 @@
 
     <nav class="tabbar" aria-label="Sections">
       <button data-tab="explore" class="on"><span aria-hidden="true">🗺️</span>Explore</button>
+      <button data-tab="events"><span aria-hidden="true">📅</span>Events</button>
       <button data-tab="lists"><span aria-hidden="true">♡</span>Lists</button>
       <button data-tab="crawl"><span aria-hidden="true">🚗</span>Crawl <b id="crawlCount2" hidden></b></button>
       <button data-tab="me"><span aria-hidden="true">☻</span><i id="meLbl">Me</i></button>
@@ -77,6 +79,7 @@
     <dialog id="listsDlg" class="sheet"></dialog>
     <dialog id="acctDlg" class="sheet small"></dialog>
     <dialog id="guideDlg" class="sheet"></dialog>
+    <dialog id="eventsDlg" class="sheet"></dialog>
     <dialog id="welcomeDlg" class="sheet small" aria-label="Welcome"></dialog>
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.js"></script>
