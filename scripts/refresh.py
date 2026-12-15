@@ -264,7 +264,7 @@ def sb_headers(key):
 
 
 def supabase_reports():
-    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SECRET_KEY")
+    url, key = os.environ.get("SUPABASE_URL"), (os.environ.get("SUPABASE_SECRET_KEY") or "").strip()
     if not (url and key):
         return []
     q = url.rstrip("/") + "/rest/v1/store_requests?status=eq.open&select=id,kind,store_id,message,created_at&order=created_at"
@@ -456,7 +456,7 @@ def propose():
 
 def mark_reports():
     """After the PR is open, mark the reports it lists as handled so they aren't listed again next month."""
-    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SECRET_KEY")
+    url, key = os.environ.get("SUPABASE_URL"), (os.environ.get("SUPABASE_SECRET_KEY") or "").strip()
     p = json.load(open(f"{OUT}/proposals.json"))
     ids = [r["id"] for r in p["reports"]]
     closed_ids = [c.get("report_id") for c in p["close"] if c.get("report_id")]

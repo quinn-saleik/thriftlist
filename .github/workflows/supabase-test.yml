@@ -1,0 +1,27 @@
+name: Supabase key test
+# Manual check that the SUPABASE_SECRET_KEY secret works. Reads one row; changes nothing; never prints the key.
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try the key
+        env:
+          KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.error
+          k = os.environ.get("KEY", "")
+          s = k.strip()
+          if not s: raise SystemExit("FAIL: secret SUPABASE_SECRET_KEY is empty or missing (check the exact name).")
+          if s != k: print("Note: the secret has extra spaces or line breaks around it; they are ignored.")
+          kind = "new secret key (sb_secret_…)" if s.startswith("sb_secret_") else "PUBLISHABLE key: wrong one, use the secret key" if s.startswith("sb_publishable_") else "legacy service_role JWT" if s.count(".") == 2 else "unrecognized format"
+          print(f"Key type: {kind}, {len(s)} characters")
+          h = {"apikey": s}
+          if not s.startswith("sb_"): h["Authorization"] = f"Bearer {s}"
+          req = urllib.request.Request("https://bmkhjfewwzncpjelmqlz.supabase.co/rest/v1/store_requests?select=id&limit=1", headers=h)
+          try:
+              urllib.request.urlopen(req, timeout=20); print("PASS: key works.")
+          except urllib.error.HTTPError as e:
+              raise SystemExit(f"FAIL: HTTP {e.code} {e.read()[:200].decode(errors='replace')}")
+          PY
