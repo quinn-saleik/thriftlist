@@ -239,7 +239,7 @@ def osm_match(s, osm):
     return best[1] if best else None
 
 
-def google_lookup(s, key):
+def google_lookup(s, key, strict=True):
     q = ", ".join(x for x in (s["name"], s.get("address"), s.get("city"), s.get("state") or "TN") if x)
     req = {"textQuery": q, "maxResultCount": 1}
     if s.get("lat") is not None:  # shops with no address yet: search around their pin
@@ -255,7 +255,7 @@ def google_lookup(s, key):
     loc = p.get("location", {})
     if s.get("lat") is not None and loc and miles((s["lat"], s["lng"]), (loc["latitude"], loc["longitude"])) > 0.5:
         return None  # matched a different business
-    if similar(s["name"], p.get("displayName", {}).get("text", "")) < 0.45:
+    if strict and similar(s["name"], p.get("displayName", {}).get("text", "")) < 0.45:
         return None
     return p
 
@@ -352,8 +352,12 @@ def auto():
                 p = None  # Google matched a different place; ignore it rather than guess
             if p:
                 status = p.get("businessStatus")
-                if status == "CLOSED_PERMANENTLY":
-                    proposals["close"].append({"id": s["id"], "why": "Google lists it as permanently closed"})
+                gname = (p.get("displayName") or {}).get("text", "")
+                if status == "CLOSED_PERMANENTLY" and similar(s["name"], gname) < 0.6:
+                    # A closed listing at the same door under another name is usually a previous business.
+                    proposals["check"].append(f"{s['name']} ({s['city']}): Google shows a closed business here called \"{gname}\"; probably an old listing")
+                elif status == "CLOSED_PERMANENTLY":
+                    proposals["close"].append({"id": s["id"], "why": f"Google lists it as permanently closed (as \"{gname}\")"})
                 elif status == "CLOSED_TEMPORARILY":
                     proposals["check"].append(f"{s['name']} ({s['city']}): Google says temporarily closed")
                 elif status == "OPERATIONAL":

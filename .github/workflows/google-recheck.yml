@@ -1,0 +1,17 @@
+name: Google recheck (read-only)
+# Manual: show what Google returns for specific store ids. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "Comma-separated store ids, e.g. tn-0001,tn-0002", required: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: python3 scripts/google_recheck.py | tee -a "$GITHUB_STEP_SUMMARY"
