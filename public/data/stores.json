@@ -2693,15 +2693,16 @@
    "website": "https://www.salvationarmyusa.org",
    "phone": "615-624-8213",
    "tags": [
+    "chain",
     "charity",
-    "chain"
+    "closed"
    ],
    "approx_drive_min_est": 35,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours"
    ],
@@ -2720,7 +2721,8 @@
     "pickup": null,
     "receipt": true,
     "notes": ""
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0050",
@@ -2908,15 +2910,16 @@
    "website": "https://www.platoscloset.com",
    "phone": "615-851-1101",
    "tags": [
+    "buys_clothes",
     "chain",
-    "buys_clothes"
+    "closed"
    ],
    "approx_drive_min_est": 15,
    "source": [
     "yp"
    ],
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours"
    ],
@@ -2931,7 +2934,8 @@
      "accessories"
     ],
     "notes": "Pays on the spot. Bring clean, current styles."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0054",
@@ -3115,8 +3119,9 @@
    "website": "https://www.clothesmentor.com",
    "phone": "615-559-1066",
    "tags": [
+    "buys_clothes",
     "chain",
-    "buys_clothes"
+    "closed"
    ],
    "approx_drive_min_est": 15,
    "source": [
@@ -3124,7 +3129,7 @@
     "yp"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/ ; https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours"
    ],
@@ -3139,7 +3144,8 @@
      "handbags"
     ],
     "notes": "Pays on the spot."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0058",
@@ -4232,6 +4238,7 @@
    "website": "https://www.musiccityvtg.com",
    "phone": "615-915-4123",
    "tags": [
+    "closed",
     "curated"
    ],
    "approx_drive_min_est": 15,
@@ -4247,7 +4254,8 @@
    "notes": "Address/hours from store site",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0081",
@@ -5657,7 +5665,9 @@
    "hours": "",
    "website": "https://facebook.com/Uniquethriftnashville",
    "phone": "615-460-0022",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 15,
    "source": [
     "greenm"
@@ -5672,7 +5682,8 @@
    "osm_id": "way/490437416",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0113",
@@ -5754,7 +5765,8 @@
    "website": "https://osdtn.org/thrift-store/",
    "phone": "615-248-2447",
    "tags": [
-    "charity"
+    "charity",
+    "closed"
    ],
    "approx_drive_min_est": 15,
    "source": [
@@ -5778,7 +5790,8 @@
     "receipt": null,
     "notes": "Call ahead for large items."
    },
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0115",
@@ -5845,13 +5858,15 @@
    "hours": "",
    "website": "",
    "phone": "615-240-6511",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 15,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -5859,7 +5874,8 @@
    ],
    "notes": "Bellevue",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0117",
@@ -6006,6 +6022,7 @@
    "website": "http://www.decentfolkvintage.com",
    "phone": "615-942-8490",
    "tags": [
+    "closed",
     "curated"
    ],
    "approx_drive_min_est": 15,
@@ -6013,14 +6030,15 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0121",
@@ -6048,6 +6066,7 @@
    "website": "http://www.designerrenaissance.com",
    "phone": "615-297-8822",
    "tags": [
+    "closed",
     "curated"
    ],
    "approx_drive_min_est": 15,
@@ -6055,7 +6074,7 @@
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
@@ -6070,7 +6089,8 @@
      "accessories"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0122",
@@ -6779,7 +6799,9 @@
    "hours": "",
    "website": "http://www.f-keepers.com/",
    "phone": "615-851-5915",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 20,
    "source": [
     "yp"
@@ -6801,7 +6823,8 @@
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
    },
-   "website_source": "Google"
+   "website_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0137",
@@ -6922,13 +6945,15 @@
    "hours": "",
    "website": "",
    "phone": "615-826-1955",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 25,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -6944,7 +6969,8 @@
      "home"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0140",
@@ -6971,13 +6997,15 @@
    "hours": "",
    "website": "",
    "phone": "615-826-7050",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 25,
    "source": [
     "yp"
    ],
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -6985,7 +7013,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0141",
@@ -7709,13 +7738,15 @@
    "hours": "",
    "website": "",
    "phone": "615-247-8447",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 20,
    "source": [
     "yp"
    ],
    "source_url": "https://www.yellowpages.com/brentwood-tn/platos-closet",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -7731,7 +7762,8 @@
      "misc"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0158",
@@ -7851,13 +7883,15 @@
    "hours": "Tue-Sat 10am-5pm",
    "website": "http://www.thedragonflymj.com/",
    "phone": "615-758-4700",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 25,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "org_type"
    ],
@@ -7872,7 +7906,8 @@
      "home"
     ],
     "notes": "Paid when your item sells; ask about their split and intake days."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0161",
@@ -8042,7 +8077,9 @@
    "hours": "",
    "website": "",
    "phone": "615-944-4669",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 25,
    "source": [
     "cl"
@@ -8057,7 +8094,8 @@
    "notes": "MCM furniture",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0165",
@@ -8085,7 +8123,8 @@
    "website": "http://gargoylesfrenchdecor.com/",
    "phone": "630-460-4097",
    "tags": [
-    "appointment"
+    "appointment",
+    "closed"
    ],
    "approx_drive_min_est": 25,
    "source": [
@@ -8103,7 +8142,8 @@
    "org_note": "Independent local shop.",
    "phone_source": "Google",
    "website_source": "Google",
-   "zip_source": "Google"
+   "zip_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0166",
@@ -8421,14 +8461,15 @@
    "website": "http://www.ourthriftstore.org",
    "phone": "615-591-9612",
    "tags": [
-    "charity"
+    "charity",
+    "closed"
    ],
    "approx_drive_min_est": 25,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "tags",
@@ -8445,7 +8486,8 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0173",
@@ -8472,20 +8514,23 @@
    "hours": "Mon-Sat 10am-5pm",
    "website": "https://www.creeksidetradingcompany.com",
    "phone": "617-628-8139",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 25,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "org_type"
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0174",
@@ -9262,7 +9307,8 @@
    "website": "https://steeredstraightthriftstore.org/",
    "phone": "615-896-5730",
    "tags": [
-    "charity"
+    "charity",
+    "closed"
    ],
    "approx_drive_min_est": 35,
    "source": [
@@ -9287,7 +9333,8 @@
     "receipt": null,
     "notes": "Call ahead for large items."
    },
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0192",
@@ -9888,13 +9935,15 @@
    "hours": "",
    "website": "",
    "phone": "931-773-3004",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 60,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -9902,7 +9951,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0206",
@@ -10268,14 +10318,15 @@
    "website": "http://www.progressivedirections.org/",
    "phone": "931-905-0900",
    "tags": [
-    "charity"
+    "charity",
+    "closed"
    ],
    "approx_drive_min_est": 50,
    "source": [
     "atlas"
    ],
    "source_url": "https://thriftshopatlas.com/tennessee/",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "org_type"
@@ -10291,7 +10342,8 @@
     "pickup": null,
     "receipt": null,
     "notes": "Call ahead for large items."
-   }
+   },
+   "closed": true
   },
   {
    "id": "tn-0215",
@@ -10367,7 +10419,9 @@
    "hours": "",
    "website": "",
    "phone": "931-896-1634",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 50,
    "source": [
     "clv"
@@ -10381,7 +10435,8 @@
    "notes": "",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0217",
@@ -10489,7 +10544,9 @@
    "hours": "",
    "website": "https://www.patches-collectibles.com/",
    "phone": "615-812-3169",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 50,
    "source": [
     "atlas"
@@ -10503,7 +10560,8 @@
    "notes": "",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "website_source": "Google"
+   "website_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0220",
@@ -10737,7 +10795,9 @@
    "hours": "",
    "website": "",
    "phone": "931-906-5600",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 50,
    "source": [
     "clv"
@@ -10753,7 +10813,8 @@
    "notes": "",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "phone_source": "Google"
+   "phone_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0227",
@@ -11041,6 +11102,7 @@
    "website": "http://www.antiquearchaeology.com/",
    "phone": "615-810-9906",
    "tags": [
+    "closed",
     "curated"
    ],
    "approx_drive_min_est": 15,
@@ -11057,7 +11119,8 @@
    "notes": "American Pickers TV store; part merch shop",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "website_source": "Google"
+   "website_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0234",
@@ -11086,6 +11149,7 @@
    "website": "",
    "phone": "629-333-5230",
    "tags": [
+    "closed",
     "multi_vendor"
    ],
    "approx_drive_min_est": 15,
@@ -11093,7 +11157,7 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -11102,7 +11166,8 @@
    ],
    "notes": "Bellevue; also houses The French Den, ReNew II booths",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0235",
@@ -11174,6 +11239,7 @@
    "website": "",
    "phone": "615-297-5514",
    "tags": [
+    "closed",
     "curated"
    ],
    "approx_drive_min_est": 15,
@@ -11181,7 +11247,7 @@
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -11190,7 +11256,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0237",
@@ -11297,13 +11364,15 @@
    "hours": "",
    "website": "",
    "phone": "615-507-0179",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": 15,
    "source": [
     "nivessa"
    ],
    "source_url": "https://nivessa.com/antique_store/united-states/tn/nashville",
-   "last_verified": "2026-12-13",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "hours",
     "website",
@@ -11312,7 +11381,8 @@
    ],
    "notes": "",
    "org_type": "local_business",
-   "org_note": "Independent local shop."
+   "org_note": "Independent local shop.",
+   "closed": true
   },
   {
    "id": "tn-0240",
@@ -11383,6 +11453,7 @@
    "website": "http://millcreekmercantiletn.com/",
    "phone": "615-760-5617",
    "tags": [
+    "closed",
     "multi_vendor"
    ],
    "approx_drive_min_est": 15,
@@ -11399,7 +11470,8 @@
    "notes": "",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "website_source": "Google"
+   "website_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0242",
@@ -11554,6 +11626,7 @@
    "website": "http://phoenix-flea-market.edan.io/",
    "phone": "615-847-1044",
    "tags": [
+    "closed",
     "multi_vendor"
    ],
    "approx_drive_min_est": 20,
@@ -11571,7 +11644,8 @@
    "osm_id": "node/11047047397",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "website_source": "Google"
+   "website_source": "Google",
+   "closed": true
   },
   {
    "id": "tn-0246",
@@ -12363,13 +12437,15 @@
    "hours": "",
    "website": "",
    "phone": "629-333-5230",
-   "tags": [],
+   "tags": [
+    "closed"
+   ],
    "approx_drive_min_est": null,
    "source": [
     "osm"
    ],
    "source_url": "https://www.openstreetmap.org/node/12587625534",
-   "last_verified": "2026-12-14",
+   "last_verified": "2026-12-15",
    "uncertain_fields": [
     "types",
     "price_level",
@@ -12377,7 +12453,8 @@
    ],
    "notes": "Suggested by the monthly check (OpenStreetMap)",
    "osm_id": "node/12587625534",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "closed": true
   },
   {
    "id": "tn-0264",
