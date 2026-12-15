@@ -25,11 +25,11 @@
     <header class="top">
       <h1 class="logo">ThriftList <span>Nashville</span></h1>
       <div class="search"><input id="q" type="search" placeholder="Search ThriftList…" autocomplete="off" /></div>
+      <button id="meAv" class="meav phone-only" aria-label="Sign in"><span class="avsm">☻</span></button>
       <nav class="actions">
         <button id="filtersBtn" class="pill">Filters <b id="filterCount" hidden></b></button>
         <button id="eventsBtn" class="pill">Community</button>
-        <button id="listsBtn" class="pill">Lists</button>
-        <button id="crawlBtn" class="pill">Crawl <b id="crawlCount" hidden></b></button>
+        <button id="listsBtn" class="pill">Lists <b id="crawlCount" hidden></b></button>
         <button id="aboutBtn" class="pill">About</button>
         <button id="acctBtn" class="pill ghost" aria-label="Account"><span class="ico" aria-hidden="true">☻</span><span class="lbl">Sign in</span></button>
       </nav>
@@ -37,7 +37,6 @@
 
     <main class="layout">
       <section class="side">
-        <button id="marquee" class="marquee" hidden aria-label="This week's sales and deals"></button>
         <div class="moderow">
           <div class="modes" role="tablist" aria-label="What are you doing?">
             <button role="tab" data-mode="shop">Shop</button>
@@ -63,17 +62,14 @@
       <section class="mapwrap">
         <div id="map"></div>
         <div class="legend" id="legend"></div>
-        <button id="keyBtn" class="pill phone-only" aria-expanded="false">Key</button>
       </section>
     </main>
 
     <nav class="tabbar" aria-label="Sections">
       <button data-tab="explore" class="on"><span aria-hidden="true">🗺️</span>Explore</button>
       <button data-tab="events"><span aria-hidden="true">📸</span>Community</button>
-      <button data-tab="lists"><span aria-hidden="true">♡</span>Lists</button>
-      <button data-tab="crawl"><span aria-hidden="true">🚗</span>Crawl <b id="crawlCount2" hidden></b></button>
+      <button data-tab="lists"><span aria-hidden="true">♡</span>Lists <b id="crawlCount2" hidden></b></button>
       <button data-tab="about"><span aria-hidden="true">ⓘ</span>About</button>
-      <button data-tab="me"><span aria-hidden="true">☻</span><i id="meLbl">Me</i></button>
     </nav>
 
     <dialog id="filtersDlg" class="sheet"></dialog>

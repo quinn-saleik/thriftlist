@@ -104,6 +104,33 @@ export async function setDisplayName(userId, name) {
   if (!data?.length) throw new Error("no profile row for this account");
 }
 
+// ---------- thrifter profile ----------
+export async function updateProfile(userId, fields) {
+  const { error } = await sb.from("profiles").update(fields).eq("id", userId);
+  if (error) throw error;
+}
+export async function addDonation(row) {
+  const { error } = await sb.from("donations").insert(row);
+  if (error) throw error;
+}
+export async function deleteDonation(id) {
+  const { error } = await sb.from("donations").delete().eq("id", id);
+  if (error) throw error;
+}
+export async function myDonations(userId) {
+  const { data, error } = await sb.from("donations").select("id, store_id, items, given_on, public").eq("user_id", userId).order("given_on", { ascending: false });
+  if (error) throw error;
+  return data;
+}
+export async function postCrawl(row) {
+  const { error } = await sb.from("crawl_posts").insert(row);
+  if (error) throw error;
+}
+export async function deleteCrawlPost(id) {
+  const { error } = await sb.from("crawl_posts").delete().eq("id", id);
+  if (error) throw error;
+}
+
 export async function signIn(email) {
   const redirect = location.origin + location.pathname;
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } });
@@ -159,7 +186,7 @@ export async function joinList(listId, token) {
 }
 
 // ---------- finds, follows, likes (migration-004) ----------
-const FIND_COLS = "id, user_id, store_id, photo, caption, price, status, created_at, profiles!user_id(display_name), find_likes(user_id)";
+const FIND_COLS = "id, user_id, store_id, photo, caption, price, for_tag, status, created_at, profiles!user_id(display_name), find_likes(user_id)";
 export async function getFinds({ userIds, storeId, limit = 60 } = {}) {
   let q = sb.from("finds").select(FIND_COLS).eq("status", "live").order("created_at", { ascending: false }).limit(limit);
   if (userIds) q = q.in("user_id", userIds.length ? userIds : ["00000000-0000-0000-0000-000000000000"]);
@@ -173,9 +200,11 @@ export async function hiddenFinds() {
   if (error) throw error;
   return data;
 }
-export async function postFind(userId, file, storeId, caption, price) {
+export async function postFind(userId, file, storeId, caption, price, wish = null) {
   const [photo] = await uploadPhotos(userId, [file]);
-  const { error } = await sb.from("finds").insert({ store_id: storeId, photo, caption: caption || null, price: price || null });
+  const row = { store_id: storeId, photo, caption: caption || null, price: price || null };
+  if (wish) Object.assign(row, { for_user: wish.user, for_tag: wish.tag });
+  const { error } = await sb.from("finds").insert(row);
   if (error) throw error;
 }
 export async function deleteFind(id) {
@@ -207,12 +236,16 @@ export async function setFollow(userId, otherId, on) {
 }
 export async function getProfileCard(id) {
   const [p, finds, followers, lists] = await Promise.all([
-    sb.from("profiles").select("id, display_name").eq("id", id).maybeSingle(),
+    sb.from("profiles").select("*").eq("id", id).maybeSingle(),
     getFinds({ userIds: [id], limit: 30 }),
     sb.from("follows").select("follower", { count: "exact", head: true }).eq("followee", id),
     sb.from("lists").select("id, name, list_items(store_id)").eq("owner_id", id).eq("shared", true),
   ]);
-  return { profile: p.data, finds, followers: followers.count || 0, lists: (lists.data || []).map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) })) };
+  const [dons, crawls] = await Promise.all([
+    sb.from("donations").select("id, store_id, items, given_on, public").eq("user_id", id).order("given_on", { ascending: false }).limit(30),
+    sb.from("crawl_posts").select("*").eq("user_id", id).order("created_at", { ascending: false }).limit(10),
+  ]);
+  return { profile: p.data, finds, donations: dons.data || [], crawls: crawls.data || [], followers: followers.count || 0, lists: (lists.data || []).map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) })) };
 }
 
 export async function getList(id) {

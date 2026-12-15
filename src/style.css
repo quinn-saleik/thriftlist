@@ -67,7 +67,7 @@ h1, h2, h3, h4 { margin: 0; }
 .danger { color: var(--tomato); }
 
 /* ---------- layout: list + map side by side ---------- */
-.layout { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; height: calc(100dvh - var(--top) - env(safe-area-inset-top)); }
+.layout { display: grid; grid-template-columns: clamp(420px, 36vw, 600px) 1fr; height: calc(100dvh - var(--top) - env(safe-area-inset-top)); }
 .side { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: var(--line); }
 .mapwrap { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
@@ -475,3 +475,47 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #fbForm .pill { justify-self: start; }
 .thanks { font-weight: 800; font-size: 16px; }
 @media (max-width: 760px) { .tabbar button { font-size: 9.5px; } }
+
+/* ---------- 4-tab simplification ---------- */
+.crawlcard { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--mustard); border: var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); margin: 4px 0 14px; }
+.crawlcard .ccic { font-size: 24px; }
+.crawlcard b { display: block; font-size: 16px; }
+.crawlcard small { color: var(--ink); opacity: .75; }
+.crawlcard > span:last-child { margin-left: auto; font-size: 22px; font-weight: 800; }
+#listsDlg .shelfwrap { margin: 0 -18px 8px; }
+#listsDlg .shelf { padding-left: 18px; scroll-padding-inline: 18px; }
+.keyrow { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.keyrow span { display: flex; align-items: center; gap: 6px; }
+.keyrow i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
+.sellsw { background: #e3f3ef; border: var(--line); border-radius: 12px; padding: 10px 12px; }
+
+/* ---------- Me / profiles ---------- */
+.meav { border: 0; background: none; padding: 0; cursor: pointer; flex: none; }
+.avsm { width: 38px; height: 38px; border-radius: 50%; border: var(--line); background: var(--mustard); display: grid; place-items: center; font-weight: 800; font-size: 16px; object-fit: cover; box-shadow: 2px 2px 0 var(--ink); }
+.avatar { width: 64px; height: 64px; border-radius: 50%; border: var(--line); background: var(--mustard); display: grid; place-items: center; font-family: var(--display-font); font-size: 28px; object-fit: cover; flex: none; box-shadow: 3px 3px 0 var(--ink); }
+.tcard { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.tcard .tmain { flex: 1; min-width: 0; }
+.tcard h2 { margin: 0 0 4px; font-size: 22px; overflow-wrap: anywhere; }
+.tcard p { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tcard .bio { display: block; font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.donform { display: grid; gap: 8px; }
+.donform input:not([type=checkbox]) { font: inherit; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); width: 100%; box-sizing: border-box; }
+.donform .btnrow { align-items: center; }
+.donform input[type=date] { width: auto; flex: 1; }
+.mini-sw { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 700; }
+.donlist { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.donlist li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
+.donlist li small { color: var(--ink-soft); flex: 1; }
+.wish { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+.wish li { display: flex; justify-content: space-between; align-items: center; background: #fff3d4; border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: 14px; }
+.wishnote { background: #fff3d4; border: 1.5px solid var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
+.crawlpost { background: var(--card); border: var(--line); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 2px 2px 0 var(--ink); }
+.crawlpost ol { margin: 6px 0 8px; padding-left: 20px; font-size: 14px; }
+.fgrid.small { grid-template-columns: repeat(3, 1fr); margin-bottom: 8px; }
+.avrow { display: flex; gap: 12px; align-items: center; }
+#profForm { display: grid; gap: 10px; }
+#profForm label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+#profForm input:not([type=file]), #profForm select { font: inherit; font-weight: 400; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); width: 100%; box-sizing: border-box; }
+.me header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }

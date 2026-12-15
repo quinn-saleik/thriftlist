@@ -14,7 +14,8 @@ import {
 import { openStatus, nashvilleNow } from "./hours.js";
 import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP_CHOICES } from "./generate.js";
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
-import * as db from "./supabase.js";
+import * as dbModule from "./supabase.js";
+const db = { ...dbModule }; // plain object so dev tests can stub calls
 import { GUIDES, guideById, shopsIn } from "./guides.js";
 import { agenda, whenLabel, EVENT_KINDS, occurrences } from "./events.js";
 
@@ -185,7 +186,7 @@ function spotlight() {
 function giveChips() {
   const f = state.f;
   const c = (k, l) => `<button class="kchip${f[k] ? " on" : ""}" data-gf="${k}" aria-pressed="${!!f[k]}">${l}</button>`;
-  return `<li class="gchips">${c("needed", "🔥 Most needed")}${c("pickup", "Free pickup")}${c("receipt", "Tax receipt")}<button class="kchip sellchip" data-gomode="sell">💵 Selling instead?</button></li>`;
+  return `<li class="gchips">${c("needed", "🔥 Most needed")}${c("pickup", "Free pickup")}${c("receipt", "Tax receipt")}</li>`;
 }
 function impactCard() {
   if (!good.impact) return "";
@@ -230,7 +231,7 @@ function renderList() {
   chip.hidden = !state.viewList;
   if (state.viewList) chip.innerHTML = `Showing: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
   $("#resultCount").textContent = `${list.length} spot${list.length === 1 ? "" : "s"}`;
-  $("#list").innerHTML = giveIntro() + newShelf(list) + (list.length
+  $("#list").innerHTML = giveIntro() + (list.length
     ? list.map(card).join("")
     : `<li class="empty">Nothing matches. Loosen a filter?</li>`) +
     `<li class="addshop"><button class="link" id="addShopLink">Missing a shop? Add it</button></li>`;
@@ -263,7 +264,6 @@ function isNew(s) {
   return s.added && (Date.now() - new Date(s.added + "T12:00:00").getTime()) / 864e5 <= NEW_DAYS;
 }
 function newShelf(list) {
-  if (state.f.q || state.viewList) return "";
   const fresh = list.filter(isNew).sort((a, b) => b.added.localeCompare(a.added));
   if (!fresh.length) return "";
   return `<li class="shelfwrap"><h3>New this month <small>${fresh.length}</small></h3><div class="shelf">${fresh.map((s) => `
@@ -605,6 +605,8 @@ function openFilters() {
   const dlg = $("#filtersDlg");
   dlg.innerHTML = `<form method="dialog" id="ff">
     <header><h2>Filters</h2><button class="link" type="button" id="clearF">Clear all</button></header>
+    ${state.mode !== "shop" ? `<label class="switch sellsw"><input type="checkbox" name="selling" ${state.mode === "sell" ? "checked" : ""}> 💵 Selling instead <i>(show shops that pay cash or credit)</i></label>` : ""}
+    <h4>Key</h4><div class="keyrow">${Object.values(state.mode === "shop" ? KINDS : ORGS).map((k) => `<span><i style="--c:${k.color}"></i>${esc(k.label)}</span>`).join("")}</div>
     <h4>Kind of shop</h4><div class="chips">${chipGroup("types", Object.entries(TYPE_FILTERS).map(([k, v]) => [k, v.label]), f.types)}</div>
     <h4>Price</h4><div class="chips">${chipGroup("prices", [["$", "$ cheap"], ["$$", "$$ mid"], ["$$$", "$$$ boutique"]], f.prices)}</div>
     <h4>Looking for</h4><div class="chips">${chipGroup("cats", topCategories(state.stores).map((c) => [c, pretty(c)]), f.cats)}</div>
@@ -618,6 +620,7 @@ function openFilters() {
   </form>`;
   const apply = () => {
     const fd = new FormData($("#ff"));
+    if (state.mode !== "shop" && fd.has("selling") !== (state.mode === "sell")) { setMode(fd.has("selling") ? "sell" : "give"); openFilters(); return; }
     Object.assign(state.f, {
       types: fd.getAll("types"), prices: fd.getAll("prices"), cats: fd.getAll("cats"), tags: fd.getAll("tags"),
       minRating: +fd.get("minRating") || 0, openNow: fd.has("openNow"), favOnly: fd.has("favOnly"),
@@ -803,6 +806,7 @@ function openCrawlResult() {
     <div class="btnrow">
       <a class="pill go" href="${esc(googleMapsUrl(stops, meta.start && meta.start !== "me" ? origin : null))}" target="_blank" rel="noopener">Open in Google Maps</a>
       <button class="pill" type="button" id="saveCrawlList">Save as list</button>
+      <button class="pill" type="button" id="postCrawl">Post to profile</button>
     </div>
     <div class="btnrow">
       ${meta.mode === "generated" ? `<button class="pill ghost" type="button" id="regen">↻ Regenerate</button><button class="pill ghost" type="button" id="editAns">Edit answers</button>` : ""}
@@ -835,6 +839,7 @@ function openCrawlResult() {
       toast(`Saved to Lists as "${l.name}"`);
     } catch (err) { toast(`Couldn't save: ${err.message || err}`); }
   });
+  $("#postCrawl").addEventListener("click", () => { if (!needSignIn()) postMyCrawl(); });
   $("#share").addEventListener("click", async () => {
     const url = `${location.origin}${location.pathname}?crawl=${state.crawl.join(",")}`;
     if (navigator.share) navigator.share({ title: meta.name || "Thrift crawl", url }).catch(() => {});
@@ -899,33 +904,45 @@ function storeRows(items, removable) {
     ${removable ? `<span class="ord"><button type="button" data-rmitem="${x.id}" aria-label="Remove">✕</button></span>` : ""}</li>`).join("")}</ol>`;
 }
 
+function crawlCard() {
+  const n = state.crawl.length;
+  return `<button type="button" class="crawlcard" data-x="crawl"><span class="ccic" aria-hidden="true">🚗</span>
+    <span><b>${n ? `${esc(state.crawlMeta?.name || "Your crawl")} · ${n} stop${n === 1 ? "" : "s"}` : "Plan a thrift crawl"}</b>
+    <small>${n ? "Route, arrival times and hours check" : "Pick shops or answer 6 quick questions"}</small></span><span aria-hidden="true">›</span></button>`;
+}
+const listsExtras = () => crawlCard() + newShelf(state.stores).replace(/^<li class="shelfwrap">/, '<div class="shelfwrap">').replace(/<\/li>$/, "</div>");
+
 async function openLists() {
   const dlg = $("#listsDlg");
   dlg.onclick = (e) => {
+    if (e.target.closest('[data-x="crawl"]')) { e.preventDefault(); dlg.close(); openCrawl(); return; }
+    const m = e.target.closest(".mini[data-id]");
+    if (m) { e.preventDefault(); dlg.close(); setTab("explore"); select(m.dataset.id, { fly: true }); return; }
     const g = e.target.closest("[data-guide]");
     if (g) { e.preventDefault(); openGuide(g.dataset.guide); return; }
     if (e.target === dlg) dlg.close();
   };
   if (!db.sb) {
-    dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>${guidesGrid()}</form>`;
+    dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>${listsExtras()}${guidesGrid()}</form>`;
     if (!dlg.open) dlg.showModal();
     return;
   }
   if (!state.user) {
     dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>
-      ${guidesGrid()}
+      ${listsExtras()}
       <p class="muted">Sign in to favorite shops, check off where you've been, and make lists you can share.</p>
-      <button class="pill" type="button" id="listsSignin">Sign in</button></form>`;
+      <button class="pill" type="button" id="listsSignin">Sign in</button>${guidesGrid()}</form>`;
     $("#listsSignin").addEventListener("click", () => { dlg.close(); openAccount(); });
   } else {
     const fav = builtIn("favorite"), vis = builtIn("visited");
     dlg.innerHTML = `<form method="dialog"><header><h2>Lists</h2><button class="link" value="x">Close</button></header>
-      ${guidesGrid()}
+      ${listsExtras()}
       <h3 class="sub">Your lists</h3>
       <ul class="lists">
         ${[fav, vis, ...state.lists].map((l) => `<li><button type="button" data-open="${l.id}"><span>${esc(l.name)}${l.shared ? ` <i class="tagsm">shared</i>` : ""}${l.mine === false ? ` <i class="tagsm">together</i>` : ""}</span><small>${l.items.length}</small></button></li>`).join("")}
       </ul>
       <div class="newlist"><input id="newListName" maxlength="60" placeholder="New list, e.g. Denim spots"><button class="pill" type="button" id="newListBtn">Create</button></div>
+      ${guidesGrid()}
     </form>`;
     dlg.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.open;
@@ -945,24 +962,9 @@ async function openLists() {
 const ev = { curated: [], db: [], kind: "all" };
 async function loadEvents() {
   try { ev.curated = (await (await fetch(`${import.meta.env.BASE_URL}data/events.json`)).json()).events; } catch (e) { console.warn(e); }
-  renderMarquee();
   if (db.sb) { try { ev.db = await db.getEvents(); } catch (e) { console.warn("events table not ready", e.message); } }
-  renderMarquee();
 }
-// Scrolling strip of this week's sales and deals; tap opens the agenda.
-function renderMarquee() {
-  const el = $("#marquee");
-  const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-  const seen = new Set();
-  const items = occurrences([...ev.curated, ...ev.db.filter((e) => e.status === "approved")], nashvilleToday(), 7)
-    .filter((o) => !seen.has(o.e.title) && seen.add(o.e.title))
-    .map((o) => `${o.e.title} · ${o.offset === 0 ? "TODAY" : o.offset === 1 ? "TOMORROW" : DAYS[o.date.getDay()]}`.toUpperCase());
-  el.hidden = !items.length;
-  if (!items.length) return;
-  const run = items.map((t) => `<span>★ ${esc(t)}</span>`).join("");
-  el.innerHTML = `<span class="track${reduceMotion() ? " still" : ""}" style="--dur:${Math.max(14, items.length * 5)}s">${run}${reduceMotion() ? "" : run}</span>`;
-}
-$("#marquee").addEventListener("click", () => openCommunity("events"));
+
 function nashvilleToday() {
   const [m, d, y] = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
     .format(new Date()).split("/").map(Number);
@@ -1142,6 +1144,7 @@ function openFind(f) {
   dlg.innerHTML = `<header><button class="link" data-x="back">← Finds</button><button class="link" data-x="close">Close</button></header>
     <img class="fbig" src="${esc(db.photoUrl(f.photo))}" alt="${esc(f.caption || "A find")}">
     <p><button class="link" data-user="${f.user_id}"><b>@${esc(f.profiles?.display_name || "someone")}</b></button> <small class="muted">· ${ago(f.created_at)} ago</small></p>
+    ${f.for_tag ? `<p class="wishnote">🎯 Answers a hunt: <b>${esc(f.for_tag)}</b></p>` : ""}
     ${f.caption ? `<p>${esc(f.caption)}${f.price ? ` · <b>${esc(f.price)}</b>` : ""}</p>` : f.price ? `<p><b>${esc(f.price)}</b></p>` : ""}
     ${shop ? `<p><button class="pill" data-shop="${shop.id}">📍 ${esc(shop.name)}</button></p>` : ""}
     <div class="btnrow"><button class="pill${liked ? " on" : ""}" data-like>${liked ? "♥" : "♡"} ${f.find_likes.length}</button>
@@ -1178,10 +1181,22 @@ async function openProfile(uid) {
   try { card = await db.getProfileCard(uid); } catch (err) { toast(`Couldn't load profile: ${err.message || err}`); return; }
   soc.profileFinds = card.finds;
   const me = state.user?.id === uid, following = soc.following.includes(uid);
+  const p = card.profile || {};
+  const favs = (p.fav_stores || []).map((id) => state.byId[id]).filter(Boolean);
+  const dons = card.donations.filter((d) => d.public || me);
+  if (!dlg.open) dlg.showModal();
   dlg.innerHTML = `<header><button class="link" data-x="back">← Finds</button><button class="link" data-x="close">Close</button></header>
-    <div class="pcard"><div><h2 class="hey">@${esc(card.profile?.display_name || "someone")}</h2>
-      <small class="muted">${card.finds.length} finds · ${card.followers} follower${card.followers === 1 ? "" : "s"} · ${card.lists.length} public list${card.lists.length === 1 ? "" : "s"}</small></div>
+    <div class="tcard">${avatarHtml(p)}<div class="tmain"><h2>@${esc(p.display_name || "someone")}</h2>
+      <p>${p.style ? `<span class="stk">${esc(p.style.toUpperCase())}</span>` : ""}${p.home_area ? `<small>📍 ${esc(p.home_area)}</small>` : ""}</p>
+      ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}
+      <small class="muted">${card.finds.length} finds · ${dons.length} donation${dons.length === 1 ? "" : "s"} · ${card.followers} follower${card.followers === 1 ? "" : "s"}</small></div>
       ${me ? "" : `<button class="pill${following ? " on" : ""}" data-follow>${following ? "Following" : "Follow"}</button>`}</div>
+    ${(p.badges || []).length ? badgeRow(badgeObjs(p.badges)) : ""}
+    ${favs.length ? `<h3 class="sub">Favorite shops</h3><div class="chips">${favs.map((x) => `<button class="kchip" data-shop="${x.id}">${esc(x.name)}</button>`).join("")}</div>` : ""}
+    ${(p.wishlist || []).length ? `<h3 class="sub">Hunting for</h3><ul class="wish">${p.wishlist.map((w) => `<li><span>🎯 ${esc(w)}</span>${me ? "" : `<button class="link" data-wish="${esc(w)}">I found one</button>`}</li>`).join("")}</ul>` : ""}
+    ${card.crawls.length ? `<h3 class="sub">Crawls</h3>${card.crawls.map((c) => crawlPostCard(c, card.finds)).join("")}` : ""}
+    ${dons.length ? `<h3 class="sub">Giving log</h3><ul class="donlist">${dons.slice(0, 10).map((d) => `<li><b>${esc(state.byId[d.store_id]?.name || "A drop-off")}</b><small>${esc(d.given_on)}${d.items ? ` · ${esc(d.items)}` : ""}</small></li>`).join("")}</ul>` : ""}
+    <h3 class="sub">Finds</h3>
     <div class="fgrid">${card.finds.map(findTile).join("") || `<p class="muted">No finds yet.</p>`}</div>
     ${card.lists.length ? `<h3 class="sub">Lists</h3><ul class="lists">${card.lists.map((l) => `<li><button type="button" data-plist="${l.id}"><span>${esc(l.name)}</span><small>${l.items.length}</small></button></li>`).join("")}</ul>` : ""}`;
   dlg.onclick = async (e) => {
@@ -1193,6 +1208,16 @@ async function openProfile(uid) {
     if (fid) { openFind(card.finds.find((f) => f.id === +fid)); return; }
     const pl = e.target.closest("[data-plist]")?.dataset.plist;
     if (pl) { dlg.close(); openSharedList(pl); return; }
+    const sh = e.target.closest("[data-shop]")?.dataset.shop;
+    if (sh) { dlg.close(); setTab("explore"); select(sh, { fly: true }); return; }
+    const w = e.target.closest("[data-wish]")?.dataset.wish;
+    if (w) { openPostFind(null, { user: uid, tag: w, name: p.display_name }); return; }
+    const cr = e.target.closest("[data-loadcrawl]")?.dataset.loadcrawl;
+    if (cr) {
+      const c = card.crawls.find((x) => x.id === +cr);
+      state.crawl = c.stops.filter((id) => state.byId[id]); state.crawlMeta = { mode: "custom", name: c.name };
+      saveCrawl(); saveMeta(); renderCrawlCount(); renderList(); updateCrawlLayer(); dlg.close(); openCrawlResult(); return;
+    }
     if (e.target.closest("[data-follow]")) {
       if (!state.user) { toast("Sign in to follow"); openAccount(); return; }
       try {
@@ -1204,7 +1229,16 @@ async function openProfile(uid) {
   };
 }
 
-function openPostFind(storeId = null) {
+function crawlPostCard(c, finds) {
+  const day = (d) => d.slice(0, 10);
+  const att = finds.filter((f) => c.stops.includes(f.store_id) && day(f.created_at) >= c.crawl_date && day(f.created_at) <= c.crawl_date.replace(/\d\d$/, (dd) => String(+dd + 1).padStart(2, "0")));
+  return `<div class="crawlpost"><b>🚗 ${esc(c.name)}</b><small class="muted"> · ${esc(c.crawl_date)}</small>
+    <ol>${c.stops.map((id) => `<li>${esc(state.byId[id]?.name || "A shop")}</li>`).join("")}</ol>
+    ${att.length ? `<div class="fgrid small">${att.slice(0, 6).map(findTile).join("")}</div>` : ""}
+    <button class="pill" type="button" data-loadcrawl="${c.id}">Do this crawl</button></div>`;
+}
+
+function openPostFind(storeId = null, wish = null) {
   if (!db.sb || !state.user) { toast("Sign in to post a find"); openAccount(); return; }
   const dlg = $("#eventsDlg");
   if (!dlg.open) dlg.showModal();
@@ -1214,6 +1248,7 @@ function openPostFind(storeId = null) {
     <img id="fprev" class="fbig" hidden alt="">
     <label>Where did you find it? <input name="shop" list="shopNames2" required value="${esc(pre)}" placeholder="Start typing a shop"></label>
     <datalist id="shopNames2">${state.stores.map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
+    ${wish ? `<p class="wishnote">🎯 For @${esc(wish.name || "them")}'s hunt: <b>${esc(wish.tag)}</b></p>` : ""}
     <label>Caption <input name="caption" maxlength="280" placeholder="70s suede jacket 😭"></label>
     <label>Price <small class="muted">(optional)</small><input name="price" maxlength="20" placeholder="$28"></label>
     <button class="pill tomato">Post</button></form>`;
@@ -1230,7 +1265,7 @@ function openPostFind(storeId = null) {
     if (!f.photo.files[0]) { toast("Add a photo"); return; }
     if (!shop) { toast("Pick a shop from the list"); return; }
     const btn = f.querySelector(".tomato"); btn.disabled = true; btn.textContent = "Posting…";
-    try { await db.postFind(state.user.id, f.photo.files[0], shop.id, f.caption.value.trim(), f.price.value.trim()); toast("Posted!"); soc.who = "everyone"; openFinds(); }
+    try { await db.postFind(state.user.id, f.photo.files[0], shop.id, f.caption.value.trim(), f.price.value.trim(), wish && { user: wish.user, tag: wish.tag }); toast("Posted!"); soc.who = "everyone"; openFinds(); }
     catch (err) { btn.disabled = false; btn.textContent = "Post"; toast(`Couldn't post: ${err.message || err}`); }
   });
 }
@@ -1255,7 +1290,7 @@ async function renderShopFinds(s) {
 function guidesGrid() {
   return `<h3 class="sub">Neighborhood guides</h3><div class="guides">${GUIDES.map((g, i) => {
     const n = shopsIn(g, state.stores).length;
-    return `<button type="button" class="gtile" data-guide="${g.id}" style="--bg:${g.color};--fg:${g.ink || "var(--ink)"};--rot:${[-1.5, 1, 1.2, -1][i % 4]}deg">
+    return `<button type="button" class="gtile" data-guide="${g.id}" style="--bg:${g.color};--fg:${g.ink || "var(--ink)"};--rot:0deg">
       <b>${esc(g.name)}</b><span>${n} spots</span></button>`;
   }).join("")}</div>`;
 }
@@ -1442,29 +1477,7 @@ function openAccount() {
       catch (err) { toast(err.message || "Couldn't send link"); btn.disabled = false; }
     });
   } else {
-    dlg.innerHTML = `<form id="acct"><h2>Your account</h2>
-      <label>Display name <input name="name" maxlength="40" required value="${esc(state.profile?.display_name || "")}"></label>
-      <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">+ Add a shop</button></div>
-      ${impactCard()}
-      <div id="pendingShops"></div>
-      <div id="feedbackBox"></div>
-      <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
-    if (state.profile?.is_admin) { renderPendingShops(); renderFeedback(); }
-    $("#acct").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        await db.setDisplayName(state.user.id, new FormData(e.target).get("name").trim());
-        state.profile = await db.getProfile(state.user.id);
-        $("#acctBtn .lbl").textContent = `@${state.profile?.display_name || "me"}`;
-        toast("Saved");
-        dlg.close();
-      } catch (err) {
-        console.error(err);
-        toast(`Couldn't save: ${err.message || err}`);
-      }
-    });
-    $("#suggest").addEventListener("click", () => openAddShop());
-    $("#signout").addEventListener("click", async () => { await db.sb.auth.signOut(); dlg.close(); });
+    renderMe(dlg);
   }
   dlg.querySelector("[data-close]")?.addEventListener("click", () => dlg.close());
   if (!dlg.open) dlg.showModal();
@@ -1551,6 +1564,172 @@ function openAddShop() {
   });
 }
 
+// ---------- Me: thrifter card, badges, giving log, admin ----------
+const STYLES = ["Vintage denim", "Mid-century", "Y2K", "Cottagecore", "Western", "Workwear", "Streetwear", "Granny chic", "Records & media", "Home & decor", "Kids' stuff", "Books", "Antiques", "Everything"];
+const avatarHtml = (p, cls = "avatar") => p?.avatar
+  ? `<img class="${cls}" src="${esc(db.photoUrl(p.avatar))}" alt="">`
+  : `<span class="${cls}">${esc((p?.display_name || "?").trim()[0]?.toUpperCase() || "☻")}</span>`;
+const isLocal = (s) => (s.org_type ? s.org_type.startsWith("local") : !s.tags.includes("chain"));
+
+function computeBadges({ visitedIds, donations, finds, crawls }) {
+  const vis = visitedIds.map((id) => state.byId[id]).filter(Boolean);
+  const local = vis.filter(isLocal).length;
+  const out = [];
+  const add = (cond, label, color) => cond && out.push({ label, color });
+  add(vis.length >= 1, "FIRST STOP", "#fff");
+  add(vis.length >= 10, "10 SHOPS", "#c8efc0");
+  add(vis.length >= 25, "25 SHOPS", "#c8efc0");
+  add(vis.length >= 50, "50 SHOPS", "#f2b134");
+  add(donations >= 1, "GIVER", "#e3f3ef");
+  add(donations >= 5, "BIG GIVER", "#2a9d8f");
+  add(local >= 10, "LOCAL HERO", "#f08aa6");
+  add(finds >= 1, "FINDER", "#ffe8b3");
+  add(finds >= 10, "SHARP EYE", "#ffe8b3");
+  add(crawls >= 1, "CRAWLER", "#ecd3e6");
+  for (const g of GUIDES) {
+    const ids = new Set(shopsIn(g, state.stores).map((x) => x.id));
+    if (vis.filter((x) => ids.has(x.id)).length >= 5) out.push({ label: `${g.name.toUpperCase()} REGULAR`, color: g.color });
+  }
+  return { badges: out, stats: { visited: vis.length, local, donations, finds, crawls } };
+}
+const badgeRow = (labels) => labels.length
+  ? `<div class="badges">${labels.map((b) => `<span class="stk" style="background:${esc(b.color || "#fff")}">${esc(b.label)}</span>`).join("")}</div>`
+  : `<p class="fine">No badges yet. Visit shops (✓), log donations and post finds to earn them.</p>`;
+const badgeObjs = (arr) => (arr || []).map((x) => { const [label, color] = String(x).split("|"); return { label, color }; });
+
+async function renderMe(dlg) {
+  const p = state.profile || {};
+  const admin = !!p.is_admin;
+  dlg.innerHTML = `<div class="me">
+    <header><span></span><button class="link" type="button" data-x="close">Close</button></header>
+    <div class="tcard">${avatarHtml(p)}<div class="tmain"><h2>@${esc(p.display_name || "me")}</h2>
+      <p>${p.style ? `<span class="stk">${esc(p.style.toUpperCase())}</span>` : ""}${p.home_area ? `<small>📍 ${esc(p.home_area)}</small>` : ""}</p>
+      ${p.bio ? `<p class="bio">${esc(p.bio)}</p>` : ""}</div></div>
+    <div class="btnrow"><button class="pill" type="button" data-x="edit">Edit profile</button><button class="pill ghost" type="button" data-x="public">View public profile</button></div>
+    ${impactCard()}
+    <h3 class="sub">Badges</h3><div id="meBadges"><p class="fine">Counting…</p></div>
+    <h3 class="sub">Giving log</h3>
+    <form id="donForm" class="donform">
+      <input name="shop" list="giveNames" required placeholder="Where did you donate?">
+      <datalist id="giveNames">${state.stores.filter((x) => x.give).map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
+      <input name="items" maxlength="200" placeholder="What? e.g. 2 bags of kids' clothes">
+      <div class="btnrow"><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}">
+        <label class="mini-sw"><input type="checkbox" name="public" checked> Public</label><button class="pill tomato">Log it</button></div>
+    </form>
+    <ul id="donList" class="donlist"></ul>
+    ${state.crawl.length ? `<h3 class="sub">Your crawl</h3><button class="pill" type="button" data-x="postcrawl">🚗 Post "${esc(state.crawlMeta?.name || "my crawl")}" to my profile</button>` : ""}
+    <div class="btnrow" style="margin-top:16px"><button class="pill ghost" type="button" data-x="addshop">+ Add a shop</button>${admin ? `<button class="pill" type="button" data-x="admin">🛠 Admin</button>` : ""}</div>
+    <p><button class="link danger" type="button" data-x="signout">Sign out</button></p></div>`;
+  dlg.onclick = async (e) => {
+    if (e.target === dlg) { dlg.close(); return; }
+    const x = e.target.closest("[data-x]")?.dataset.x;
+    if (x === "close") dlg.close();
+    else if (x === "edit") renderEditProfile(dlg);
+    else if (x === "public") { dlg.close(); openProfile(state.user.id); }
+    else if (x === "addshop") openAddShop();
+    else if (x === "admin") openAdmin();
+    else if (x === "postcrawl") postMyCrawl();
+    else if (x === "signout") { await db.sb.auth.signOut(); dlg.close(); }
+    const del = e.target.closest("[data-deldon]");
+    if (del) { try { await db.deleteDonation(+del.dataset.deldon); refreshMe(); } catch (err) { toast(`Couldn't delete: ${err.message || err}`); } }
+  };
+  $("#donForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, shop = state.stores.find((x) => x.name === f.shop.value);
+    if (!shop) { toast("Pick a place from the list"); return; }
+    try {
+      await db.addDonation({ store_id: shop.id, items: f.items.value.trim() || null, given_on: f.date.value || undefined, public: f.public.checked });
+      f.reset(); f.date.value = new Date().toISOString().slice(0, 10); f.public.checked = true;
+      toast("Logged. Thank you! 💛");
+      refreshMe();
+    } catch (err) { toast(`Couldn't log it: ${err.message || err}`); }
+  });
+  refreshMe();
+}
+
+async function refreshMe() {
+  let card;
+  try { card = await db.getProfileCard(state.user.id); } catch (err) { $("#meBadges").innerHTML = `<p class="fine">Couldn't load (${esc(err.message || err)}).</p>`; return; }
+  const visitedIds = Object.entries(state.flags).filter(([, v]) => v.visited).map(([id]) => id);
+  const { badges, stats } = computeBadges({ visitedIds, donations: card.donations.length, finds: card.finds.length, crawls: card.crawls.length });
+  $("#meBadges").innerHTML = badgeRow(badges);
+  $("#donList").innerHTML = card.donations.map((d) => `<li><b>${esc(state.byId[d.store_id]?.name || "A drop-off")}</b>
+    <small>${esc(d.given_on)}${d.items ? ` · ${esc(d.items)}` : ""}${d.public ? "" : " · 🔒 private"}</small>
+    <button class="link danger" type="button" data-deldon="${d.id}" aria-label="Delete">✕</button></li>`).join("") || `<li class="fine">Nothing logged yet.</li>`;
+  const labels = badges.map((b) => `${b.label}|${b.color}`);
+  if (JSON.stringify(labels) !== JSON.stringify(state.profile?.badges || []) || JSON.stringify(stats) !== JSON.stringify(state.profile?.stats || {})) {
+    try { await db.updateProfile(state.user.id, { badges: labels, stats }); Object.assign(state.profile, { badges: labels, stats }); } catch (err) { console.warn("badges not saved", err.message); }
+  }
+}
+
+function renderEditProfile(dlg) {
+  const p = state.profile || {};
+  const favNames = (p.fav_stores || []).map((id) => state.byId[id]?.name || "");
+  dlg.innerHTML = `<form id="profForm" class="me">
+    <header><h2>Edit profile</h2><button class="link" type="button" data-x="back">Back</button></header>
+    <div class="avrow">${avatarHtml(p)}<label class="pill" style="cursor:pointer">📷 Photo<input type="file" name="photo" accept="image/*" hidden></label></div>
+    <label>Name <input name="name" maxlength="40" required value="${esc(p.display_name || "")}"></label>
+    <label>Home neighborhood <select name="home"><option value="">Pick one</option>${GUIDES.map((g) => `<option ${p.home_area === g.name ? "selected" : ""}>${esc(g.name)}</option>`).join("")}</select></label>
+    <label>Your style sticker <input name="style" maxlength="30" list="styleList" value="${esc(p.style || "")}" placeholder="e.g. Mid-century"></label>
+    <datalist id="styleList">${STYLES.map((x) => `<option value="${esc(x)}">`).join("")}</datalist>
+    <label>Bio <input name="bio" maxlength="160" value="${esc(p.bio || "")}" placeholder="One line about how you thrift"></label>
+    <label>Favorite shops <small class="muted">(up to 3)</small></label>
+    ${[0, 1, 2].map((i) => `<input name="fav${i}" list="allShops" value="${esc(favNames[i] || "")}" placeholder="Shop ${i + 1}">`).join("")}
+    <datalist id="allShops">${state.stores.map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
+    <label>Hunting for <small class="muted">(comma separated, up to 8: friends can answer with a find)</small>
+      <input name="wish" maxlength="300" value="${esc((p.wishlist || []).join(", "))}" placeholder="Pyrex bowls, Levi's 501 W32, cane chairs"></label>
+    <p class="fine">Your profile, badges, finds, crawls and public donations are visible to everyone.</p>
+    <button class="pill tomato">Save</button></form>`;
+  dlg.onclick = (e) => { if (e.target.closest("[data-x=back]")) renderMe(dlg); else if (e.target === dlg) dlg.close(); };
+  const f = $("#profForm");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = f.querySelector(".tomato"); btn.disabled = true;
+    try {
+      const fields = {
+        display_name: f.name.value.trim(), home_area: f.home.value || null, style: f.style.value.trim() || null, bio: f.bio.value.trim() || null,
+        fav_stores: [0, 1, 2].map((i) => state.stores.find((x) => x.name === f[`fav${i}`].value)?.id).filter(Boolean),
+        wishlist: f.wish.value.split(",").map((w) => w.trim()).filter(Boolean).slice(0, 8).map((w) => w.slice(0, 40)),
+      };
+      if (f.photo.files[0]) [fields.avatar] = await db.uploadPhotos(state.user.id, [f.photo.files[0]]);
+      await db.updateProfile(state.user.id, fields);
+      state.profile = await db.getProfile(state.user.id);
+      updateMeButtons();
+      toast("Saved");
+      renderMe(dlg);
+    } catch (err) { btn.disabled = false; toast(`Couldn't save: ${err.message || err}`); }
+  });
+}
+
+async function postMyCrawl() {
+  const name = (state.crawlMeta?.name || "My thrift crawl").slice(0, 60);
+  try { await db.postCrawl({ name, stops: state.crawl.slice(0, 12) }); toast("Posted to your profile"); refreshMe(); }
+  catch (err) { toast(`Couldn't post: ${err.message || err}`); }
+}
+
+function updateMeButtons() {
+  const p = state.profile;
+  $("#acctBtn .lbl").textContent = state.user ? `@${p?.display_name || "me"}` : "Sign in";
+  $("#meAv").innerHTML = state.user ? avatarHtml(p, "avsm") : `<span class="avsm">☻</span>`;
+  $("#meAv").setAttribute("aria-label", state.user ? "Your profile" : "Sign in");
+}
+
+function openAdmin() {
+  const dlg = $("#acctDlg");
+  dlg.innerHTML = `<div class="me"><header><h2>Admin</h2><button class="link" type="button" data-x="back">Back</button></header>
+    <div class="btnrow"><button class="pill" type="button" data-x="finds">Reported finds</button><button class="pill" type="button" data-x="events">Event suggestions</button></div>
+    <div id="pendingShops"><p class="fine">No new shops waiting.</p></div><div id="feedbackBox"><p class="fine">No new feedback.</p></div></div>`;
+  dlg.onclick = (e) => {
+    const x = e.target.closest("[data-x]")?.dataset.x;
+    if (x === "back") renderMe(dlg);
+    else if (x === "finds") { dlg.close(); openCommunity("finds"); }
+    else if (x === "events") { dlg.close(); openCommunity("events"); }
+    else if (e.target === dlg) dlg.close();
+  };
+  if (!dlg.open) dlg.showModal();
+  renderPendingShops(); renderFeedback();
+}
+
 async function renderFeedback() {
   const box = $("#feedbackBox");
   let rows = [];
@@ -1619,8 +1798,7 @@ async function acceptJoin(id, token) {
 async function onAuth(session) {
   state.user = session?.user || null;
   state.profile = state.user ? await db.ensureProfile(state.user) : null;
-  $("#acctBtn .lbl").textContent = state.user ? `@${state.profile?.display_name || "me"}` : "Sign in";
-  $("#meLbl").textContent = state.user ? "Me" : "Sign in";
+  updateMeButtons();
   state.flags = {};
   state.lists = [];
   if (state.user) {
@@ -1665,7 +1843,6 @@ function setMode(mode) {
 }
 $("#sort").addEventListener("change", (e) => { state.f.sort = e.target.value; saveFilters(); renderList(); });
 $("#filtersBtn").addEventListener("click", openFilters);
-$("#crawlBtn").addEventListener("click", openCrawl);
 $("#listsBtn").addEventListener("click", openLists);
 $("#listChip").addEventListener("click", (e) => {
   if (e.target.closest("#clearListView")) { state.viewList = null; renderList(); }
@@ -1674,12 +1851,8 @@ $("#acctBtn").addEventListener("click", openAccount);
 $("#filtersBtn2").addEventListener("click", openFilters);
 $("#list").addEventListener("click", (e) => { if (e.target.closest("#addShopLink")) openAddShop(); });
 $("#eventsBtn").addEventListener("click", () => openCommunity());
-$("#keyBtn").addEventListener("click", () => {
-  const open = $("#legend").classList.toggle("show");
-  $("#keyBtn").setAttribute("aria-expanded", String(open));
-});
 // phone tab bar: Explore / Lists / Crawl / Me
-const tabActions = { events: () => openCommunity(), lists: openLists, crawl: openCrawl, about: openAbout, me: openAccount };
+const tabActions = { events: () => openCommunity(), lists: openLists, about: openAbout };
 document.querySelector(".tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
@@ -1700,6 +1873,7 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("close", (
 }));
 $("#locBtn").addEventListener("click", locate);
 $("#aboutBtn").addEventListener("click", openAbout);
+$("#meAv").addEventListener("click", openAccount);
 
 // ---------- About ----------
 function openAbout() {
@@ -1771,4 +1945,4 @@ async function init() {
   }
 }
 init();
-if (import.meta.env.DEV) window.__tl = { state, openAbout, openWelcome, openFilters, openCrawlChooser, openWizard, openCrawlResult, openLists, openEvents, openSuggestEvent, openGuide, openListDetail, openAccount, openRequest, openPostFind, select, setMode, toggleCrawl, impactCard, confetti, map, renderMarquee, ev, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
+if (import.meta.env.DEV) window.__tl = { state, db, renderMe, openProfile, openAdmin, renderEditProfile, openAbout, openWelcome, openFilters, openCrawlChooser, openWizard, openCrawlResult, openLists, openEvents, openSuggestEvent, openGuide, openListDetail, openAccount, openRequest, openPostFind, select, setMode, toggleCrawl, impactCard, confetti, map, ev, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
