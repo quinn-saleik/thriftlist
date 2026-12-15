@@ -223,6 +223,9 @@ def give_fields(name, kind, dropoff):
                      "notes": "Donation drop-off." if dropoff else "Donate in person during store hours."}}
 
 
+GOOGLE_MAX_CALLS = 400  # hard stop so a data mistake can't run up a bill
+
+
 def osm_match(s, osm):
     if s.get("lat") is None:
         return None
@@ -238,7 +241,7 @@ def osm_match(s, osm):
 
 def google_lookup(s, key):
     body = json.dumps({"textQuery": f"{s['name']}, {s['address']}, {s['city']}, {s['state']}", "maxResultCount": 1}).encode()
-    fields = "places.id,places.displayName,places.businessStatus,places.regularOpeningHours,places.nationalPhoneNumber,places.location"
+    fields = "places.id,places.displayName,places.businessStatus,places.regularOpeningHours,places.nationalPhoneNumber,places.location,places.websiteUri"
     data = json.loads(get("https://places.googleapis.com/v1/places:searchText", data=body, headers={
         "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": fields}))
     p = (data.get("places") or [None])[0]
@@ -318,7 +321,8 @@ def auto():
             proposals["check"].append(f"{s['name']} ({s['city']}): website didn't load: {s['website']}")
 
         dead_site = not site_ok and not re.search(r"instagram\.com|facebook\.com", s.get("website", ""))
-        need_google = gkey and (not (s["hours"] or "hours" in changed) or dead_site or s["id"] in reported_closed)
+        # Quinn chose "monthly, all shops" (2026-12-15): ~250 lookups/month, inside Google's free allowance.
+        need_google = gkey and calls < GOOGLE_MAX_CALLS
         if need_google:
             try:
                 p = google_lookup(s, gkey)
@@ -326,16 +330,27 @@ def auto():
             except Exception as e:
                 p = None
                 print("Google failed for", s["name"], e)
+            loc = (p or {}).get("location") or {}
+            if p and loc and s.get("lat") is not None and (
+                    miles((s["lat"], s["lng"]), (loc.get("latitude", 0), loc.get("longitude", 0))) > 0.3
+                    or similar(s["name"], (p.get("displayName") or {}).get("text", "")) < 0.5):
+                p = None  # Google matched a different place; ignore it rather than guess
             if p:
                 status = p.get("businessStatus")
                 if status == "CLOSED_PERMANENTLY":
                     proposals["close"].append({"id": s["id"], "why": "Google lists it as permanently closed"})
-                elif status == "OPERATIONAL" and not (s["hours"] or "hours" in changed):
+                elif status == "CLOSED_TEMPORARILY":
+                    proposals["check"].append(f"{s['name']} ({s['city']}): Google says temporarily closed")
+                elif status == "OPERATIONAL":
+                    s["confirmed"] = TODAY
                     w = parse_google_hours(p.get("regularOpeningHours"))
-                    if w:
+                    # The shop's own website wins; otherwise Google is fresher than our seed hours.
+                    if w and "hours" not in changed and s.get("hours_source") != "website" and format_week(w) != s["hours"]:
                         changed["hours"] = (format_week(w), "Google")
                 if p.get("nationalPhoneNumber") and not s.get("phone") and "phone" not in changed:
                     changed["phone"] = (clean_phone(p["nationalPhoneNumber"]), "Google")
+                if p.get("websiteUri") and not s.get("website"):
+                    changed["website"] = (p["websiteUri"], "Google")
             time.sleep(0.1)
 
         for field, (val, src) in changed.items():

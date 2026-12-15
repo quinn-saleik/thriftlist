@@ -132,6 +132,7 @@ function card(s) {
   </li>`;
 }
 
+const checked = (s) => (s.confirmed ? `Confirmed open ${esc(s.confirmed)} (Google).` : `Last checked ${esc(s.last_verified)}.`);
 const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : "Ask");
 
 function giveIntro() {
@@ -364,7 +365,7 @@ async function openDetail(s) {
       ${s.tags.length ? `<dt>Tags</dt><dd class="chips">${s.tags.map((t) => `<span class="tag">${esc(TAG_LABELS[t] || pretty(t))}</span>`).join("")}</dd>` : ""}
       ${s.notes ? `<dt>Note</dt><dd>${esc(s.notes)}</dd>` : ""}
     </dl>
-    ${unsure.length ? `<p class="fine">Not yet verified: ${esc(unsure.join(", "))}. Last checked ${esc(s.last_verified)}.</p>` : `<p class="fine">Last checked ${esc(s.last_verified)}.</p>`}
+    ${unsure.length ? `<p class="fine">Not yet verified: ${esc(unsure.join(", "))}. ${checked(s)}</p>` : `<p class="fine">${checked(s)}</p>`}
     ${s.org_type ? `<div class="who"><span class="org" style="--c:${ORGS[s.org_type].color}">${esc(ORGS[s.org_type].label)}</span> <span>${esc(s.org_note || "")}</span></div>` : ""}
     ${s.give ? `<section class="gs"><h3>Donate here</h3>
       <div class="chips">${s.give.accepts.map((a) => `<span>${esc(pretty(a))}</span>`).join("")}</div>
