@@ -519,3 +519,23 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #profForm label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
 #profForm input:not([type=file]), #profForm select { font: inherit; font-weight: 400; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); width: 100%; box-sizing: border-box; }
 .me header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+
+/* ---------- About v2 (note + tips) ---------- */
+.qnote { background: var(--card); border: var(--line); border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.qnote .qwho { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.qnote .avatar { width: 40px; height: 40px; font-size: 18px; box-shadow: 2px 2px 0 var(--ink); }
+.qnote p { margin: 0; line-height: 1.5; }
+.qnote .sig { font-family: var(--display-font); text-align: right; margin-top: 6px; font-size: 17px; }
+.abh { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin: 0 0 8px; }
+.tips { display: grid; gap: 8px; margin-bottom: 18px; }
+.tipc { background: #e3f3ef; border: var(--line); border-radius: 12px; padding: 9px 12px; }
+.tipc summary { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 800; font-size: 14px; list-style: none; }
+.tipc summary::-webkit-details-marker { display: none; }
+.tipc summary .n { font-family: var(--display-font); font-weight: 400; font-size: 20px; line-height: 1; min-width: 16px; }
+.tipc p { margin: 6px 0 2px 26px; font-size: 14px; line-height: 1.45; }
+#aboutDlg #fbForm { margin-bottom: 18px; }
+.abmore { border-top: 1.5px dashed var(--ink-soft); padding: 10px 0; }
+.abmore summary { cursor: pointer; font-weight: 800; }
+.abmore ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; display: grid; gap: 4px; }
+.abmore p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+.abfoot { text-align: center; margin-top: 10px; }
