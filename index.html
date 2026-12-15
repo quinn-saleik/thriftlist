@@ -30,6 +30,7 @@
         <button id="eventsBtn" class="pill">Community</button>
         <button id="listsBtn" class="pill">Lists</button>
         <button id="crawlBtn" class="pill">Crawl <b id="crawlCount" hidden></b></button>
+        <button id="aboutBtn" class="pill">About</button>
         <button id="acctBtn" class="pill ghost" aria-label="Account"><span class="ico" aria-hidden="true">☻</span><span class="lbl">Sign in</span></button>
       </nav>
     </header>
@@ -41,7 +42,6 @@
           <div class="modes" role="tablist" aria-label="What are you doing?">
             <button role="tab" data-mode="shop">Shop</button>
             <button role="tab" data-mode="give">Give</button>
-            <button role="tab" data-mode="sell">Sell</button>
           </div>
           <button id="filtersBtn2" class="pill phone-only">Filters <b id="filterCount2" hidden></b></button>
         </div>
@@ -72,6 +72,7 @@
       <button data-tab="events"><span aria-hidden="true">📸</span>Community</button>
       <button data-tab="lists"><span aria-hidden="true">♡</span>Lists</button>
       <button data-tab="crawl"><span aria-hidden="true">🚗</span>Crawl <b id="crawlCount2" hidden></b></button>
+      <button data-tab="about"><span aria-hidden="true">ⓘ</span>About</button>
       <button data-tab="me"><span aria-hidden="true">☻</span><i id="meLbl">Me</i></button>
     </nav>
 
@@ -82,6 +83,7 @@
     <dialog id="guideDlg" class="sheet"></dialog>
     <dialog id="eventsDlg" class="sheet"></dialog>
     <dialog id="addShopDlg" class="sheet"></dialog>
+    <dialog id="aboutDlg" class="sheet"></dialog>
     <dialog id="welcomeDlg" class="sheet small" aria-label="Welcome"></dialog>
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.js"></script>

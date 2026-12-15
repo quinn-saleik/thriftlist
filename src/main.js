@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { buildStyle } from "./mapStyle.js";
 import { pickTheme } from "./themes.js";
+import { ABOUT_HTML } from "./about.js";
 import { iconFor, iconSvg, ensurePinImage, dropIn, hop, confetti, reduceMotion } from "./diner.js";
 import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
@@ -97,7 +98,11 @@ function visible() {
   const by = state.f.sort;
   if (by === "name") list.sort((a, b) => a.name.localeCompare(b.name));
   else if (by === "rating") list.sort((a, b) => (state.ratings[b.id]?.overall || 0) - (state.ratings[a.id]?.overall || 0) || dist(a) - dist(b));
-  else list.sort((a, b) => dist(a) - dist(b));
+  else if (state.mode === "give") {
+    // Give: local nonprofits first (Quinn, 2026-12-15), then nearest.
+    const rank = (s) => (s.org_type === "local_nonprofit" ? 0 : 1);
+    list.sort((a, b) => rank(a) - rank(b) || dist(a) - dist(b));
+  } else list.sort((a, b) => dist(a) - dist(b));
   return list;
 }
 
@@ -180,7 +185,7 @@ function spotlight() {
 function giveChips() {
   const f = state.f;
   const c = (k, l) => `<button class="kchip${f[k] ? " on" : ""}" data-gf="${k}" aria-pressed="${!!f[k]}">${l}</button>`;
-  return `<li class="gchips">${c("needed", "🔥 Most needed")}${c("pickup", "Free pickup")}${c("receipt", "Tax receipt")}</li>`;
+  return `<li class="gchips">${c("needed", "🔥 Most needed")}${c("pickup", "Free pickup")}${c("receipt", "Tax receipt")}<button class="kchip sellchip" data-gomode="sell">💵 Selling instead?</button></li>`;
 }
 function impactCard() {
   if (!good.impact) return "";
@@ -206,7 +211,9 @@ function giveIntro() {
       <li>Teal pins are local nonprofits: your donation stays in Nashville.</li></ul></details></li>`;
   }
   if (state.mode === "sell") {
-    return `<li class="intro"><details><summary><b>Selling tips</b></summary><ul>
+    return `<li class="gchips"><button class="kchip" data-gomode="give">← Back to giving</button><span class="kchip on" aria-current="true">💵 Selling</span></li>
+    <li class="nudge"><b>Could it be a donation instead?</b> Coats, kids' clothes, work clothes and home basics do the most good given to a local nonprofit, and you may get a tax receipt. <button class="link" data-gomode="give">See local drop-offs →</button></li>
+    <li class="intro"><details><summary><b>Selling tips</b></summary><ul>
       <li>Resale shops pay on the spot; store credit is usually worth 20–30% more than cash.</li>
       <li>Consignment pays more but only once your item sells.</li>
       <li>Bring clean, in-season items, folded. Call ahead for buying hours.</li></ul></details></li>`;
@@ -216,7 +223,9 @@ function giveIntro() {
 
 function renderList() {
   const list = visible();
-  document.querySelectorAll(".modes [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === state.mode)));
+  const shown = state.mode === "sell" ? "give" : state.mode;
+  $("#sort").options[0].textContent = state.mode === "give" ? "Local first" : "Nearest";
+  document.querySelectorAll(".modes [data-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.mode === shown)));
   const chip = $("#listChip");
   chip.hidden = !state.viewList;
   if (state.viewList) chip.innerHTML = `Showing: <b>${esc(state.viewList.name)}</b> <button class="link" id="clearListView" aria-label="Stop showing list">✕</button>`;
@@ -234,6 +243,8 @@ function renderList() {
 }
 
 $("#list").addEventListener("click", (e) => {
+  const gm = e.target.closest("[data-gomode]");
+  if (gm) { setMode(gm.dataset.gomode); $("#list").scrollTop = 0; return; }
   const gf = e.target.closest("[data-gf]");
   if (gf) { state.f[gf.dataset.gf] = !state.f[gf.dataset.gf]; saveFilters(); renderList(); return; }
   const sp = e.target.closest("[data-spot]");
@@ -265,7 +276,7 @@ function openWelcome() {
   dlg.innerHTML = `<h2 class="hey">Hey, thrifter!</h2><p class="muted">What brings you here today?</p>
     <button class="big" data-pick="shop"><b>🛍️ Shop</b><span>Thrift, vintage and antiques near you</span></button>
     <button class="big" data-pick="give"><b>🎁 Give</b><span>Donate where it helps Nashville most</span></button>
-    <button class="big" data-pick="sell"><b>💵 Sell</b><span>Get cash or credit for your stuff</span></button>`;
+    <p class="fine">Selling something? It's inside Give. <button class="link" data-pick="sell">Show resale shops</button></p>`;
   dlg.onclick = (e) => {
     const b = e.target.closest("[data-pick]");
     if (!b && e.target !== dlg) return;
@@ -391,6 +402,7 @@ function siteLink(s) {
 
 function closeDetail() {
   $("#detail").hidden = true;
+  document.body.classList.remove("detail-open");
   state.selected = null;
   document.querySelectorAll(".card.sel").forEach((el) => el.classList.remove("sel"));
   mapReady.then(() => map.setFilter("stores-sel", ["==", ["get", "id"], ""]));
@@ -410,6 +422,7 @@ async function openDetail(s) {
   const unsure = s.uncertain_fields.filter((f) => !["lat", "lng", "types"].includes(f)).map((f) => ({ org_type: "who runs it", give: "donation details", sell: "selling details" })[f] || f);
   const d = $("#detail");
   d.hidden = false;
+  document.body.classList.add("detail-open");
   d.scrollTop = 0;
   d.innerHTML = `
     <button class="back" data-act="close">← Back to list</button>
@@ -1434,8 +1447,9 @@ function openAccount() {
       <div class="btnrow"><button class="pill">Save</button><button class="pill ghost" type="button" id="suggest">+ Add a shop</button></div>
       ${impactCard()}
       <div id="pendingShops"></div>
+      <div id="feedbackBox"></div>
       <p><button class="link danger" type="button" id="signout">Sign out</button></p></form>`;
-    if (state.profile?.is_admin) renderPendingShops();
+    if (state.profile?.is_admin) { renderPendingShops(); renderFeedback(); }
     $("#acct").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
@@ -1535,6 +1549,22 @@ function openAddShop() {
       dlg.close();
     } catch (err) { btn.disabled = false; toast(`Couldn't send: ${err.message || err}`); }
   });
+}
+
+async function renderFeedback() {
+  const box = $("#feedbackBox");
+  let rows = [];
+  try { rows = await db.getFeedback(); } catch { return; }
+  if (!box || !rows.length) return;
+  const K = { idea: "💡", bug: "🐞", shop: "🏷️", other: "💬" };
+  box.innerHTML = `<h3 class="sub">Feedback (${rows.length})</h3><ul class="evlist">${rows.map((r) => `<li class="pend">
+    <small>${K[r.kind] || ""} ${esc(new Date(r.created_at).toLocaleDateString())}${r.email ? ` · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""}</small>
+    <p>${esc(r.message)}</p><button type="button" class="pill ghost" data-fdone="${r.id}">Done</button></li>`).join("")}</ul>`;
+  box.onclick = async (e) => {
+    const b = e.target.closest("[data-fdone]");
+    if (!b) return;
+    try { await db.setFeedbackDone(+b.dataset.fdone); renderFeedback(); } catch (err) { toast(`Couldn't update: ${err.message || err}`); }
+  };
 }
 
 async function renderPendingShops() {
@@ -1649,7 +1679,7 @@ $("#keyBtn").addEventListener("click", () => {
   $("#keyBtn").setAttribute("aria-expanded", String(open));
 });
 // phone tab bar: Explore / Lists / Crawl / Me
-const tabActions = { events: () => openCommunity(), lists: openLists, crawl: openCrawl, me: openAccount };
+const tabActions = { events: () => openCommunity(), lists: openLists, crawl: openCrawl, about: openAbout, me: openAccount };
 document.querySelector(".tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
@@ -1669,6 +1699,27 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("close", (
   if (!document.querySelector("dialog[open]")) setTab("explore");
 }));
 $("#locBtn").addEventListener("click", locate);
+$("#aboutBtn").addEventListener("click", openAbout);
+
+// ---------- About ----------
+function openAbout() {
+  const dlg = $("#aboutDlg");
+  dlg.innerHTML = `<form method="dialog" class="abclose"><button class="link">Close</button></form>${ABOUT_HTML}`;
+  const f = dlg.querySelector("#fbForm");
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(f);
+    const btn = f.querySelector("button");
+    if (!db.sb) { toast("Feedback needs the database connection"); return; }
+    btn.disabled = true;
+    try {
+      await db.sendFeedback({ kind: fd.get("kind"), message: String(fd.get("message")).trim(), email: String(fd.get("email") || "").trim() || null });
+      f.innerHTML = `<p class="thanks">Thank you! 💛 Got it.</p>`;
+    } catch (err) { toast(`Couldn't send: ${err.message || err}`); btn.disabled = false; }
+  });
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
 
@@ -1720,4 +1771,4 @@ async function init() {
   }
 }
 init();
-if (import.meta.env.DEV) window.__tl = { state, impactCard, confetti, map, renderMarquee, ev, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
+if (import.meta.env.DEV) window.__tl = { state, openAbout, openWelcome, openFilters, openCrawlChooser, openWizard, openCrawlResult, openLists, openEvents, openSuggestEvent, openGuide, openListDetail, openAccount, openRequest, openPostFind, select, setMode, toggleCrawl, impactCard, confetti, map, renderMarquee, ev, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };

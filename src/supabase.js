@@ -262,6 +262,19 @@ export async function setEventStatus(id, status) {
 }
 
 // ---------- Add a shop (migration-003) ----------
+export async function sendFeedback(row) {
+  const { error } = await sb.from("feedback").insert({ ...row, status: "new" });
+  if (error) throw error;
+}
+export async function getFeedback() {
+  const { data, error } = await sb.from("feedback").select("*").eq("status", "new").order("created_at", { ascending: false });
+  if (error) throw error;
+  return data;
+}
+export async function setFeedbackDone(id) {
+  const { error } = await sb.from("feedback").update({ status: "done" }).eq("id", id);
+  if (error) throw error;
+}
 export async function submitShop(row) {
   const { error } = await sb.from("shop_submissions").insert({ ...row, status: "pending" });
   if (error) throw error;
