@@ -539,3 +539,14 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 .abmore ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.45; display: grid; gap: 4px; }
 .abmore p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
 .abfoot { text-align: center; margin-top: 10px; }
+
+/* ---------- first-visit clarity ---------- */
+.keyline { display: none; }
+@media (max-width: 760px) {
+  .keyline { display: flex; flex-wrap: nowrap; gap: 4px 10px; overflow-x: auto; scrollbar-width: none; padding: 0 12px 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .keyline span { display: flex; align-items: center; gap: 4px; }
+  .keyline i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); flex: none; }
+}
+.toast:has(.toastact) { white-space: nowrap; }
+.toastact { margin-left: 8px; font: inherit; font-weight: 800; color: var(--mustard); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
+#welcomeDlg [data-loc] { margin-top: 8px; }

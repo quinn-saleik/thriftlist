@@ -41,7 +41,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet public/data/stores.json; then
             git commit -qam "data: monthly hours/phone refresh"
-            git push origin main
+            # Another job may have pushed while this ran (e.g. the pin geocoder): replay on top, retry.
+            for i in 1 2 3; do git pull --rebase -q origin main && git push origin main && break; sleep 5; done
             gh workflow run deploy.yml --ref main
           fi
       - name: Open approval pull request

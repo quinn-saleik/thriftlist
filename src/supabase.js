@@ -214,6 +214,7 @@ export async function deleteFind(id) {
 export async function setFindStatus(id, status) {
   const { error } = await sb.from("finds").update({ status }).eq("id", id);
   if (error) throw error;
+  if (status === "live") await sb.from("find_reports").delete().eq("find_id", id); // fresh start after review
 }
 export async function likeFind(id, userId, on) {
   const q = on ? sb.from("find_likes").insert({ find_id: id }) : sb.from("find_likes").delete().eq("find_id", id).eq("user_id", userId);

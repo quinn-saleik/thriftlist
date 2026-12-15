@@ -54,12 +54,18 @@ const from = () => state.origin || DOWNTOWN;
 const dist = (s) => (hasPin(s) ? milesBetween(from(), s) : Infinity);
 const stars = (n) => "★★★★★".slice(0, Math.round(n)) + "☆☆☆☆☆".slice(0, 5 - Math.round(n));
 let toastTimer;
-function toast(msg) {
+function toast(msg, action = null) {
   const t = $("#toast");
   t.textContent = msg;
+  if (action) {
+    const b = document.createElement("button");
+    b.className = "toastact"; b.textContent = action.label;
+    b.onclick = () => { t.hidden = true; action.run(); };
+    t.append(" ", b);
+  }
   t.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => (t.hidden = true), 2600);
+  toastTimer = setTimeout(() => (t.hidden = true), action ? 4500 : 2600);
 }
 const saveFilters = () => localStorage.setItem(LS.filters, JSON.stringify({ ...state.f, q: "" }));
 const saveCrawl = () => localStorage.setItem(LS.crawl, JSON.stringify(state.crawl));
@@ -276,8 +282,11 @@ function openWelcome() {
   dlg.innerHTML = `<h2 class="hey">Hey, thrifter!</h2><p class="muted">What brings you here today?</p>
     <button class="big" data-pick="shop"><b>🛍️ Shop</b><span>Thrift, vintage and antiques near you</span></button>
     <button class="big" data-pick="give"><b>🎁 Give</b><span>Donate where it helps Nashville most</span></button>
-    <p class="fine">Selling something? It's inside Give. <button class="link" data-pick="sell">Show resale shops</button></p>`;
+    <p class="fine">Selling something? It's inside Give. <button class="link" data-pick="sell">Show resale shops</button></p>
+    <button class="pill" data-loc>📍 Show distances from me</button>
+    <p class="fine">Browse freely. Sign in with Google to save shops, review and post finds.</p>`;
   dlg.onclick = (e) => {
+    if (e.target.closest("[data-loc]")) { locate(); e.target.closest("[data-loc]").textContent = "📍 Using your location"; return; }
     const b = e.target.closest("[data-pick]");
     if (!b && e.target !== dlg) return;
     if (b) setMode(b.dataset.pick);
@@ -368,8 +377,10 @@ async function updateCrawlLayer() {
 }
 
 function legend() {
-  $("#legend").innerHTML = Object.values(state.mode === "shop" ? KINDS : ORGS)
+  const html = Object.values(state.mode === "shop" ? KINDS : ORGS)
     .map((k) => `<span><i style="--c:${k.color}"></i>${k.label}</span>`).join("");
+  $("#legend").innerHTML = html;
+  $("#keyline").innerHTML = html;
 }
 
 // ---------- selection & detail ----------
@@ -647,7 +658,7 @@ function toggleCrawl(id) {
     if (!hasPin(state.byId[id])) { toast("This shop has no map pin yet"); return; }
     if (state.crawl.length >= MAX_STOPS) { toast(`Crawls max out at ${MAX_STOPS} stops (Google Maps limit)`); return; }
     state.crawl.push(id);
-    toast(`Added to crawl (${state.crawl.length})`);
+    toast(`Added to crawl (${state.crawl.length})`, { label: "View", run: openCrawl });
   }
   saveCrawl();
   renderCrawlCount();
@@ -860,7 +871,7 @@ function openCrawlResult() {
 // ---------- favorites, visited, lists ----------
 function needSignIn() {
   if (state.user) return false;
-  toast("Sign in to save shops");
+  toast("Sign in with Google to save shops");
   openAccount();
   return true;
 }
@@ -1167,7 +1178,7 @@ function openFind(f) {
       } else if (e.target.closest("[data-report]")) {
         const reason = prompt("What's wrong with this post? (optional)") ?? null;
         if (reason === null) return;
-        await db.reportFind(f.id, reason); toast("Reported. It's hidden while it's reviewed."); openFinds();
+        await db.reportFind(f.id, reason); toast("Thanks, reported. Quinn will take a look."); openFinds();
       } else if (e.target.closest("[data-del]")) {
         await db.deleteFind(f.id); toast("Deleted"); openFinds();
       }
@@ -1614,7 +1625,7 @@ async function renderMe(dlg) {
       <datalist id="giveNames">${state.stores.filter((x) => x.give).map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
       <input name="items" maxlength="200" placeholder="What? e.g. 2 bags of kids' clothes">
       <div class="btnrow"><input type="date" name="date" value="${new Date().toISOString().slice(0, 10)}">
-        <label class="mini-sw"><input type="checkbox" name="public" checked> Public</label><button class="pill tomato">Log it</button></div>
+        <label class="mini-sw"><input type="checkbox" name="public"> Show on my profile</label><button class="pill tomato">Log it</button></div>
     </form>
     <ul id="donList" class="donlist"></ul>
     ${state.crawl.length ? `<h3 class="sub">Your crawl</h3><button class="pill" type="button" data-x="postcrawl">🚗 Post "${esc(state.crawlMeta?.name || "my crawl")}" to my profile</button>` : ""}
@@ -1639,7 +1650,7 @@ async function renderMe(dlg) {
     if (!shop) { toast("Pick a place from the list"); return; }
     try {
       await db.addDonation({ store_id: shop.id, items: f.items.value.trim() || null, given_on: f.date.value || undefined, public: f.public.checked });
-      f.reset(); f.date.value = new Date().toISOString().slice(0, 10); f.public.checked = true;
+      f.reset(); f.date.value = new Date().toISOString().slice(0, 10);
       toast("Logged. Thank you! 💛");
       refreshMe();
     } catch (err) { toast(`Couldn't log it: ${err.message || err}`); }
@@ -1654,9 +1665,10 @@ async function refreshMe() {
   const { badges, stats } = computeBadges({ visitedIds, donations: card.donations.length, finds: card.finds.length, crawls: card.crawls.length });
   $("#meBadges").innerHTML = badgeRow(badges);
   $("#donList").innerHTML = card.donations.map((d) => `<li><b>${esc(state.byId[d.store_id]?.name || "A drop-off")}</b>
-    <small>${esc(d.given_on)}${d.items ? ` · ${esc(d.items)}` : ""}${d.public ? "" : " · 🔒 private"}</small>
+    <small>${esc(d.given_on)}${d.items ? ` · ${esc(d.items)}` : ""}${d.public ? " · 👀 on profile" : " · 🔒 private"}</small>
     <button class="link danger" type="button" data-deldon="${d.id}" aria-label="Delete">✕</button></li>`).join("") || `<li class="fine">Nothing logged yet.</li>`;
   const labels = badges.map((b) => `${b.label}|${b.color}`);
+  if (state.profile?.show_extras === false) return;
   if (JSON.stringify(labels) !== JSON.stringify(state.profile?.badges || []) || JSON.stringify(stats) !== JSON.stringify(state.profile?.stats || {})) {
     try { await db.updateProfile(state.user.id, { badges: labels, stats }); Object.assign(state.profile, { badges: labels, stats }); } catch (err) { console.warn("badges not saved", err.message); }
   }
@@ -1678,7 +1690,8 @@ function renderEditProfile(dlg) {
     <datalist id="allShops">${state.stores.map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
     <label>Hunting for <small class="muted">(comma separated, up to 8: friends can answer with a find)</small>
       <input name="wish" maxlength="300" value="${esc((p.wishlist || []).join(", "))}" placeholder="Pyrex bowls, Levi's 501 W32, cane chairs"></label>
-    <p class="fine">Your profile, badges, finds, crawls and public donations are visible to everyone.</p>
+    <label class="mini-sw"><input type="checkbox" name="extras" ${p.show_extras === false ? "" : "checked"}> Show my badges and neighborhood on my profile</label>
+    <p class="fine">Your name, photo, style, bio, favorite shops, wishlist, finds and posted crawls are public. Donations stay private unless you tick "Show on my profile".</p>
     <button class="pill tomato">Save</button></form>`;
   dlg.onclick = (e) => { if (e.target.closest("[data-x=back]")) renderMe(dlg); else if (e.target === dlg) dlg.close(); };
   const f = $("#profForm");
@@ -1690,7 +1703,10 @@ function renderEditProfile(dlg) {
         display_name: f.name.value.trim(), home_area: f.home.value || null, style: f.style.value.trim() || null, bio: f.bio.value.trim() || null,
         fav_stores: [0, 1, 2].map((i) => state.stores.find((x) => x.name === f[`fav${i}`].value)?.id).filter(Boolean),
         wishlist: f.wish.value.split(",").map((w) => w.trim()).filter(Boolean).slice(0, 8).map((w) => w.slice(0, 40)),
+        show_extras: f.extras.checked,
       };
+      // Private means not stored, not just hidden: drop the neighborhood and badges from the public row.
+      if (!fields.show_extras) Object.assign(fields, { home_area: null, badges: [], stats: {} });
       if (f.photo.files[0]) [fields.avatar] = await db.uploadPhotos(state.user.id, [f.photo.files[0]]);
       await db.updateProfile(state.user.id, fields);
       state.profile = await db.getProfile(state.user.id);
@@ -1817,7 +1833,7 @@ function locate() {
     if (!navigator.geolocation) { toast("Location isn't available"); return resolve(); }
     navigator.geolocation.getCurrentPosition((p) => {
       state.origin = { lat: p.coords.latitude, lng: p.coords.longitude };
-      $("#locBtn").textContent = "📍 Near you";
+      $("#locBtn").textContent = "📍 From you";
       renderList();
       updateCrawlLayer();
       resolve();
