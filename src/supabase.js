@@ -133,10 +133,86 @@ export async function setFlags(userId, storeId, flags) {
 }
 
 export async function getMyLists(userId) {
-  const { data, error } = await sb.from("lists").select("id, name, shared, created_at, list_items(store_id)")
-    .eq("owner_id", userId).order("created_at");
+  const cols = "id, name, shared, owner_id, created_at, list_items(store_id)";
+  const own = await sb.from("lists").select(cols).eq("owner_id", userId).order("created_at");
+  if (own.error) throw own.error;
+  // Lists a friend invited you to edit (migration-004). Quietly skipped if that migration isn't run yet.
+  let joined = [];
+  const m = await sb.from("list_members").select("list_id").eq("user_id", userId);
+  if (!m.error && m.data.length) {
+    const r = await sb.from("lists").select(cols).in("id", m.data.map((x) => x.list_id));
+    if (!r.error) joined = r.data;
+  }
+  return [...own.data.map((l) => ({ ...l, mine: true })), ...joined.map((l) => ({ ...l, mine: false }))]
+    .map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) }));
+}
+
+export async function listInviteToken(listId) {
+  const { data, error } = await sb.rpc("list_edit_token", { lid: listId });
   if (error) throw error;
-  return data.map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) }));
+  return data;
+}
+export async function joinList(listId, token) {
+  const { data, error } = await sb.rpc("join_list", { lid: listId, token });
+  if (error) throw error;
+  return data;
+}
+
+// ---------- finds, follows, likes (migration-004) ----------
+const FIND_COLS = "id, user_id, store_id, photo, caption, price, status, created_at, profiles(display_name), find_likes(user_id)";
+export async function getFinds({ userIds, storeId, limit = 60 } = {}) {
+  let q = sb.from("finds").select(FIND_COLS).eq("status", "live").order("created_at", { ascending: false }).limit(limit);
+  if (userIds) q = q.in("user_id", userIds.length ? userIds : ["00000000-0000-0000-0000-000000000000"]);
+  if (storeId) q = q.eq("store_id", storeId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data;
+}
+export async function hiddenFinds() {
+  const { data, error } = await sb.from("finds").select(FIND_COLS).eq("status", "hidden").order("created_at", { ascending: false });
+  if (error) throw error;
+  return data;
+}
+export async function postFind(userId, file, storeId, caption, price) {
+  const [photo] = await uploadPhotos(userId, [file]);
+  const { error } = await sb.from("finds").insert({ store_id: storeId, photo, caption: caption || null, price: price || null });
+  if (error) throw error;
+}
+export async function deleteFind(id) {
+  const { error } = await sb.from("finds").delete().eq("id", id);
+  if (error) throw error;
+}
+export async function setFindStatus(id, status) {
+  const { error } = await sb.from("finds").update({ status }).eq("id", id);
+  if (error) throw error;
+}
+export async function likeFind(id, userId, on) {
+  const q = on ? sb.from("find_likes").insert({ find_id: id }) : sb.from("find_likes").delete().eq("find_id", id).eq("user_id", userId);
+  const { error } = await q;
+  if (error) throw error;
+}
+export async function reportFind(id, reason) {
+  const { error } = await sb.from("find_reports").insert({ find_id: id, reason: reason || null });
+  if (error) throw error;
+}
+export async function getFollowing(userId) {
+  const { data, error } = await sb.from("follows").select("followee").eq("follower", userId);
+  if (error) throw error;
+  return data.map((r) => r.followee);
+}
+export async function setFollow(userId, otherId, on) {
+  const q = on ? sb.from("follows").insert({ followee: otherId }) : sb.from("follows").delete().eq("follower", userId).eq("followee", otherId);
+  const { error } = await q;
+  if (error) throw error;
+}
+export async function getProfileCard(id) {
+  const [p, finds, followers, lists] = await Promise.all([
+    sb.from("profiles").select("id, display_name").eq("id", id).maybeSingle(),
+    getFinds({ userIds: [id], limit: 30 }),
+    sb.from("follows").select("follower", { count: "exact", head: true }).eq("followee", id),
+    sb.from("lists").select("id, name, list_items(store_id)").eq("owner_id", id).eq("shared", true),
+  ]);
+  return { profile: p.data, finds, followers: followers.count || 0, lists: (lists.data || []).map((l) => ({ ...l, items: l.list_items.map((i) => i.store_id) })) };
 }
 
 export async function getList(id) {
@@ -147,7 +223,7 @@ export async function getList(id) {
 }
 
 export async function createList(name) {
-  const { data, error } = await sb.from("lists").insert({ name }).select().single();
+  const { data, error } = await sb.from("lists").insert({ name }).select("id, name, shared, owner_id, created_at").single();
   if (error) throw error;
   return { ...data, items: [] };
 }

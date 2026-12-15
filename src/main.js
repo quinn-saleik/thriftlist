@@ -383,8 +383,10 @@ async function openDetail(s) {
         : `<p class="muted">No reviews yet. Be the first.</p>`}
     </section>
     <section id="mine"></section>
+    <section id="shopFinds"></section>
     <section id="reviews"></section>
     <p><button class="link" data-act="report">Something wrong? Report it</button></p>`;
+  renderShopFinds(s);
   await renderSocial(s);
 }
 
@@ -399,6 +401,7 @@ $("#detail").addEventListener("click", (e) => {
   if (act === "favorite" || act === "visited") toggleFlag(s.id, act).then(() => openDetail(s));
   if (act === "addlist") openAddToList(s);
   if (act === "share") shareShop(s);
+  if (act === "postfind") openPostFind(s.id);
 });
 
 // Share link goes to a tiny page with a preview card (built by scripts/sharePages.js).
@@ -830,7 +833,7 @@ async function openLists() {
       ${guidesGrid()}
       <h3 class="sub">Your lists</h3>
       <ul class="lists">
-        ${[fav, vis, ...state.lists].map((l) => `<li><button type="button" data-open="${l.id}"><span>${esc(l.name)}${l.shared ? ` <i class="tagsm">shared</i>` : ""}</span><small>${l.items.length}</small></button></li>`).join("")}
+        ${[fav, vis, ...state.lists].map((l) => `<li><button type="button" data-open="${l.id}"><span>${esc(l.name)}${l.shared ? ` <i class="tagsm">shared</i>` : ""}${l.mine === false ? ` <i class="tagsm">together</i>` : ""}</span><small>${l.items.length}</small></button></li>`).join("")}
       </ul>
       <div class="newlist"><input id="newListName" maxlength="60" placeholder="New list, e.g. Denim spots"><button class="pill" type="button" id="newListBtn">Create</button></div>
     </form>`;
@@ -878,7 +881,7 @@ async function openEvents(kind = ev.kind) {
   const pending = ev.db.filter((e) => e.status === "pending");
   const isAdmin = !!state.profile?.is_admin;
   let n = 0;
-  dlg.innerHTML = `<header><h2 class="hey">What's on</h2><button class="link" data-x="close">Close</button></header>
+  dlg.innerHTML = `${communitySwitch("events")}<header><h2 class="hey">What's on</h2><button class="link" data-x="close">Close</button></header>
     <div class="chips evkinds">${[["all", "All"], ...Object.entries(EVENT_KINDS).map(([k, v]) => [k, v.label])].map(([k, l]) =>
       `<button class="kchip${k === kind ? " on" : ""}" data-kind="${k}">${l}</button>`).join("")}</div>
     ${isAdmin && pending.length ? `<h3 class="sub">Waiting for your OK (${pending.length})</h3><ul class="evlist">${pending.map((e) => `<li class="pend">
@@ -893,6 +896,7 @@ async function openEvents(kind = ev.kind) {
     if (e.target === dlg) { dlg.close(); return; }
     const k = e.target.closest("[data-kind]")?.dataset.kind;
     if (k) { openEvents(k); return; }
+    if (e.target.closest("[data-seg=finds]")) { openCommunity("finds"); return; }
     const x = e.target.closest("[data-x]")?.dataset.x;
     if (x === "close") { dlg.close(); return; }
     if (x === "suggest") { openSuggestEvent(); return; }
@@ -954,6 +958,189 @@ function openSuggestEvent() {
       await loadEvents(); openEvents();
     } catch (err) { toast(`Couldn't send: ${err.message || err}`); }
   });
+}
+
+// ---------- Community: finds grid, profiles, follows ----------
+const soc = { seg: "finds", who: "everyone", following: [], finds: [] };
+const communitySwitch = (on) => `<div class="modes cswitch" role="tablist"><button role="tab" data-seg="finds" aria-selected="${on === "finds"}">Finds</button><button role="tab" data-seg="events" aria-selected="${on === "events"}">Events</button></div>`;
+const ago = (t) => { const m = (Date.now() - new Date(t)) / 6e4; return m < 60 ? `${Math.max(1, m | 0)}m` : m < 1440 ? `${(m / 60) | 0}h` : `${(m / 1440) | 0}d`; };
+const findTile = (f) => `<button class="ftile" data-find="${f.id}"><img loading="lazy" src="${esc(db.photoUrl(f.photo))}" alt="${esc(f.caption || "A find")}"><i>${esc(state.byId[f.store_id]?.name || "")}</i></button>`;
+
+function openCommunity(seg = soc.seg) {
+  soc.seg = seg;
+  return seg === "events" ? openEvents() : openFinds();
+}
+
+async function openFinds() {
+  const dlg = $("#eventsDlg");
+  if (!db.sb) { dlg.innerHTML = `${communitySwitch("finds")}<p class="muted">Finds switch on once the database is connected.</p>`; if (!dlg.open) dlg.showModal(); return; }
+  dlg.innerHTML = `${communitySwitch("finds")}<header><h2 class="hey">Finds</h2><button class="link" data-x="close">Close</button></header>
+    <div class="evkinds"><button class="kchip${soc.who === "everyone" ? " on" : ""}" data-who="everyone">Everyone</button>
+      <button class="kchip${soc.who === "following" ? " on" : ""}" data-who="following">Following</button>
+      <span style="flex:1"></span><button class="pill tomato" data-x="post">📸 Post</button></div>
+    <div id="modq"></div><div class="fgrid" id="fgrid"><p class="muted">Loading…</p></div>`;
+  dlg.onclick = findsClick;
+  if (!dlg.open) dlg.showModal();
+  try {
+    if (state.user) soc.following = await db.getFollowing(state.user.id);
+    if (soc.who === "following" && !state.user) { $("#fgrid").innerHTML = `<p class="muted">Sign in to follow people and see their finds here.</p>`; return; }
+    soc.finds = await db.getFinds(soc.who === "following" ? { userIds: soc.following } : {});
+    $("#fgrid").innerHTML = soc.finds.length ? soc.finds.map(findTile).join("")
+      : `<p class="muted">${soc.who === "following" ? "Nobody you follow has posted yet. Tap a photo, then a name, to follow someone." : "No finds yet. Be the first: snap that $4 lamp."}</p>`;
+    if (state.profile?.is_admin) renderModQueue();
+  } catch (err) {
+    $("#fgrid").innerHTML = `<p class="muted">Finds aren't switched on yet (the database update hasn't been run).</p>`;
+    console.warn(err);
+  }
+}
+
+async function renderModQueue() {
+  let rows = [];
+  try { rows = await db.hiddenFinds(); } catch { return; }
+  if (!rows.length) return;
+  $("#modq").innerHTML = `<div class="pend"><b>Reported finds (${rows.length})</b> <small>Hidden until you decide.</small>
+    <div class="fgrid">${rows.map((f) => `<div><img class="ftile-img" src="${esc(db.photoUrl(f.photo))}" alt=""><small>@${esc(f.profiles?.display_name || "?")}: ${esc(f.caption || "")}</small>
+    <div class="btnrow"><button class="pill" data-restore="${f.id}">Put back</button><button class="pill ghost" data-remove="${f.id}">Remove</button></div></div>`).join("")}</div></div>`;
+}
+
+async function findsClick(e) {
+  const dlg = $("#eventsDlg");
+  if (e.target === dlg) { dlg.close(); return; }
+  if (e.target.closest("[data-seg=events]")) { openCommunity("events"); return; }
+  if (e.target.closest("[data-seg=finds]")) { openFinds(); return; }
+  const who = e.target.closest("[data-who]")?.dataset.who;
+  if (who) { soc.who = who; openFinds(); return; }
+  const x = e.target.closest("[data-x]")?.dataset.x;
+  if (x === "close") { dlg.close(); return; }
+  if (x === "post") { openPostFind(); return; }
+  if (x === "back") { openFinds(); return; }
+  const mod = e.target.closest("[data-restore],[data-remove]");
+  if (mod) {
+    try { await db.setFindStatus(+(mod.dataset.restore || mod.dataset.remove), mod.dataset.restore ? "live" : "removed"); openFinds(); }
+    catch (err) { toast(`Couldn't update: ${err.message || err}`); }
+    return;
+  }
+  const fid = e.target.closest("[data-find]")?.dataset.find;
+  if (fid) { openFind(soc.finds.find((f) => f.id === +fid) || soc.profileFinds?.find((f) => f.id === +fid)); return; }
+  const uid = e.target.closest("[data-user]")?.dataset.user;
+  if (uid) { openProfile(uid); return; }
+}
+
+function openFind(f) {
+  if (!f) return;
+  const dlg = $("#eventsDlg"), shop = state.byId[f.store_id];
+  const liked = !!state.user && f.find_likes.some((l) => l.user_id === state.user.id);
+  const mineOrAdmin = state.user && (f.user_id === state.user.id || state.profile?.is_admin);
+  dlg.innerHTML = `<header><button class="link" data-x="back">← Finds</button><button class="link" data-x="close">Close</button></header>
+    <img class="fbig" src="${esc(db.photoUrl(f.photo))}" alt="${esc(f.caption || "A find")}">
+    <p><button class="link" data-user="${f.user_id}"><b>@${esc(f.profiles?.display_name || "someone")}</b></button> <small class="muted">· ${ago(f.created_at)} ago</small></p>
+    ${f.caption ? `<p>${esc(f.caption)}${f.price ? ` · <b>${esc(f.price)}</b>` : ""}</p>` : f.price ? `<p><b>${esc(f.price)}</b></p>` : ""}
+    ${shop ? `<p><button class="pill" data-shop="${shop.id}">📍 ${esc(shop.name)}</button></p>` : ""}
+    <div class="btnrow"><button class="pill${liked ? " on" : ""}" data-like>${liked ? "♥" : "♡"} ${f.find_likes.length}</button>
+      ${mineOrAdmin ? `<button class="link danger" data-del>Delete</button>` : `<button class="link" data-report>Report</button>`}</div>`;
+  dlg.onclick = async (e) => {
+    if (e.target === dlg) { dlg.close(); return; }
+    const x = e.target.closest("[data-x]")?.dataset.x;
+    if (x === "close") { dlg.close(); return; }
+    if (x === "back") { openFinds(); return; }
+    const uid = e.target.closest("[data-user]")?.dataset.user;
+    if (uid) { openProfile(uid); return; }
+    const sid = e.target.closest("[data-shop]")?.dataset.shop;
+    if (sid) { dlg.close(); select(sid, { fly: true, scroll: true }); return; }
+    if (!state.user && (e.target.closest("[data-like]") || e.target.closest("[data-report]"))) { toast("Sign in first"); openAccount(); return; }
+    try {
+      if (e.target.closest("[data-like]")) {
+        await db.likeFind(f.id, state.user.id, !liked);
+        f.find_likes = liked ? f.find_likes.filter((l) => l.user_id !== state.user.id) : [...f.find_likes, { user_id: state.user.id }];
+        openFind(f);
+      } else if (e.target.closest("[data-report]")) {
+        const reason = prompt("What's wrong with this post? (optional)") ?? null;
+        if (reason === null) return;
+        await db.reportFind(f.id, reason); toast("Reported. It's hidden while it's reviewed."); openFinds();
+      } else if (e.target.closest("[data-del]")) {
+        await db.deleteFind(f.id); toast("Deleted"); openFinds();
+      }
+    } catch (err) { toast(`Couldn't do that: ${err.message || err}`); }
+  };
+}
+
+async function openProfile(uid) {
+  const dlg = $("#eventsDlg");
+  let card;
+  try { card = await db.getProfileCard(uid); } catch (err) { toast(`Couldn't load profile: ${err.message || err}`); return; }
+  soc.profileFinds = card.finds;
+  const me = state.user?.id === uid, following = soc.following.includes(uid);
+  dlg.innerHTML = `<header><button class="link" data-x="back">← Finds</button><button class="link" data-x="close">Close</button></header>
+    <div class="pcard"><div><h2 class="hey">@${esc(card.profile?.display_name || "someone")}</h2>
+      <small class="muted">${card.finds.length} finds · ${card.followers} follower${card.followers === 1 ? "" : "s"} · ${card.lists.length} public list${card.lists.length === 1 ? "" : "s"}</small></div>
+      ${me ? "" : `<button class="pill${following ? " on" : ""}" data-follow>${following ? "Following" : "Follow"}</button>`}</div>
+    <div class="fgrid">${card.finds.map(findTile).join("") || `<p class="muted">No finds yet.</p>`}</div>
+    ${card.lists.length ? `<h3 class="sub">Lists</h3><ul class="lists">${card.lists.map((l) => `<li><button type="button" data-plist="${l.id}"><span>${esc(l.name)}</span><small>${l.items.length}</small></button></li>`).join("")}</ul>` : ""}`;
+  dlg.onclick = async (e) => {
+    if (e.target === dlg) { dlg.close(); return; }
+    const x = e.target.closest("[data-x]")?.dataset.x;
+    if (x === "close") { dlg.close(); return; }
+    if (x === "back") { openFinds(); return; }
+    const fid = e.target.closest("[data-find]")?.dataset.find;
+    if (fid) { openFind(card.finds.find((f) => f.id === +fid)); return; }
+    const pl = e.target.closest("[data-plist]")?.dataset.plist;
+    if (pl) { dlg.close(); openSharedList(pl); return; }
+    if (e.target.closest("[data-follow]")) {
+      if (!state.user) { toast("Sign in to follow"); openAccount(); return; }
+      try {
+        await db.setFollow(state.user.id, uid, !following);
+        soc.following = following ? soc.following.filter((i) => i !== uid) : [...soc.following, uid];
+        openProfile(uid);
+      } catch (err) { toast(`Couldn't follow: ${err.message || err}`); }
+    }
+  };
+}
+
+function openPostFind(storeId = null) {
+  if (!db.sb || !state.user) { toast("Sign in to post a find"); openAccount(); return; }
+  const dlg = $("#eventsDlg");
+  if (!dlg.open) dlg.showModal();
+  const pre = storeId ? state.byId[storeId]?.name || "" : "";
+  dlg.innerHTML = `<form id="findForm"><header><h2 class="hey">Post a find</h2><button class="link" type="button" data-x="back">Back</button></header>
+    <label class="pill" style="cursor:pointer;display:inline-flex">📷 <span id="fphotoLbl">Choose a photo</span><input type="file" name="photo" accept="image/*" required hidden></label>
+    <img id="fprev" class="fbig" hidden alt="">
+    <label>Where did you find it? <input name="shop" list="shopNames2" required value="${esc(pre)}" placeholder="Start typing a shop"></label>
+    <datalist id="shopNames2">${state.stores.map((x) => `<option value="${esc(x.name)}">`).join("")}</datalist>
+    <label>Caption <input name="caption" maxlength="280" placeholder="70s suede jacket 😭"></label>
+    <label>Price <small class="muted">(optional)</small><input name="price" maxlength="20" placeholder="$28"></label>
+    <button class="pill tomato">Post</button></form>`;
+  const f = $("#findForm");
+  f.photo.addEventListener("change", () => {
+    const file = f.photo.files[0];
+    $("#fphotoLbl").textContent = file ? "Change photo" : "Choose a photo";
+    if (file) { const img = $("#fprev"); img.src = URL.createObjectURL(file); img.hidden = false; }
+  });
+  dlg.onclick = (e) => { if (e.target.closest("[data-x=back]")) openFinds(); else if (e.target === dlg) dlg.close(); };
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const shop = state.stores.find((x) => x.name === f.shop.value);
+    if (!f.photo.files[0]) { toast("Add a photo"); return; }
+    if (!shop) { toast("Pick a shop from the list"); return; }
+    const btn = f.querySelector(".tomato"); btn.disabled = true; btn.textContent = "Posting…";
+    try { await db.postFind(state.user.id, f.photo.files[0], shop.id, f.caption.value.trim(), f.price.value.trim()); toast("Posted!"); soc.who = "everyone"; openFinds(); }
+    catch (err) { btn.disabled = false; btn.textContent = "Post"; toast(`Couldn't post: ${err.message || err}`); }
+  });
+}
+
+// "Recent finds here" strip on a shop's page.
+async function renderShopFinds(s) {
+  const box = $("#shopFinds");
+  if (!box || !db.sb) return;
+  let finds = [];
+  try { finds = await db.getFinds({ storeId: s.id, limit: 12 }); } catch { /* migration not run yet */ }
+  if (state.selected !== s.id) return;
+  soc.finds = finds;
+  box.innerHTML = `${finds.length ? `<h3 class="sub">Recent finds here</h3><div class="shelf">${finds.map((f) => `<button class="ftile small" data-sfind="${f.id}"><img loading="lazy" src="${esc(db.photoUrl(f.photo))}" alt=""><i>@${esc(f.profiles?.display_name || "")}</i></button>`).join("")}</div>` : ""}
+    <p><button class="pill" data-act="postfind">📸 Post a find here</button></p>`;
+  box.onclick = (e) => {
+    const id = e.target.closest("[data-sfind]")?.dataset.sfind;
+    if (id) { const dlg = $("#eventsDlg"); if (!dlg.open) dlg.showModal(); openFind(finds.find((f) => f.id === +id)); }
+  };
 }
 
 // ---------- neighborhood guides ----------
@@ -1027,6 +1214,7 @@ function openGuide(id) {
 function openListDetail(l, mine) {
   const dlg = $("#listsDlg");
   const custom = mine && !l.builtIn;
+  const owner = custom && l.mine !== false;
   dlg.innerHTML = `<form method="dialog">
     <header>${mine ? `<button class="link" type="button" id="backLists">← Lists</button>` : "<span></span>"}<button class="link" value="x">Close</button></header>
     ${custom ? `<input class="title-input" id="listName" maxlength="60" value="${esc(l.name)}" aria-label="List name">` : `<h2>${esc(l.name)}</h2>`}
@@ -1036,7 +1224,9 @@ function openListDetail(l, mine) {
       <button class="pill" type="button" id="showList" ${l.items.length ? "" : "disabled"}>Show on map</button>
       <button class="pill ghost" type="button" id="crawlList" ${l.items.length ? "" : "disabled"}>Add all to crawl</button>
     </div>
-    ${custom ? `<label class="switch"><input type="checkbox" id="shareToggle" ${l.shared ? "checked" : ""}> Anyone with the link can view</label>
+    ${custom && !owner ? `<p class="fine">You're editing this list together with its owner.</p>` : ""}
+    ${owner ? `<h3 class="sub">Edit together</h3><div class="btnrow"><button class="pill" type="button" id="inviteEdit">Invite a friend to edit</button></div>
+      <h3 class="sub">View only</h3><label class="switch"><input type="checkbox" id="shareToggle" ${l.shared ? "checked" : ""}> Anyone with the link can view</label>
       ${l.shared ? `<div class="btnrow"><button class="pill" type="button" id="copyLink">Copy share link</button></div>` : ""}
       <p><button class="link danger" type="button" id="delList">Delete list</button></p>` : ""}
   </form>`;
@@ -1055,7 +1245,15 @@ function openListDetail(l, mine) {
       if (!name) return;
       try { await db.updateList(l.id, { name }); l.name = name; toast("Renamed"); } catch (err) { toast(`Couldn't rename: ${err.message || err}`); }
     });
-    $("#shareToggle").addEventListener("change", async (e) => {
+    $("#inviteEdit")?.addEventListener("click", async () => {
+      try {
+        const t = await db.listInviteToken(l.id);
+        const url = `${location.origin}${import.meta.env.BASE_URL}?join=${l.id}&t=${t}`;
+        if (navigator.share) navigator.share({ title: `Edit "${l.name}" with me on ThriftList`, url }).catch(() => {});
+        else { await navigator.clipboard.writeText(url); toast("Invite link copied. Anyone with it can edit."); }
+      } catch (err) { toast(`Couldn't make an invite: ${err.message || err}`); }
+    });
+    $("#shareToggle")?.addEventListener("change", async (e) => {
       try { await db.updateList(l.id, { shared: e.target.checked }); l.shared = e.target.checked; openListDetail(l, true); }
       catch (err) { toast(`Couldn't update: ${err.message || err}`); }
     });
@@ -1064,7 +1262,7 @@ function openListDetail(l, mine) {
       if (navigator.share) navigator.share({ title: l.name, url }).catch(() => {});
       else { await navigator.clipboard.writeText(url); toast("Link copied"); }
     });
-    $("#delList").addEventListener("click", async () => {
+    $("#delList")?.addEventListener("click", async () => {
       if (!confirm(`Delete "${l.name}"?`)) return;
       try { await db.deleteList(l.id); state.lists = state.lists.filter((x) => x.id !== l.id); openLists(); }
       catch (err) { toast(`Couldn't delete: ${err.message || err}`); }
@@ -1281,6 +1479,17 @@ function openRequest(kind, s) {
   if (!dlg.open) dlg.showModal();
 }
 
+async function acceptJoin(id, token) {
+  try {
+    if (await db.joinList(id, token)) {
+      state.lists = await db.getMyLists(state.user?.id || (await db.sb.auth.getUser()).data.user.id);
+      toast("You can now edit this list together");
+      const l = state.lists.find((x) => x.id === id);
+      if (l) { const d = $("#listsDlg"); if (!d.open) d.showModal(); openListDetail(l, true); }
+    } else toast("That invite link isn't valid anymore");
+  } catch (err) { toast(`Couldn't join: ${err.message || err}`); }
+}
+
 async function onAuth(session) {
   state.user = session?.user || null;
   state.profile = state.user ? await db.ensureProfile(state.user) : null;
@@ -1291,6 +1500,8 @@ async function onAuth(session) {
   if (state.user) {
     try { [state.flags, state.lists] = await Promise.all([db.getFlags(), db.getMyLists(state.user.id)]); }
     catch (err) { console.warn("Couldn't load saved shops", err); }
+    const pj = localStorage.getItem("tl.pendingJoin");
+    if (pj) { localStorage.removeItem("tl.pendingJoin"); acceptJoin(...JSON.parse(pj)); }
   }
   renderList();
   if (state.selected) openDetail(state.byId[state.selected]);
@@ -1336,13 +1547,13 @@ $("#listChip").addEventListener("click", (e) => {
 $("#acctBtn").addEventListener("click", openAccount);
 $("#filtersBtn2").addEventListener("click", openFilters);
 $("#list").addEventListener("click", (e) => { if (e.target.closest("#addShopLink")) openAddShop(); });
-$("#eventsBtn").addEventListener("click", () => openEvents());
+$("#eventsBtn").addEventListener("click", () => openCommunity());
 $("#keyBtn").addEventListener("click", () => {
   const open = $("#legend").classList.toggle("show");
   $("#keyBtn").setAttribute("aria-expanded", String(open));
 });
 // phone tab bar: Explore / Lists / Crawl / Me
-const tabActions = { events: () => openEvents(), lists: openLists, crawl: openCrawl, me: openAccount };
+const tabActions = { events: () => openCommunity(), lists: openLists, crawl: openCrawl, me: openAccount };
 document.querySelector(".tabbar").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tab]");
   if (!b) return;
@@ -1393,10 +1604,17 @@ async function init() {
     select(sharedShop, { fly: true, scroll: true });
   }
   const sharedList = new URLSearchParams(location.search).get("list");
+  const join = new URLSearchParams(location.search).get("join"), joinTok = new URLSearchParams(location.search).get("t");
   if (db.sb) {
     db.sb.auth.onAuthStateChange((_e, session) => { setTimeout(() => onAuth(session), 0); });
     state.ratings = await db.getRatings();
     renderList();
+    if (join && joinTok) {
+      history.replaceState(null, "", location.pathname);
+      const { data } = await db.sb.auth.getSession();
+      if (!data.session) { localStorage.setItem("tl.pendingJoin", JSON.stringify([join, joinTok])); toast("Sign in to start editing this list together"); openAccount(); }
+      else await acceptJoin(join, joinTok);
+    }
     if (sharedList) {
       history.replaceState(null, "", location.pathname);
       await db.sb.auth.getSession();
@@ -1405,4 +1623,4 @@ async function init() {
   }
 }
 init();
-if (import.meta.env.DEV) window.__tl = { state, openAddShop, renderPendingShops };
+if (import.meta.env.DEV) window.__tl = { state, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };

@@ -381,3 +381,19 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #dupWarn { background: var(--sel); border: 2px dashed var(--ink); border-radius: 10px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
 .subphoto { max-width: 100%; max-height: 160px; border-radius: 10px; border: var(--line); margin-top: 6px; }
 .addshop { list-style: none; text-align: center; padding: 10px 0 18px; }
+
+/* Community: finds grid, find page, profiles */
+.cswitch { margin: 0 0 10px; }
+.fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.ftile { position: relative; aspect-ratio: 1; padding: 0; border: var(--line); border-radius: 12px; overflow: hidden; background: var(--sel); cursor: pointer; }
+.ftile img, .ftile-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ftile-img { aspect-ratio: 1; border-radius: 10px; border: var(--line); }
+.ftile i { position: absolute; left: 5px; bottom: 5px; right: 5px; font-style: normal; font-size: 10px; font-weight: 800; background: var(--card);
+  border: 1.5px solid var(--ink); border-radius: 7px; padding: 1px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.ftile.small { width: 104px; flex: none; }
+.fbig { width: 100%; max-height: 60dvh; object-fit: contain; border: var(--line); border-radius: 14px; background: var(--sel); margin: 8px 0; }
+.pcard { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#eventsDlg header { display: flex; justify-content: space-between; align-items: center; }
+#findForm label:not(.pill) { display: block; margin: 8px 0; font-weight: 700; font-size: 14px; }
+#findForm input:not([type=file]) { display: block; width: 100%; margin-top: 4px; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); font: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box; }
+.tabbar button { font-size: 10px; }
