@@ -331,9 +331,9 @@ def auto():
                 p = None
                 print("Google failed for", s["name"], e)
             loc = (p or {}).get("location") or {}
-            if p and loc and s.get("lat") is not None and (
-                    miles((s["lat"], s["lng"]), (loc.get("latitude", 0), loc.get("longitude", 0))) > 0.3
-                    or similar(s["name"], (p.get("displayName") or {}).get("text", "")) < 0.5):
+            gd = miles((s["lat"], s["lng"]), (loc.get("latitude", 0), loc.get("longitude", 0))) if loc and s.get("lat") is not None else 0
+            # Same door (<0.1 mi) is enough even if Google words the name differently ("Goodwill Retail Store").
+            if p and (gd > 0.3 or (gd > 0.1 and similar(s["name"], (p.get("displayName") or {}).get("text", "")) < 0.5)):
                 p = None  # Google matched a different place; ignore it rather than guess
             if p:
                 status = p.get("businessStatus")
