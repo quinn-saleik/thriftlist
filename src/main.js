@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { buildStyle } from "./mapStyle.js";
 import { pickTheme } from "./themes.js";
+import { iconFor, iconSvg, ensurePinImage, dropIn, hop, confetti, reduceMotion } from "./diner.js";
 import {
   DOWNTOWN, KINDS, TYPE_LABELS, TYPE_FILTERS, TAG_LABELS, pretty, milesBetween, hasPin,
   loadStores, topCategories, topTags, setKindColors, ORGS, DEAL_TAGS, dealsOf, pickupServices,
@@ -14,7 +15,7 @@ import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as db from "./supabase.js";
 import { GUIDES, guideById, shopsIn } from "./guides.js";
-import { agenda, whenLabel, EVENT_KINDS } from "./events.js";
+import { agenda, whenLabel, EVENT_KINDS, occurrences } from "./events.js";
 
 // ---------- theme ----------
 const theme = pickTheme();
@@ -119,10 +120,10 @@ function card(s) {
   const modeLine = state.mode === "give" ? `<p class="meta give">Takes ${esc(s.give.accepts.slice(0, 3).join(", "))}${s.give.accepts.length > 3 ? "…" : ""}${s.give.pickup ? ` · <b>Free pickup</b>` : ""}</p>${needChips(s)}`
     : state.mode === "sell" ? `<p class="meta give">${s.sell.pays === "consignment" ? "Consignment" : "Pays cash or credit"} · buys ${esc(s.sell.buys.slice(0, 2).join(", "))}</p>` : "";
   return `<li class="card${state.selected === s.id ? " sel" : ""}" data-id="${s.id}" style="--c:${c}">
-    <span class="dot" style="--c:${c}"></span>
+    <span class="ic" style="--c:${c}">${iconSvg(iconFor(s, state.mode))}</span>
     <div class="card-main">
       <h3>${fl.visited ? `<span class="vis" title="Visited">✓</span> ` : ""}${esc(s.name)}</h3>
-      ${state.mode === "shop" ? `<p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))} · <b>${esc(s.price_level)}</b>${deals.map((d) => ` <span class="deal">${esc(DEAL_TAGS[d])}</span>`).join("")}</p>`
+      ${state.mode === "shop" ? `<p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))}</p>${stickers(s, deals)}`
         : `<p class="meta"><span class="org" style="--c:${c}">${esc(ORGS[colorKey(s)].label)}</span></p>${modeLine}`}
       <p class="meta">${esc(s.city)}${d < Infinity ? ` · ${d.toFixed(1)} mi` : ` · <i>pin pending</i>`}
         ${st.open === true ? `<span class="open">${esc(st.label)}</span>` : st.open === false ? `<span class="closed">${esc(st.label)}</span>` : ""}</p>
@@ -136,6 +137,16 @@ function card(s) {
       </div>
     </div>
   </li>`;
+}
+
+const PRICE_STICKER = { $: ["$ CHEAP", "cheap"], $$: ["$$", "mid"], $$$: ["$$$", "fancy"] };
+function stickers(s, deals) {
+  const out = [];
+  if (isNew(s)) out.push(`<span class="stk new">NEW</span>`);
+  const pr = PRICE_STICKER[s.price_level];
+  if (pr) out.push(`<span class="stk ${pr[1]}">${pr[0]}</span>`);
+  for (const d of deals) out.push(`<span class="stk deal">${esc(DEAL_TAGS[d]).toUpperCase()}</span>`);
+  return out.length ? `<p class="stks">${out.join("")}</p>` : "";
 }
 
 const checked = (s) => (s.confirmed ? `Confirmed open ${esc(s.confirmed)} (Google).` : `Last checked ${esc(s.last_verified)}.`);
@@ -290,23 +301,20 @@ mapReady.then(() => {
   map.addLayer({ id: "crawl-line", type: "line", source: "crawl", filter: ["==", ["geometry-type"], "LineString"],
     layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": theme.route, "line-width": 3, "line-dasharray": [1, 2] } });
-  map.addLayer({ id: "stores-shadow", type: "circle", source: "stores",
-    paint: theme.pinShadow
-      ? { "circle-color": theme.pinShadow, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10], "circle-translate": [2, 2] }
-      : { "circle-color": kindColor, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 10, 14, 18], "circle-blur": 1, "circle-opacity": 0.7 } });
-  map.addLayer({ id: "stores", type: "circle", source: "stores",
-    paint: { "circle-color": kindColor, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 5, 14, 10],
-      "circle-stroke-color": theme.pinStroke, "circle-stroke-width": 2 } });
-  map.addLayer({ id: "stores-sel", type: "circle", source: "stores", filter: ["==", ["get", "id"], ""],
-    paint: { "circle-color": "transparent", "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 17],
-      "circle-stroke-color": theme.labelColor, "circle-stroke-width": 3 } });
+  const pinSize = ["interpolate", ["linear"], ["zoom"], 8, 0.36, 10, 0.5, 12, 0.75, 14, 0.95];
+  map.addLayer({ id: "stores", type: "symbol", source: "stores",
+    layout: { "icon-image": ["get", "img"], "icon-size": pinSize, "icon-anchor": "bottom",
+      "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 0, ["get", "lat"]] } });
+  map.addLayer({ id: "stores-sel", type: "symbol", source: "stores", filter: ["==", ["get", "id"], ""],
+    layout: { "icon-image": ["get", "img"], "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 10, 0.75, 12, 1.0, 14, 1.25], "icon-anchor": "bottom",
+      "icon-allow-overlap": true, "icon-ignore-placement": true } });
   map.addLayer({ id: "stores-label", type: "symbol", source: "stores", minzoom: 12.5,
     layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12,
-      "text-offset": [0, 1.2], "text-anchor": "top", "text-max-width": 9 },
+      "text-offset": [0, 0.4], "text-anchor": "top", "text-max-width": 9 },
     paint: { "text-color": theme.labelColor, "text-halo-color": theme.labelHalo, "text-halo-width": 2 } });
   map.addLayer({ id: "crawl-num", type: "symbol", source: "crawl", filter: ["==", ["geometry-type"], "Point"],
     layout: { "text-field": ["get", "n"], "text-font": ["Noto Sans Bold"], "text-size": 11,
-      "text-allow-overlap": true, "text-offset": [0, -1.5] },
+      "text-allow-overlap": true, "text-offset": [0, -3.6] },
     paint: { "text-color": theme.labelHalo, "text-halo-color": theme.route, "text-halo-width": 3 } });
 
   map.on("click", "stores", (e) => select(e.features[0].properties.id, { scroll: true }));
@@ -314,16 +322,24 @@ mapReady.then(() => {
   map.on("mouseleave", "stores", () => (map.getCanvas().style.cursor = ""));
 });
 
+let lastPinMode = null;
 async function updateMapData(list) {
   await mapReady;
+  const pins = list.filter(hasPin).map((s) => {
+    const icon = iconFor(s, state.mode), key = colorKey(s);
+    return { s, icon, key, img: `pin-${key}-${icon}` };
+  });
+  await Promise.all([...new Map(pins.map((p) => [p.img, p])).values()]
+    .map((p) => ensurePinImage(map, p.img, p.icon, colorOf(p.s), theme.pinStroke)));
   map.getSource("stores").setData({
     type: "FeatureCollection",
-    features: list.filter(hasPin).map((s) => ({
+    features: pins.map(({ s, key, img }) => ({
       type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] },
-      properties: { id: s.id, name: s.name, kind: colorKey(s) },
+      properties: { id: s.id, name: s.name, kind: key, img, lat: s.lat },
     })),
   });
   map.setFilter("stores-sel", ["==", ["get", "id"], state.selected || ""]);
+  if (lastPinMode !== state.mode) { lastPinMode = state.mode; dropIn(map, ["stores"]); }
 }
 
 async function updateCrawlLayer() {
@@ -354,7 +370,7 @@ function select(id, { fly = false, scroll = false } = {}) {
   el?.classList.add("sel");
   if (scroll) el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   if (fly && hasPin(s)) map.flyTo({ center: [s.lng, s.lat], zoom: Math.max(map.getZoom(), 13), speed: 1.4 });
-  mapReady.then(() => map.setFilter("stores-sel", ["==", ["get", "id"], id]));
+  mapReady.then(() => { map.setFilter("stores-sel", ["==", ["get", "id"], id]); hop(map, "stores-sel"); });
   openDetail(s);
 }
 
@@ -837,6 +853,12 @@ async function toggleFlag(id, flag) {
   cur[flag] = !cur[flag];
   state.flags[id] = cur;
   renderList();
+  if (cur[flag]) {
+    document.querySelector(`.card[data-id="${id}"] [data-flag="${flag}"]`)?.classList.add("pop");
+    if (flag === "visited" && state.crawl.length > 1 && state.crawl.includes(id) && state.crawl.every((sid) => state.flags[sid]?.visited)) {
+      confetti(); toast("Crawl complete! 🎉");
+    }
+  }
   try { await db.setFlags(state.user.id, id, cur); }
   catch (err) { cur[flag] = !cur[flag]; renderList(); toast(`Couldn't save: ${err.message || err}`); }
 }
@@ -910,8 +932,24 @@ async function openLists() {
 const ev = { curated: [], db: [], kind: "all" };
 async function loadEvents() {
   try { ev.curated = (await (await fetch(`${import.meta.env.BASE_URL}data/events.json`)).json()).events; } catch (e) { console.warn(e); }
+  renderMarquee();
   if (db.sb) { try { ev.db = await db.getEvents(); } catch (e) { console.warn("events table not ready", e.message); } }
+  renderMarquee();
 }
+// Scrolling strip of this week's sales and deals; tap opens the agenda.
+function renderMarquee() {
+  const el = $("#marquee");
+  const DAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const seen = new Set();
+  const items = occurrences([...ev.curated, ...ev.db.filter((e) => e.status === "approved")], nashvilleToday(), 7)
+    .filter((o) => !seen.has(o.e.title) && seen.add(o.e.title))
+    .map((o) => `${o.e.title} · ${o.offset === 0 ? "TODAY" : o.offset === 1 ? "TOMORROW" : DAYS[o.date.getDay()]}`.toUpperCase());
+  el.hidden = !items.length;
+  if (!items.length) return;
+  const run = items.map((t) => `<span>★ ${esc(t)}</span>`).join("");
+  el.innerHTML = `<span class="track${reduceMotion() ? " still" : ""}" style="--dur:${Math.max(14, items.length * 5)}s">${run}${reduceMotion() ? "" : run}</span>`;
+}
+$("#marquee").addEventListener("click", () => openCommunity("events"));
 function nashvilleToday() {
   const [m, d, y] = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" })
     .format(new Date()).split("/").map(Number);
@@ -1682,4 +1720,4 @@ async function init() {
   }
 }
 init();
-if (import.meta.env.DEV) window.__tl = { state, impactCard, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };
+if (import.meta.env.DEV) window.__tl = { state, impactCard, confetti, map, renderMarquee, ev, openAddShop, renderPendingShops, openCommunity, openFind, openProfile, soc };

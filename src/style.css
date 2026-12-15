@@ -68,7 +68,7 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* ---------- layout: list + map side by side ---------- */
 .layout { display: grid; grid-template-columns: minmax(340px, 420px) 1fr; height: calc(100dvh - var(--top) - env(safe-area-inset-top)); }
-.side { position: relative; display: flex; flex-direction: column; min-height: 0; border-right: var(--line); }
+.side { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: var(--line); }
 .mapwrap { position: relative; min-height: 0; }
 #map { position: absolute; inset: 0; }
 
@@ -204,7 +204,7 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
   .search { order: 3; flex-basis: 100%; }
   .search input { padding: 7px 14px; font-size: 16px; }
   .pill { padding: 5px 10px; font-size: 13px; box-shadow: 2px 2px 0 var(--ink); }
-  .layout { grid-template-columns: 1fr; grid-template-rows: 40dvh 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40dvh 1fr; }
   .mapwrap { order: -1; border-bottom: var(--line); }
   .side { border-right: 0; }
   .legend { top: 8px; bottom: auto; max-width: calc(100% - 60px); font-size: 11px; padding: 4px 8px; gap: 3px 8px; box-shadow: 2px 2px 0 var(--ink); }
@@ -417,3 +417,27 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 .stat { background: var(--card); border: var(--line); border-radius: 12px; padding: 8px 10px; box-shadow: 2px 2px 0 var(--ink); }
 .stat b { display: block; font-family: var(--display-font); font-weight: 400; font-size: 22px; }
 .stat small { color: var(--ink-soft); font-size: 12px; }
+
+/* ---------- Full diner look (Phase 6) ---------- */
+.card .ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--c); border: var(--line); display: grid; place-items: center; }
+.card .ic svg { width: 19px; height: 19px; }
+.card { transition: transform .18s cubic-bezier(.3,1.6,.6,1), box-shadow .18s, background .18s; }
+.card.sel { background: var(--mustard); transform: translate(-2px, -3px); box-shadow: 4px 5px 0 var(--ink); }
+.stks { margin: 5px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.stk { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .5px; line-height: 1.5; border: 2px solid var(--ink); border-radius: 6px; padding: 0 6px; background: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); margin: 2px; }
+.stk.cheap { background: #c8efc0; } .stk.mid { background: #fff; } .stk.fancy { background: #ecd3e6; }
+.stk.deal { background: #ffe8b3; } .stk.new { background: var(--pink); }
+.ico.pop { animation: wiggle .45s ease; }
+@keyframes wiggle { 0% { transform: scale(1); } 30% { transform: scale(1.3) rotate(-12deg); } 60% { transform: scale(.95) rotate(9deg); } 100% { transform: none; } }
+.marquee { display: block; width: 100%; max-width: 100%; min-width: 0; flex: none; contain: inline-size; overflow: hidden; white-space: nowrap; background: var(--tomato); color: var(--card); border: 0; border-bottom: var(--line);
+  font: 800 12px/1 var(--body-font); letter-spacing: 1.5px; padding: 6px 0; cursor: pointer; text-align: left; }
+.marquee .track { display: inline-block; padding-left: 8px; animation: marq var(--dur, 20s) linear infinite; }
+.marquee .track.still { animation: none; }
+.marquee span span { margin-right: 22px; }
+@keyframes marq { to { transform: translateX(-50%); } }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 100; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.sel { transition: none; transform: none; }
+  .ico.pop { animation: none; }
+}
