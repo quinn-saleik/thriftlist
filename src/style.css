@@ -25,7 +25,11 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { overflow: hidden; }
+body { overflow: hidden; background: var(--paper); }
+/* iOS Safari 26 tints the status-bar area from the page background and the element touching the top;
+   mustard here keeps it solid header color instead of fading cream into mustard. */
+html { background: var(--header); }
+.top { position: sticky; top: 0; z-index: 3; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 h1, h2, h3, h4 { margin: 0; }
@@ -238,3 +242,92 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 .crawltop input { border: var(--line); border-radius: 8px; background: var(--card); padding: 2px 6px; font-weight: 700; }
 .okb, .warnb, .unkb { flex: none; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; }
 .okb { background: var(--open-bg); color: var(--open-fg); } .warnb { background: var(--closed-bg); color: var(--closed-fg); } .unkb { background: #ece3cf; color: var(--ink-soft); }
+.sitelink { display: grid; grid-template-columns: 1fr auto; align-items: center; text-decoration: none; background: var(--card); border: var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px; margin: 0 0 4px; }
+.sitelink small { grid-column: 1; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); }
+.sitelink b { grid-column: 1; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sitelink span { grid-column: 2; grid-row: 1 / 3; font-size: 22px; font-weight: 800; }
+
+/* Shop / Give / Sell */
+.modes { display: flex; gap: 0; margin: 10px 14px 0; border: var(--line); border-radius: 999px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
+.modes button { flex: 1; border: 0; background: none; padding: 8px 0; font-weight: 800; font-size: 15px; cursor: pointer; }
+.modes button + button { border-left: var(--line); }
+.modes button[aria-selected="true"] { background: var(--ink); color: var(--mustard); }
+.org { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; padding: 1px 7px; border-radius: 6px; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--c) 30%, var(--card)); color: var(--ink); }
+.meta.give { color: var(--ink); }
+.deal { display: inline-block; font-size: 11px; font-weight: 800; background: var(--mustard); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 6px; margin-left: 4px; color: var(--ink); }
+.intro { list-style: none; background: var(--card); border: var(--line); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 10px; }
+.intro details + details { border-top: 1.5px dashed var(--ink-soft); margin-top: 8px; padding-top: 8px; }
+.intro summary { cursor: pointer; font-size: 14px; }
+.intro ul { margin: 8px 0 4px; padding-left: 18px; font-size: 14px; }
+.intro li { margin-bottom: 6px; } .intro small { color: var(--ink-soft); }
+.who { display: flex; gap: 8px; align-items: baseline; font-size: 13px; margin: 6px 0 4px; }
+.gs { margin-top: 18px; background: var(--card); border: var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.gs h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+.gs p { margin: 6px 0; }
+.facts.small { grid-template-columns: 90px 1fr; margin: 10px 0 4px; }
+
+/* ---------- phone layout B: search header + bottom tab bar ---------- */
+.phone-only, .tabbar { display: none; }
+.moderow { display: flex; align-items: center; gap: 8px; margin: 10px 14px 0; }
+.moderow .modes { flex: 1; margin: 0; }
+@media (max-width: 760px) {
+  :root { --top: 60px; --tabs: calc(58px + env(safe-area-inset-bottom)); }
+  html, body { overflow: hidden; height: 100%; }
+  .top { flex-wrap: nowrap; padding: 8px 12px 10px; padding-top: max(8px, env(safe-area-inset-top)); min-height: 0; }
+  .top .logo, .top .actions { display: none; }
+  .search { order: 0; }
+  .layout { height: calc(100dvh - var(--top) - env(safe-area-inset-top) - var(--tabs)); grid-template-rows: 34dvh 1fr; }
+  .phone-only { display: inline-flex; }
+  .moderow { margin: 8px 10px 0; }
+  .moderow .modes { box-shadow: 2px 2px 0 var(--ink); }
+  .moderow .modes button { padding: 6px 0; font-size: 14px; }
+  .listbar { padding: 6px 12px; font-size: 13px; border-bottom: 0; }
+  .list { padding: 4px 10px 10px; }
+  .legend { display: none; top: 48px; right: 10px; left: auto; }
+  .legend.show { display: flex; }
+  #keyBtn { position: absolute; top: 8px; right: 54px; z-index: 2; }
+  .maplibregl-ctrl-top-right { top: 0; }
+  .card .ico.visit { display: none; }
+  .card .add:not(.on) { display: none; }
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabs); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--card); border-top: var(--line); z-index: 4; }
+  .tabbar button { flex: 1; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 800; color: var(--ink); display: flex;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; position: relative; }
+  .tabbar button span { font-size: 20px; line-height: 1; }
+  .tabbar button i { font-style: normal; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar button.on { color: var(--tomato); }
+  .tabbar b { position: absolute; top: 4px; left: 55%; background: var(--tomato); color: var(--card); border-radius: 999px; padding: 0 6px; font-size: 11px; }
+  .detail { z-index: 6; }
+  .toast { bottom: calc(var(--tabs) + 14px); }
+}
+.listbar #resultCount { white-space: nowrap; }
+
+/* iOS 26 Safari: keep the search bar clear of Safari's top blur, and since nothing can be drawn under
+   its bottom controls, paint that strip the tab bar's color instead of leaving a cream band. */
+@media (max-width: 760px) {
+  body { background: linear-gradient(var(--paper) 50%, var(--card) 50%); }
+  html { background: var(--paper); }
+  .top { background: var(--paper); }
+  .layout { background: var(--paper); }
+  :root { --tabs: 58px; }
+  .tabbar { padding-bottom: 0; }
+}
+@media (max-width: 760px) and (display-mode: standalone) {
+  :root { --tabs: calc(58px + env(safe-area-inset-bottom)); }
+  .tabbar { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* first-visit welcome + New this month shelf */
+.hey { font-family: var(--display-font); font-weight: 400; font-size: 28px; }
+#welcomeDlg .muted { margin: 2px 0 6px; }
+.shelfwrap { list-style: none; margin: 0 -10px 6px; }
+.shelfwrap h3 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 12px 4px; }
+.shelfwrap h3 small { background: var(--tomato); color: var(--card); border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+.shelf { display: flex; gap: 8px; overflow-x: auto; padding: 2px 12px 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.mini { flex: none; width: 160px; text-align: left; scroll-snap-align: start; border: var(--line); border-radius: 12px; background: var(--card);
+  padding: 8px 10px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; font: inherit; color: inherit; position: relative; }
+.mini i { position: absolute; top: 9px; right: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); }
+.mini b { display: block; font-size: 14px; padding-right: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini small { font-size: 12px; color: var(--ink-soft); }
+.mini small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

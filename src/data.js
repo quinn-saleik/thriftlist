@@ -10,6 +10,16 @@ export const KINDS = {
   antique: { label: "Antique", color: "#8e5572" },
   resale: { label: "Resale & more", color: "#f08aa6" },
 };
+// Who runs it: used for pin colors in Give and Sell modes, and in filters.
+export const ORGS = {
+  local_nonprofit: { label: "Local nonprofit", color: "#2a9d8f" },
+  national_nonprofit: { label: "National nonprofit", color: "#f2b134" },
+  local_business: { label: "Local business", color: "#e4572e" },
+  chain_business: { label: "Chain business", color: "#8e5572" },
+};
+export const DEAL_TAGS = { half_price_days: "Half-price days", by_the_pound: "By the pound", free: "Free" };
+export const dealsOf = (s) => Object.keys(DEAL_TAGS).filter((t) => s.tags.includes(t));
+
 export function setKindColors(colors) {
   for (const k in KINDS) if (colors[k]) KINDS[k].color = colors[k];
 }
@@ -18,7 +28,7 @@ export const TYPE_LABELS = {
   thrift: "Thrift", vintage: "Vintage", resale: "Resale", consignment: "Consignment",
   antique_mall: "Antique mall", antique_shop: "Antique shop", flea_market: "Flea market",
   popup_market: "Pop-up market", bins_outlet: "Bins / outlet", charity_resale: "Charity resale",
-  salvage: "Salvage", kids: "Kids",
+  salvage: "Salvage", kids: "Kids", donation_center: "Donation drop-off",
 };
 
 // Filter chips group raw types into the buckets people actually think in.
@@ -59,11 +69,13 @@ export function milesBetween(a, b) {
 
 export const hasPin = (s) => s.lat != null && s.lng != null;
 
+export const pickupServices = [];
 export async function loadStores() {
   const res = await fetch(`${import.meta.env.BASE_URL}data/stores.json`);
-  const { stores } = await res.json();
-  // Closed shops stay in the data (with a "closed" tag) so their reviews survive, but the app hides them.
-  return spreadStacked(stores.filter((s) => !s.closed).map((s) => ({ ...s, kind: kindOf(s) })));
+  const { stores, pickup_services: pick = [] } = await res.json();
+  pickupServices.splice(0, pickupServices.length, ...pick);
+  // Closed (or hidden: unverified) shops stay in the data (with a "closed" tag) so their reviews survive, but the app hides them.
+  return spreadStacked(stores.filter((s) => !s.closed && !s.hidden).map((s) => ({ ...s, kind: kindOf(s) })));
 }
 
 // Categories worth a filter chip: the most common ones in the data.

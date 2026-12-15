@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f6ecd6" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/thriftlist/manifest.webmanifest" />
     <meta name="description" content="Every thrift, vintage, antique and resale shop within an hour of Nashville, on one map." />
     <title>ThriftList Nashville</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ThriftList Nashville" />
+    <meta property="og:title" content="ThriftList Nashville" />
+    <meta property="og:description" content="Every thrift, vintage, antique and donation spot within an hour of Nashville, on one map." />
+    <meta property="og:url" content="https://quinn-saleik.github.io/thriftlist/" />
+    <meta property="og:image" content="https://quinn-saleik.github.io/thriftlist/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +24,7 @@
   <body>
     <header class="top">
       <h1 class="logo">ThriftList <span>Nashville</span></h1>
-      <div class="search"><input id="q" type="search" placeholder="Search shops, streets, towns…" autocomplete="off" /></div>
+      <div class="search"><input id="q" type="search" placeholder="Search ThriftList…" autocomplete="off" /></div>
       <nav class="actions">
         <button id="filtersBtn" class="pill">Filters <b id="filterCount" hidden></b></button>
         <button id="listsBtn" class="pill">Lists</button>
@@ -26,6 +35,14 @@
 
     <main class="layout">
       <section class="side">
+        <div class="moderow">
+          <div class="modes" role="tablist" aria-label="What are you doing?">
+            <button role="tab" data-mode="shop">Shop</button>
+            <button role="tab" data-mode="give">Give</button>
+            <button role="tab" data-mode="sell">Sell</button>
+          </div>
+          <button id="filtersBtn2" class="pill phone-only">Filters <b id="filterCount2" hidden></b></button>
+        </div>
         <div class="listbar">
           <span id="resultCount"></span>
           <label>Sort
@@ -35,7 +52,7 @@
               <option value="name">A–Z</option>
             </select>
           </label>
-          <button id="locBtn" class="link">📍 Use my location</button>
+          <button id="locBtn" class="link">📍 Near me</button>
         </div>
         <div id="listChip" class="listchip" hidden></div>
         <ul id="list" class="list"></ul>
@@ -44,13 +61,22 @@
       <section class="mapwrap">
         <div id="map"></div>
         <div class="legend" id="legend"></div>
+        <button id="keyBtn" class="pill phone-only" aria-expanded="false">Key</button>
       </section>
     </main>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button data-tab="explore" class="on"><span aria-hidden="true">🗺️</span>Explore</button>
+      <button data-tab="lists"><span aria-hidden="true">♡</span>Lists</button>
+      <button data-tab="crawl"><span aria-hidden="true">🚗</span>Crawl <b id="crawlCount2" hidden></b></button>
+      <button data-tab="me"><span aria-hidden="true">☻</span><i id="meLbl">Me</i></button>
+    </nav>
 
     <dialog id="filtersDlg" class="sheet"></dialog>
     <dialog id="crawlDlg" class="sheet"></dialog>
     <dialog id="listsDlg" class="sheet"></dialog>
     <dialog id="acctDlg" class="sheet small"></dialog>
+    <dialog id="welcomeDlg" class="sheet small" aria-label="Welcome"></dialog>
     <div id="toast" class="toast" hidden></div>
     <script type="module" src="/src/main.js"></script>
   </body>

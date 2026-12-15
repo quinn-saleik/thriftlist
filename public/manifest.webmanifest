@@ -1,0 +1,9 @@
+{
+  "name": "ThriftList Nashville",
+  "short_name": "ThriftList",
+  "start_url": "/thriftlist/",
+  "scope": "/thriftlist/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#f6ecd6"
+}
