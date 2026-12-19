@@ -7,6 +7,7 @@ const VIEWS = { metro: "36.17,-86.78,10.2", east: "36.19,-86.745,13.2" };
   for (const theme of ["paper"]) {
     for (const [dev, opts] of [["desktop", { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 }], ["iphone", devices["iPhone 14"]]]) {
       const ctx = await b.newContext({ ...opts, geolocation: undefined });
+      await ctx.addInitScript(() => localStorage.setItem("tl.welcomed", "1")); // skip the first-visit sheet
       const p = await ctx.newPage();
       p.on("pageerror", (e) => console.log(theme, dev, "ERR", e.message));
       for (const [vname, v] of Object.entries(VIEWS)) {
