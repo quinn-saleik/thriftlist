@@ -5,8 +5,6 @@ const TIPS = [
   ["Donate before you sell", "Choose local, mission-driven nonprofits over big corporations and for-profit bins, so your donation funds programs here. They're the teal pins in Give."],
   ["Donate clean and working", "Broken or dirty items cost charities money to throw away."],
   ["Don't help price people out", "When thrifting gets trendy, prices climb. Keep shopping the budget spots, skip haggling at charity shops, and pay small vintage dealers fairly."],
-  ["Spread the love", "Visit lots of shops, not just the famous ones, and skip hauls that clean a shop out."],
-  ["Be kind", "Write fair reviews, and don't post photos of other shoppers or staff."],
 ];
 
 export const ABOUT_HTML = `
