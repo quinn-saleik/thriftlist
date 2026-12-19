@@ -135,10 +135,10 @@ function card(s) {
     <span class="ic" style="--c:${c}">${iconSvg(iconFor(s, state.mode))}</span>
     <div class="card-main">
       <h3>${fl.visited ? `<span class="vis" title="Visited">✓</span> ` : ""}${esc(s.name)}</h3>
-      ${state.mode === "shop" ? `<p class="meta">${esc(s.types.map((t) => TYPE_LABELS[t] || pretty(t)).join(" · "))}</p>${stickers(s, deals)}`
-        : `<p class="meta"><span class="org" style="--c:${c}">${esc(ORGS[colorKey(s)].label)}</span></p>${modeLine}`}
-      <p class="meta">${esc(s.city)}${d < Infinity ? ` · ${d.toFixed(1)} mi` : ` · <i>pin pending</i>`}
+      ${state.mode === "shop" ? "" : `<p class="meta"><span class="org" style="--c:${c}">${esc(ORGS[colorKey(s)].label)}</span></p>${modeLine}`}
+      <p class="meta">${state.mode === "shop" ? `${esc(TYPE_LABELS[s.types[0]] || pretty(s.types[0] || ""))}${s.price_level ? ` · <b class="pr">${esc(s.price_level)}</b>` : ""} · ` : ""}${esc(s.city)}${d < Infinity ? ` · ${d.toFixed(1)} mi` : ` · <i>pin pending</i>`}
         ${st.open === true ? `<span class="open">${esc(st.label)}</span>` : st.open === false ? `<span class="closed">${esc(st.label)}</span>` : ""}</p>
+      ${state.mode === "shop" ? stickers(s, deals) : ""}
     </div>
     <div class="card-side">
       ${r ? `<span class="score" title="${r.review_count} reviews">★ ${Number(r.overall).toFixed(1)}</span>` : ""}
@@ -151,12 +151,9 @@ function card(s) {
   </li>`;
 }
 
-const PRICE_STICKER = { $: ["$ CHEAP", "cheap"], $$: ["$$", "mid"], $$$: ["$$$", "fancy"] };
 function stickers(s, deals) {
   const out = [];
   if (isNew(s)) out.push(`<span class="stk new">NEW</span>`);
-  const pr = PRICE_STICKER[s.price_level];
-  if (pr) out.push(`<span class="stk ${pr[1]}">${pr[0]}</span>`);
   for (const d of deals) out.push(`<span class="stk deal">${esc(DEAL_TAGS[d]).toUpperCase()}</span>`);
   return out.length ? `<p class="stks">${out.join("")}</p>` : "";
 }
@@ -270,9 +267,13 @@ function isNew(s) {
   return s.added && (Date.now() - new Date(s.added + "T12:00:00").getTime()) / 864e5 <= NEW_DAYS;
 }
 function newShelf(list) {
-  const fresh = list.filter(isNew).sort((a, b) => b.added.localeCompare(a.added));
-  if (!fresh.length) return "";
-  return `<li class="shelfwrap"><h3>New this month <small>${fresh.length}</small></h3><div class="shelf">${fresh.map((s) => `
+  const all = list.filter(isNew).sort((a, b) => b.added.localeCompare(a.added));
+  if (!all.length) return "";
+  // Donation-only drop-offs get one tile instead of a card each.
+  const dropOnly = (s) => s.types.length === 1 && s.types[0] === "donation_center";
+  const drops = all.filter(dropOnly), fresh = all.filter((s) => !dropOnly(s));
+  const dropTile = drops.length ? `<button class="mini" data-drops style="--c:${ORGS.local_nonprofit?.color || "var(--teal)"}"><i></i><b>${drops.length} drop-offs</b><small>Donation centers · Give</small></button>` : "";
+  return `<li class="shelfwrap"><h3>New this month <small>${fresh.length + (drops.length ? 1 : 0)}</small></h3><div class="shelf">${dropTile}${fresh.map((s) => `
     <button class="mini" data-id="${s.id}" style="--c:${colorOf(s)}"><i></i><b>${esc(s.name)}</b><small>${esc(TYPE_LABELS[s.types[0]] || "")} · ${esc(s.city)}</small></button>`).join("")}</div></li>`;
 }
 
@@ -380,7 +381,6 @@ function legend() {
   const html = Object.values(state.mode === "shop" ? KINDS : ORGS)
     .map((k) => `<span><i style="--c:${k.color}"></i>${k.label}</span>`).join("");
   $("#legend").innerHTML = html;
-  $("#keyline").innerHTML = html;
 }
 
 // ---------- selection & detail ----------
@@ -445,11 +445,14 @@ async function openDetail(s) {
     ${siteLink(s)}
     <div class="btnrow">
       <button class="pill${fl.favorite ? " on" : ""}" data-act="favorite">${fl.favorite ? "♥ Favorite" : "♡ Favorite"}</button>
-      <button class="pill${fl.visited ? " on" : ""}" data-act="visited">✓ ${fl.visited ? "Visited" : "Been here?"}</button>
-      <button class="pill" data-act="addlist">+ List</button>
-      <button class="pill${inCrawl ? " on" : ""}" data-act="crawl">${inCrawl ? "In crawl" : "+ Crawl"}</button>
       <a class="pill" href="${esc(directionsUrl(s))}" target="_blank" rel="noopener">Directions</a>
-      <button class="pill" data-act="share">Share</button>
+      <details class="more"><summary class="pill" aria-label="More actions">⋯</summary><div class="menu">
+        <button data-act="visited">✓ ${fl.visited ? "Visited" : "Been here?"}</button>
+        <button data-act="addlist">+ Add to a list</button>
+        <button data-act="crawl">${inCrawl ? "Remove from crawl" : "+ Add to crawl"}</button>
+        <button data-act="share">Share</button>
+      </div></details>
+      ${fl.visited || inCrawl ? `<span class="fine">${[fl.visited && "✓ Visited", inCrawl && "In your crawl"].filter(Boolean).join(" · ")}</span>` : ""}
     </div>
     <dl class="facts">
       <dt>Address</dt><dd>${esc(s.address)}, ${esc(s.city)}, ${esc(s.state)} ${esc(s.zip)}${hasPin(s) ? ` · ${dist(s).toFixed(1)} mi${state.origin ? "" : " from downtown"}` : " · <i>map pin pending</i>"}</dd>
@@ -620,8 +623,8 @@ function openFilters() {
     <h4>Key</h4><div class="keyrow">${Object.values(state.mode === "shop" ? KINDS : ORGS).map((k) => `<span><i style="--c:${k.color}"></i>${esc(k.label)}</span>`).join("")}</div>
     <h4>Kind of shop</h4><div class="chips">${chipGroup("types", Object.entries(TYPE_FILTERS).map(([k, v]) => [k, v.label]), f.types)}</div>
     <h4>Price</h4><div class="chips">${chipGroup("prices", [["$", "$ cheap"], ["$$", "$$ mid"], ["$$$", "$$$ boutique"]], f.prices)}</div>
-    <h4>Looking for</h4><div class="chips">${chipGroup("cats", topCategories(state.stores).map((c) => [c, pretty(c)]), f.cats)}</div>
-    <h4>Tags</h4><div class="chips">${chipGroup("tags", topTags(state.stores).map((t) => [t, TAG_LABELS[t] || pretty(t)]), f.tags)}</div>
+    <h4>Looking for</h4><div class="chips">${chipGroup("cats", topCategories(state.stores).filter((c) => c !== "kids").map((c) => [c, pretty(c)]), f.cats)}</div>
+    <h4>Tags</h4><div class="chips">${chipGroup("tags", topTags(state.stores).filter((t) => t !== "charity").map((t) => [t, TAG_LABELS[t] || pretty(t)]), f.tags)}</div>
     <h4>Who runs it</h4><div class="chips">${chipGroup("orgs", Object.entries(ORGS).map(([k, v]) => [k, v.label]), f.orgs)}</div>
     <label class="switch"><input type="checkbox" name="deals" ${f.deals ? "checked" : ""}> Deals <i>(half-price days, by the pound, free)</i></label>
     <h4>Rating</h4><div class="chips">${[[0, "Any"], [3, "3★+"], [4, "4★+"], [4.5, "4.5★+"]].map(([v, l]) => `<label class="chip"><input type="radio" name="minRating" value="${v}" ${f.minRating == v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
@@ -927,6 +930,10 @@ async function openLists() {
   const dlg = $("#listsDlg");
   dlg.onclick = (e) => {
     if (e.target.closest('[data-x="crawl"]')) { e.preventDefault(); dlg.close(); openCrawl(); return; }
+    if (e.target.closest("[data-drops]")) {
+      e.preventDefault(); dlg.close(); setTab("explore"); setMode("give");
+      $("#q").value = "donation"; state.f.q = "donation"; renderList(); return;
+    }
     const m = e.target.closest(".mini[data-id]");
     if (m) { e.preventDefault(); dlg.close(); setTab("explore"); select(m.dataset.id, { fly: true }); return; }
     const g = e.target.closest("[data-guide]");
@@ -1884,6 +1891,34 @@ document.querySelector(".tabbar").addEventListener("click", (e) => {
 function setTab(name) {
   document.querySelectorAll(".tabbar [data-tab]").forEach((t) => t.classList.toggle("on", t.dataset.tab === name));
 }
+// Phone: the tab sheets open without blocking the page, so the tab bar under them stays usable.
+const phone = matchMedia("(max-width: 420px)");
+const TAB_SHEETS = ["#listsDlg", "#eventsDlg", "#aboutDlg"];
+for (const sel of TAB_SHEETS) {
+  const d = $(sel), modal = d.showModal.bind(d);
+  d.showModal = () => {
+    if (!phone.matches) return modal();
+    document.querySelectorAll("dialog.tabsheet[open]").forEach((o) => o !== d && o.close());
+    d.classList.add("tabsheet");
+    document.body.classList.add("tabsheet-open");
+    d.show();
+    d.focus({ preventScroll: true });
+  };
+  d.addEventListener("close", () => {
+    d.classList.remove("tabsheet");
+    if (!document.querySelector("dialog.tabsheet[open]")) document.body.classList.remove("tabsheet-open");
+  });
+}
+document.addEventListener("click", (e) => {
+  if (e.target === document.body && document.body.classList.contains("tabsheet-open")) document.querySelectorAll("dialog.tabsheet[open]").forEach((d) => d.close());
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll("dialog.tabsheet[open]").forEach((d) => d.close()); });
+// Focus the sheet itself on open, not its first button (which drew a focus box on Close).
+document.querySelectorAll("dialog").forEach((d) => {
+  d.tabIndex = -1;
+  const open = d.showModal.bind(d);
+  d.showModal = () => { open(); d.focus({ preventScroll: true }); };
+});
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("close", () => {
   if (!document.querySelector("dialog[open]")) setTab("explore");
 }));
@@ -1894,7 +1929,7 @@ $("#meAv").addEventListener("click", openAccount);
 // ---------- About ----------
 function openAbout() {
   const dlg = $("#aboutDlg");
-  dlg.innerHTML = `<form method="dialog" class="abclose"><button class="link">Close</button></form>${ABOUT_HTML}`;
+  dlg.innerHTML = `<form method="dialog" class="abclose"><h2>About</h2><button class="link">Close</button></form>${ABOUT_HTML}`;
   const f = dlg.querySelector("#fbForm");
   f.addEventListener("submit", async (e) => {
     e.preventDefault();

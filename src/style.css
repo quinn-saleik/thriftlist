@@ -396,7 +396,6 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #eventsDlg header { display: flex; justify-content: space-between; align-items: center; }
 #findForm label:not(.pill) { display: block; margin: 8px 0; font-weight: 700; font-size: 14px; }
 #findForm input:not([type=file]) { display: block; width: 100%; margin-top: 4px; border: var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); font: inherit; font-size: 16px; font-weight: 400; box-sizing: border-box; }
-.tabbar button { font-size: 10px; }
 
 /* ---------- community good (Give mode) ---------- */
 .spot { list-style: none; background: var(--teal, #2a7f7a); color: var(--card); border: var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 3px 3px 0 var(--ink); }
@@ -474,7 +473,7 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 #fbForm textarea, #fbForm input[type=email] { width: 100%; font: inherit; border: var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); box-sizing: border-box; }
 #fbForm .pill { justify-self: start; }
 .thanks { font-weight: 800; font-size: 16px; }
-@media (max-width: 760px) { .tabbar button { font-size: 9.5px; } }
+
 
 /* ---------- 4-tab simplification ---------- */
 .crawlcard { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
@@ -541,12 +540,43 @@ h3.sub { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin
 .abfoot { text-align: center; margin-top: 10px; }
 
 /* ---------- first-visit clarity ---------- */
-.keyline { display: none; }
-@media (max-width: 760px) {
-  .keyline { display: flex; flex-wrap: nowrap; gap: 4px 10px; overflow-x: auto; scrollbar-width: none; padding: 0 12px 4px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-  .keyline span { display: flex; align-items: center; gap: 4px; }
-  .keyline i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 1.5px solid var(--ink); flex: none; }
-}
 .toast:has(.toastact) { white-space: nowrap; }
 .toastact { margin-left: 8px; font: inherit; font-weight: 800; color: var(--mustard); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0; }
 #welcomeDlg [data-loc] { margin-top: 8px; }
+
+/* ---- 2026-12-19 cleanup ---- */
+.meta .pr { color: var(--ink); font-weight: 800; }
+.card .meta .open, .card .meta .closed { margin-left: 4px; }
+.card h3 + .meta { margin-top: 4px; }
+/* shop page: Favorite, Directions, ⋯ menu */
+.more { position: relative; }
+.more summary { list-style: none; cursor: pointer; min-width: 44px; text-align: center; font-weight: 800; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { background: var(--mustard); }
+.more .menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 3; display: grid; min-width: 190px; background: var(--card);
+  border: var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.more .menu button { font: inherit; font-weight: 700; text-align: left; padding: 11px 14px; background: none; border: 0; border-bottom: 1.5px solid var(--ink); cursor: pointer; color: var(--ink); }
+.more .menu button:last-child { border-bottom: 0; }
+.more .menu button:hover { background: var(--paper); }
+/* About: title row + "From the creator" folded */
+.abclose { justify-content: space-between; align-items: center; }
+.abclose h2 { margin: 0; }
+.qnote summary { list-style: none; cursor: pointer; margin: 0; }
+.qnote summary::-webkit-details-marker { display: none; }
+.qnote summary::after { content: "›"; margin-left: auto; font-size: 22px; font-weight: 800; transition: transform .15s; }
+.qnote[open] summary::after { transform: rotate(90deg); }
+.qnote[open] summary { margin-bottom: 8px; }
+/* no focus box on the first button when a sheet opens */
+dialog:focus { outline: none; }
+/* tab bar: matching line icons, readable labels */
+.tabbar button svg { width: 23px; height: 23px; margin-bottom: 2px; }
+@media (max-width: 420px) {
+  .tabbar button { font-size: 11px; }
+  /* shop page leaves the top of the map visible; one rim, not two */
+  .detail { height: 64dvh; box-shadow: none; }
+  /* Lists, Community and About sit above the tab bar so the tabs keep working */
+  dialog.tabsheet[open] { position: fixed; inset: auto 0 var(--tabs) 0; margin: 0; z-index: 8; max-height: calc(100dvh - var(--top) - var(--tabs) - 20px);
+    overflow-y: auto; padding-bottom: 18px; border-bottom: 0; }
+  body.tabsheet-open::before { content: ""; position: fixed; inset: 0 0 var(--tabs) 0; background: rgba(42, 31, 23, .4); z-index: 7; }
+  body.tabsheet-open .tabbar { z-index: 9; }
+}
