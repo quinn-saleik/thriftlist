@@ -8,11 +8,11 @@ const TIPS = [
 ];
 
 export const ABOUT_HTML = `
-<section class="qnote">
-  <div class="qwho"><span class="avatar">Q</span><b>From Quinn</b></div>
+<details class="qnote">
+  <summary class="qwho"><span class="avatar">Q</span><b>From the creator</b></summary>
   <p>Hi! I'm Quinn, the creator of ThriftList. I've always loved the treasure hunt (and the budget-friendliness) of shopping secondhand. ThriftList aims to connect people with local nonprofits while cutting down on overconsumption and fast fashion. Send me info and feedback anytime, and check out my tips for thrifting ethically below!</p>
   <p class="sig">– Quinn</p>
-</section>
+</details>
 
 <h3 class="abh">My tips for thrifting ethically</h3>
 <div class="tips">${TIPS.map(([t, d], i) => `<details class="tipc"><summary><b class="n">${i + 1}</b><span>${t}</span></summary><p>${d}</p></details>`).join("")}</div>
