@@ -882,7 +882,7 @@ function openCrawlRoute() {
     <header><h2>${esc(state.crawlMeta.name || "Your crawl")}</h2><button class="link" value="x">Close</button></header>
     <ol class="stops route">${stops.map((s, i) => `<li><span class="num">${i + 1}</span>
       <button type="button" data-stop="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.address)}, ${esc(s.city)}</small>
-        ${s.good_for ? `<span>${esc(s.good_for)}</span>` : ""}${s.deal ? `<em>${esc(s.deal)}</em>` : ""}</button></li>`).join("")}</ol>
+        ${s.good_for ? `<span>${esc(s.good_for)}</span>` : ""}${s.deal ? `<em>${esc(s.deal)}</em>` : ""}${s.seasonal_tip ? `<em class="tip">🎄 ${esc(s.seasonal_tip)}</em>` : ""}</button></li>`).join("")}</ol>
     <a class="pill go" href="${esc(googleMapsUrl(stops, null))}" target="_blank" rel="noopener">Open route in Google Maps</a>
     <p><button class="link" type="button" id="editRoute">Edit this crawl</button></p>
   </form>`;

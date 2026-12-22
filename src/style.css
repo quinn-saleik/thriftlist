@@ -245,6 +245,7 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 .stops.route li button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .stops.route b { font-size: 16px; } .stops.route span:not(.num) { font-size: 14px; font-weight: 600; }
 .stops.route em { font-style: normal; font-size: 12px; font-weight: 700; background: var(--tag); border-radius: 8px; padding: 2px 8px; margin-top: 3px; }
+.stops.route em.tip { background: var(--open-bg); color: var(--open-fg); }
 .okb, .warnb, .unkb { flex: none; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; }
 .okb { background: var(--open-bg); color: var(--open-fg); } .warnb { background: var(--closed-bg); color: var(--closed-fg); } .unkb { background: #ece3cf; color: var(--ink-soft); }
 .sitelink { display: grid; grid-template-columns: 1fr auto; align-items: center; text-decoration: none; background: var(--card); border: var(--line);
