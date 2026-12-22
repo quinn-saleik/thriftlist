@@ -24,6 +24,8 @@ const VIEWS = { metro: "36.17,-86.78,10.2", east: "36.19,-86.745,13.2" };
       await p.screenshot({ path: `previews/${theme}-${dev}-detail.png` });
       await p.goto(`${BASE}?theme=${theme}&crawl=tn-0001,tn-0003,tn-0010,tn-0020`);
       await p.waitForTimeout(800);
+      await p.screenshot({ path: `previews/${theme}-${dev}-crawl-route.png` });
+      await p.click("#editRoute"); // shared links open the route list; the planner is one tap further
       await p.click("#opt");
       await p.waitForTimeout(3000);
       await p.screenshot({ path: `previews/${theme}-${dev}-crawl.png` });

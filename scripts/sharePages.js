@@ -86,6 +86,11 @@ export default function sharePages({ site }) {
       const out = (rel, html) => { const d = path.join(root, outDir, rel); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, "index.html"), html); };
       out("guides", guidesIndex(doc.stores, site, base));
       for (const g of GUIDES) out(`guides/${g.id}`, guidePage(g, shopsIn(g, doc.stores), site, base));
+      // The app again at /start/, minus the manifest: without one, an iPhone Home Screen icon keeps the link it was added from.
+      const app = fs.readFileSync(path.join(root, outDir, "index.html"), "utf8");
+      const start = app.replace(/\s*<link rel="manifest"[^>]*>/, '\n    <meta name="robots" content="noindex" />');
+      if (start === app) throw new Error("share-pages: no manifest link found in index.html");
+      out("start", start);
       const urls = ["", "guides/", ...GUIDES.map((g) => `guides/${g.id}/`),
         ...doc.stores.filter((s) => !s.closed && !s.hidden && s.slug).map((s) => `s/${s.slug}/`)];
       fs.writeFileSync(path.join(root, outDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${

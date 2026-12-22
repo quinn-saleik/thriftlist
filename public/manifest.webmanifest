@@ -5,5 +5,9 @@
   "scope": "/thriftlist/",
   "display": "standalone",
   "background_color": "#fffaf0",
-  "theme_color": "#f6ecd6"
+  "theme_color": "#f6ecd6",
+  "icons": [
+    { "src": "/thriftlist/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/thriftlist/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
