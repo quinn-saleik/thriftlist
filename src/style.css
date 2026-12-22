@@ -240,6 +240,11 @@ dialog footer .pill { width: 100%; justify-content: center; background: var(--to
 .btnrow .pill.go { width: auto; flex: 1; margin-top: 0; }
 .crawltop { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin: 4px 0 8px; }
 .crawltop input { border: var(--line); border-radius: 8px; background: var(--card); padding: 2px 6px; font-weight: 700; }
+.stops.route li { align-items: flex-start; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 10px; }
+.stops.route .num { background: var(--mustard); color: var(--ink); border: var(--line); }
+.stops.route li button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.stops.route b { font-size: 16px; } .stops.route span:not(.num) { font-size: 14px; font-weight: 600; }
+.stops.route em { font-style: normal; font-size: 12px; font-weight: 700; background: var(--tag); border-radius: 8px; padding: 2px 8px; margin-top: 3px; }
 .okb, .warnb, .unkb { flex: none; font-size: 11px; font-weight: 800; border-radius: 6px; padding: 1px 6px; }
 .okb { background: var(--open-bg); color: var(--open-fg); } .warnb { background: var(--closed-bg); color: var(--closed-fg); } .unkb { background: #ece3cf; color: var(--ink-soft); }
 .sitelink { display: grid; grid-template-columns: 1fr auto; align-items: center; text-decoration: none; background: var(--card); border: var(--line);

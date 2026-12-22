@@ -357,7 +357,9 @@
     "notes": "Laptops are the only computers taken. Working electronics only. Big appliances go to Donation Express centers."
    },
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for furniture, plates, glasses",
+   "deal": "Color of the Week 50% off"
   },
   {
    "id": "tn-0007",
@@ -1727,7 +1729,9 @@
     "notes": "Free scheduled pickup. Say a donation is for Safe Haven and families there earn store credit."
    },
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for name brands, housewares",
+   "deal": "Half-price color tags daily"
   },
   {
    "id": "tn-0030",
@@ -1957,7 +1961,9 @@
     "notes": "Donations are credited to a partner charity."
    },
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for clothes, sorted by size",
+   "deal": "Tag colors at 30% and 50% off"
   },
   {
    "id": "tn-0035",
@@ -4030,7 +4036,8 @@
    "hours_source": "OpenStreetMap",
    "org_type": "local_business",
    "org_note": "Independent local shop.",
-   "confirmed": "2026-12-15"
+   "confirmed": "2026-12-15",
+   "good_for": "Good for records, retro clothes, mid-century"
   },
   {
    "id": "tn-0076",
@@ -4073,7 +4080,8 @@
    "org_type": "local_business",
    "org_note": "Independent local shop.",
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for furniture, vintage clothes, jewelry"
   },
   {
    "id": "tn-0077",
@@ -5238,7 +5246,8 @@
    "org_type": "local_business",
    "org_note": "Independent local shop.",
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for antiques, furniture, glassware"
   },
   {
    "id": "tn-0103",
@@ -5286,7 +5295,8 @@
    "org_type": "local_business",
    "org_note": "Independent local shop.",
    "confirmed": "2026-12-15",
-   "hours_source": "Google"
+   "hours_source": "Google",
+   "good_for": "Good for vintage books, holiday decor"
   },
   {
    "id": "tn-0104",

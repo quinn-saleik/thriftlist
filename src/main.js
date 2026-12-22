@@ -706,6 +706,7 @@ function crawlOrigin() {
 function openCrawl() {
   if (!state.crawl.length && !wiz) return openCrawlChooser();
   if (wiz) return openWizard();
+  if (state.crawlMeta.shared && state.crawl.length) return openCrawlRoute();
   openCrawlResult();
 }
 
@@ -863,12 +864,35 @@ function openCrawlResult() {
     state.crawl = []; state.crawlMeta = {}; saveCrawl(); saveMeta(); renderCrawlCount(); renderList(); updateCrawlLayer(); openCrawlChooser();
   });
   if (!dlg.open) dlg.showModal();
-  if (stops.length) {
-    const b = new maplibregl.LngLatBounds();
-    stops.filter(hasPin).forEach((s) => b.extend([s.lng, s.lat]));
-    if (origin) b.extend([origin.lng, origin.lat]);
-    if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 13 });
-  }
+  fitCrawl(stops, origin);
+}
+
+function fitCrawl(stops, origin) {
+  const b = new maplibregl.LngLatBounds();
+  stops.filter(hasPin).forEach((s) => b.extend([s.lng, s.lat]));
+  if (origin) b.extend([origin.lng, origin.lat]);
+  if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 13 });
+}
+
+// What someone sees when they open a shared crawl link: the stops in order, no clock times.
+function openCrawlRoute() {
+  const dlg = $("#crawlDlg");
+  const stops = state.crawl.map((id) => state.byId[id]).filter(Boolean);
+  dlg.innerHTML = `<form method="dialog">
+    <header><h2>${esc(state.crawlMeta.name || "Your crawl")}</h2><button class="link" value="x">Close</button></header>
+    <ol class="stops route">${stops.map((s, i) => `<li><span class="num">${i + 1}</span>
+      <button type="button" data-stop="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.address)}, ${esc(s.city)}</small>
+        ${s.good_for ? `<span>${esc(s.good_for)}</span>` : ""}${s.deal ? `<em>${esc(s.deal)}</em>` : ""}</button></li>`).join("")}</ol>
+    <a class="pill go" href="${esc(googleMapsUrl(stops, null))}" target="_blank" rel="noopener">Open route in Google Maps</a>
+    <p><button class="link" type="button" id="editRoute">Edit this crawl</button></p>
+  </form>`;
+  dlg.querySelectorAll("[data-stop]").forEach((b) => b.addEventListener("click", () => {
+    dlg.close();
+    select(b.dataset.stop, { fly: true, scroll: true });
+  }));
+  $("#editRoute").addEventListener("click", () => { state.crawlMeta.shared = false; saveMeta(); openCrawlResult(); });
+  if (!dlg.open) dlg.showModal();
+  fitCrawl(stops, null);
 }
 
 // ---------- favorites, visited, lists ----------
@@ -1958,7 +1982,7 @@ async function init() {
   if (shared) {
     state.crawl = shared.split(",").filter((id) => state.byId[id]).slice(0, MAX_STOPS);
     saveCrawl();
-    state.crawlMeta = { mode: "custom", name: "Shared crawl" };
+    state.crawlMeta = { mode: "custom", name: "Your crawl", shared: true };
     saveMeta();
     history.replaceState(null, "", location.pathname);
   }
