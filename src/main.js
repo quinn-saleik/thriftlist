@@ -876,8 +876,19 @@ function fitCrawl(stops, origin) {
 }
 
 // A sealed envelope that opens to the note carried in the link. Resolves when it is closed.
-function openNote(note) {
+// With `start`, a cover with a Start button comes first and hides the app until it is pressed.
+function openNote(note, { start = false } = {}) {
   const dlg = $("#noteDlg");
+  if (start) {
+    dlg.innerHTML = `<div class="opened cover"><h1 class="logo">ThriftList <span>Nashville</span></h1><button type="button" class="pill go">Start</button></div>`;
+    dlg.querySelector(".go").addEventListener("click", () => sealed(dlg, note));
+    dlg.addEventListener("cancel", (e) => { if (!dlg.querySelector(".letter")) e.preventDefault(); });
+  } else sealed(dlg, note);
+  dlg.showModal();
+  return new Promise((done) => dlg.addEventListener("close", done, { once: true }));
+}
+
+function sealed(dlg, note) {
   dlg.innerHTML = `<button type="button" class="envelope"><span class="env" aria-hidden="true"><i class="flap"></i><i class="seal">♥</i></span>
     <b>Something for you</b><span>Tap to open</span></button>`;
   dlg.querySelector(".envelope").addEventListener("click", () => {
@@ -888,8 +899,6 @@ function openNote(note) {
     go.focus({ preventScroll: true, focusVisible: false });
     confetti(dlg);
   });
-  dlg.showModal();
-  return new Promise((done) => dlg.addEventListener("close", done, { once: true }));
 }
 
 // What someone sees when they open a shared crawl link: the stops in order, no clock times.
@@ -1990,13 +1999,25 @@ function openAbout() {
 document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
 
+// /start/ is the page to add to a Home Screen: it has no manifest, so iOS keeps the whole link, note included
+// (see sharePages.js). The icon reopens that link every time, so remember here once the note has been opened.
+async function showNote(note) {
+  const start = location.pathname.endsWith("/start/");
+  const link = location.search + location.hash;
+  const seen = start && localStorage.getItem("tl.noteSeen") === link;
+  if (!seen) await openNote(note, { start });
+  if (start) localStorage.setItem("tl.noteSeen", link);
+  history.replaceState(null, "", import.meta.env.BASE_URL + (seen ? "" : location.search));
+}
+
 async function init() {
   const note = readNote(location.hash);
-  const noteClosed = note && openNote(note); // before anything loads, so the app does not show first
+  const loading = loadStores();
+  if (note) await showNote(note); // before anything else, so the app does not show first
   legend();
   loadEvents();
   loadGood();
-  state.stores = await loadStores();
+  state.stores = await loading;
   state.byId = Object.fromEntries(state.stores.map((s) => [s.id, s]));
   const shared = new URLSearchParams(location.search).get("crawl");
   if (shared) {
@@ -2010,7 +2031,7 @@ async function init() {
   renderCrawlCount();
   renderList();
   updateCrawlLayer();
-  if (shared) { if (noteClosed) noteClosed.then(openCrawl); else openCrawl(); }
+  if (shared) openCrawl();
   const sharedShop = new URLSearchParams(location.search).get("shop");
   const sharedGuide = new URLSearchParams(location.search).get("guide");
   if (sharedGuide && guideById[sharedGuide]) { history.replaceState(null, "", location.pathname); openGuide(sharedGuide); }
