@@ -71,14 +71,14 @@ export function hop(map, layer) {
 }
 
 // Paper confetti burst (no library).
-export function confetti() {
+export function confetti(host = document.body) {
   if (reduceMotion()) return;
   const colors = ["#e4572e", "#f2b134", "#2a9d8f", "#f08aa6", "#8e5572"];
   const c = document.createElement("canvas");
   c.className = "confetti";
   const dpr = Math.min(2, devicePixelRatio || 1);
   c.width = innerWidth * dpr; c.height = innerHeight * dpr;
-  document.body.append(c);
+  host.append(c); // an open dialog sits above the page, so it needs its own confetti
   const g = c.getContext("2d");
   g.scale(dpr, dpr);
   const bits = Array.from({ length: 90 }, () => ({

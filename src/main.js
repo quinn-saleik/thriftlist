@@ -13,6 +13,7 @@ import {
 } from "./data.js";
 import { openStatus, nashvilleNow } from "./hours.js";
 import { generateCrawl, schedule, START_POINTS, KIND_CHOICES, TIME_CHOICES, STOP_CHOICES } from "./generate.js";
+import { readNote } from "./note.js";
 import { optimizeOrder, routeMiles, googleMapsUrl, directionsUrl, MAX_STOPS } from "./crawl.js";
 import * as dbModule from "./supabase.js";
 const db = { ...dbModule }; // plain object so dev tests can stub calls
@@ -872,6 +873,23 @@ function fitCrawl(stops, origin) {
   stops.filter(hasPin).forEach((s) => b.extend([s.lng, s.lat]));
   if (origin) b.extend([origin.lng, origin.lat]);
   if (!b.isEmpty()) map.fitBounds(b, { padding: 60, maxZoom: 13 });
+}
+
+// A sealed envelope that opens to the note carried in the link. Resolves when it is closed.
+function openNote(note) {
+  const dlg = $("#noteDlg");
+  dlg.innerHTML = `<button type="button" class="envelope"><span class="env" aria-hidden="true"><i class="flap"></i><i class="seal">♥</i></span>
+    <b>Something for you</b><span>Tap to open</span></button>`;
+  dlg.querySelector(".envelope").addEventListener("click", () => {
+    dlg.innerHTML = `<div class="opened"><div class="letter"><h2>${esc(note.title)}</h2>${note.body ? `<p>${esc(note.body)}</p>` : ""}
+      <button type="button" class="pill go">Let's go</button></div></div>`;
+    const go = dlg.querySelector(".go");
+    go.addEventListener("click", () => dlg.close());
+    go.focus({ preventScroll: true, focusVisible: false });
+    confetti(dlg);
+  });
+  dlg.showModal();
+  return new Promise((done) => dlg.addEventListener("close", done, { once: true }));
 }
 
 // What someone sees when they open a shared crawl link: the stops in order, no clock times.
@@ -1973,6 +1991,8 @@ document.querySelectorAll("dialog").forEach((d) => d.addEventListener("click", (
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) closeDetail(); });
 
 async function init() {
+  const note = readNote(location.hash);
+  const noteClosed = note && openNote(note); // before anything loads, so the app does not show first
   legend();
   loadEvents();
   loadGood();
@@ -1990,11 +2010,11 @@ async function init() {
   renderCrawlCount();
   renderList();
   updateCrawlLayer();
-  if (shared) openCrawl();
+  if (shared) { if (noteClosed) noteClosed.then(openCrawl); else openCrawl(); }
   const sharedShop = new URLSearchParams(location.search).get("shop");
   const sharedGuide = new URLSearchParams(location.search).get("guide");
   if (sharedGuide && guideById[sharedGuide]) { history.replaceState(null, "", location.pathname); openGuide(sharedGuide); }
-  const arrivedWithLink = shared || sharedShop || sharedGuide || new URLSearchParams(location.search).get("list");
+  const arrivedWithLink = note || shared || sharedShop || sharedGuide || new URLSearchParams(location.search).get("list");
   if (!arrivedWithLink && !localStorage.getItem("tl.welcomed")) openWelcome();
   if (sharedShop && state.byId[sharedShop]) {
     history.replaceState(null, "", location.pathname);
