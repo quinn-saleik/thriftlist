@@ -672,6 +672,7 @@ function toggleCrawl(id) {
 }
 
 function renderCrawlCount() {
+  if (!state.crawl.length) renderCrawlBanner();
   $("#crawlCount").hidden = !state.crawl.length;
   $("#crawlCount").textContent = state.crawl.length;
   $("#crawlCount2").hidden = !state.crawl.length;
@@ -900,6 +901,23 @@ function sealed(dlg, note) {
     confetti(dlg);
   });
 }
+
+// Points to a crawl that came with a note. It waits until it is tapped, then stays for the rest of that day.
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+function renderCrawlBanner() {
+  const el = $("#crawlBanner");
+  const when = localStorage.getItem("tl.crawlBanner");
+  const show = state.crawl.length > 0 && (when === "new" || when === today());
+  el.hidden = !show;
+  document.body.classList.toggle("has-banner", show);
+  if (!show) return;
+  const n = state.crawl.length;
+  el.innerHTML = `<span class="cbic" aria-hidden="true">🚗</span><span class="cbtx"><b>Today: a thrift crawl</b><small>${n} stop${n === 1 ? "" : "s"}, mapped and ready</small></span><span class="cbgo">Open</span>`;
+}
+$("#crawlBanner").addEventListener("click", () => {
+  localStorage.setItem("tl.crawlBanner", today());
+  openCrawl();
+});
 
 // What someone sees when they open a shared crawl link: the stops in order, no clock times.
 function openCrawlRoute() {
@@ -2031,12 +2049,14 @@ async function init() {
   renderCrawlCount();
   renderList();
   updateCrawlLayer();
-  if (shared) openCrawl();
+  if (shared && note) localStorage.setItem("tl.crawlBanner", "new"); // after a note the app comes first, then the crawl
+  renderCrawlBanner();
+  if (shared && !note) openCrawl();
   const sharedShop = new URLSearchParams(location.search).get("shop");
   const sharedGuide = new URLSearchParams(location.search).get("guide");
   if (sharedGuide && guideById[sharedGuide]) { history.replaceState(null, "", location.pathname); openGuide(sharedGuide); }
   const arrivedWithLink = note || shared || sharedShop || sharedGuide || new URLSearchParams(location.search).get("list");
-  if (!arrivedWithLink && !localStorage.getItem("tl.welcomed")) openWelcome();
+  if (!arrivedWithLink && $("#crawlBanner").hidden && !localStorage.getItem("tl.welcomed")) openWelcome();
   if (sharedShop && state.byId[sharedShop]) {
     history.replaceState(null, "", location.pathname);
     select(sharedShop, { fly: true, scroll: true });
