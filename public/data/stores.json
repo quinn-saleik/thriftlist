@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-13",
- "count": 297,
+ "count": 300,
  "stores": [
   {
    "id": "tn-0001",
@@ -14127,6 +14127,165 @@
    },
    "added": "2026-12-15",
    "hours_source": "website"
+  },
+  {
+   "id": "tn-0299",
+   "slug": "goodwill-donation-express",
+   "name": "Goodwill Donation Express",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "205a Indian Lake Boulevard",
+   "city": "Hendersonville",
+   "state": "TN",
+   "zip": "37075",
+   "lat": 36.32029,
+   "lng": -86.60249,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/9602039640",
+   "last_verified": "2027-01-01",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/9602039640",
+   "added": "2027-01-01",
+   "org_type": "national_nonprofit",
+   "org_note": "Nonprofit (guess from OpenStreetMap; check before merging).",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donation drop-off."
+   }
+  },
+  {
+   "id": "tn-0300",
+   "slug": "goodwill-donation-express",
+   "name": "Goodwill Donation Express",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.97799,
+   "lng": -86.51372,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [
+    "charity"
+   ],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13829815401",
+   "last_verified": "2027-01-01",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13829815401",
+   "added": "2027-01-01",
+   "org_type": "national_nonprofit",
+   "org_note": "Nonprofit (guess from OpenStreetMap; check before merging).",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donation drop-off."
+   }
+  },
+  {
+   "id": "tn-0301",
+   "slug": "goodwill-donation-express-center",
+   "name": "Goodwill Donation Express Center",
+   "types": [
+    "donation_center"
+   ],
+   "is_vintage": false,
+   "is_thrift": false,
+   "price_level": "$",
+   "categories": [
+    "clothing",
+    "home"
+   ],
+   "address": "",
+   "city": "",
+   "state": "TN",
+   "zip": "",
+   "lat": 35.99932,
+   "lng": -86.68942,
+   "needs_geocode": false,
+   "hours": "",
+   "website": "",
+   "phone": "",
+   "tags": [
+    "charity"
+   ],
+   "approx_drive_min_est": null,
+   "source": [
+    "osm"
+   ],
+   "source_url": "https://www.openstreetmap.org/node/13829892001",
+   "last_verified": "2027-01-01",
+   "uncertain_fields": [
+    "types",
+    "price_level",
+    "categories",
+    "address"
+   ],
+   "notes": "Suggested by the monthly check (OpenStreetMap)",
+   "osm_id": "node/13829892001",
+   "added": "2027-01-01",
+   "org_type": "national_nonprofit",
+   "org_note": "Nonprofit (guess from OpenStreetMap; check before merging).",
+   "give": {
+    "accepts": [
+     "clothing",
+     "household"
+    ],
+    "pickup": null,
+    "receipt": null,
+    "notes": "Donation drop-off."
+   }
   }
  ],
  "pickup_services": [
